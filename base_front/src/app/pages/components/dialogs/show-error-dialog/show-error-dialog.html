@@ -1,0 +1,35 @@
+<p-dialog
+    header="Attention!"
+    [(visible)]="visible"
+    [modal]="true"
+    [style]="{ width: '50vw' }"
+    [draggable]="false"
+    [resizable]="false"
+    (onHide)="errorService.clear()"
+>
+    <div
+        *ngIf="errorService.error$ | async as error"
+    >
+        <p *ngIf="error.error?.detail">
+            {{error.error?.detail}}
+        </p>
+        <p *ngIf="error.error?.non_field_errors">
+            {{error.error?.non_field_errors[0]}}
+        </p>
+        <p *ngIf="error.error?.current_password">
+            {{error.error?.current_password[0]}}
+        </p>
+        <p *ngIf="error.error?.new_password">
+            {{error.error?.new_password[0]}}
+        </p>
+        <p *ngIf="error.error?.token">
+            {{error.error?.token[0]}}
+        </p>
+        <p *ngIf="error.message">
+            {{error.message}}
+        </p>
+    </div>
+    <ng-template pTemplate="footer">
+        <p-button icon="pi pi-check" (click)="closeDialog()" label="Close" pAutoFocus [autofocus]="true"></p-button>
+      </ng-template>
+</p-dialog>

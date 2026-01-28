@@ -1,0 +1,62 @@
+<app-confirm-dialog
+    (deleteProject) = "deleteProject($event)"
+></app-confirm-dialog>
+<div class="addProjectBTN">
+    <div class="layout-topbar-menu-content">
+        @if(authService.isAuthenticated()){
+        <button
+            type="button"
+            class="layout-topbar-action"
+            routerLink="/project-create"
+            pTooltip="Add new project" 
+            tooltipPosition="bottom"
+        >
+            <i class="pi pi-plus-circle"></i>
+        </button>}
+    </div>
+</div>
+
+@for(project of projectsState.projects(); track project.id){
+    <div style="justify-items: center;">
+        <a [routerLink]="[`/project-details/${project.id}/`]">
+            <h1 class="active-hover-link no-wrap">
+                {{project.title}}
+            </h1>  
+        </a>
+    </div>
+    <div class="w-full flex justify-between align-top dc">
+        <div class="wid-900" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 1 : 2">
+            <p-galleria [value]="project.images" [circular]="true" [showItemNavigators]="true" [showThumbnails]="false" [containerStyle]="{ 'max-width': '900px' }" [numVisible]="5">
+                <ng-template #item let-item>
+                    <img style="width: 100%; height: auto;" [src]="configService.setBackendEndpoint(item.medium_thumbnail)" />
+                </ng-template>
+            </p-galleria>
+        </div>
+        <div class="w-full flex" style="flex-direction: column; justify-content: space-between; padding: 1rem;" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 2 : 1">
+            <p class="mt-1">{{project.description}}</p>
+            <div class="layout-topbar-menu-content" style="justify-content: end;">
+                @if(authService.isAuthenticated()){
+                <button
+                    type="button"
+                    class="layout-topbar-action"
+                    pTooltip="Edit project" 
+                    tooltipPosition="top"
+                    (click)="editProject(project.id)"
+                >
+                    <i class="pi pi-pencil"></i>
+                </button>
+                <button
+                    type="button"
+                    class="layout-topbar-action"
+                    pTooltip="Dell project" 
+                    tooltipPosition="top"
+                    (click)="showDelConfirmDialog(project)"
+                >
+                    <i class="pi pi-times"></i>
+                </button>
+                }
+            </div>
+        </div>
+    </div>
+    
+}

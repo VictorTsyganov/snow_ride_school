@@ -1,0 +1,30 @@
+<div class="addProjectBTN">
+    <div class="layout-topbar-menu-content">
+        @if(authService.isAuthenticated()){
+        <button
+            type="button"
+            class="layout-topbar-action"
+            routerLink="/owner-update"
+            pTooltip="Update owner" 
+            tooltipPosition="bottom"
+        >
+            <i class="pi pi-pencil"></i>
+        </button>}
+    </div>
+</div>
+
+<div class="flex justify-center mt-4 mb-4">
+    <p-carousel [value]="ownerSiteState.owner().images" [numVisible]="1" [numScroll]="1" [circular]="true" autoplayInterval="3000" style="max-width: 1200px;">
+        <ng-template let-image #item>
+            <div class="border border-surface rounded-border m-2 p-4">
+                <div class="mb-4">
+                    <div class="relative mx-auto">
+                        <img [src]="configService.setBackendEndpoint(image.fullscreen_thumbnail)" class="w-full rounded-border" />
+
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </p-carousel>
+</div>
+

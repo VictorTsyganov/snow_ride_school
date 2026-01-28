@@ -1,0 +1,114 @@
+.addProjectBTN {
+    position: fixed;
+    top: 10rem;
+    right: 2rem;
+    z-index: 997;
+}
+
+.smallBTN{
+    width: 2rem !important;
+    height: 2rem !important;
+}
+
+.middleBTN{
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+}
+
+.smallIconBTN{
+    font-size: 1rem !important;
+}
+
+.active-hover-link {
+    padding: 10px;
+
+    &:hover {
+    color: var(--p-surface-400);
+    }
+
+}
+
+.layout-topbar-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color-secondary);
+    border-radius: 50%;
+    width: 5rem;
+    height: 5rem;
+    color: var(--text-color);
+    transition: background-color var(--element-transition-duration);
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--surface-hover);
+    }
+
+
+
+    i {
+        font-size: 3rem;
+    }
+
+    span {
+        font-size: 1rem;
+        display: none;
+    }
+
+    &.layout-topbar-action-highlight {
+        background-color: var(--primary-color);
+        color: var(--primary-contrast-color);
+    }
+}
+
+.layout-topbar-menu-content {
+    display: flex;
+    gap: 1rem;
+}
+
+@media (max-width: 991px) {
+    .addProjectBTN {
+        position: fixed;
+        top: 4rem;
+        right: 2rem;
+    }
+
+    .layout-topbar-action {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--text-color-secondary);
+        border-radius: 50%;
+        width: 3.5rem;
+        height: 3.5rem;
+        color: var(--text-color);
+        transition: background-color var(--element-transition-duration);
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--surface-hover);
+        }
+
+        i {
+            font-size: 2rem;
+        }
+
+        span {
+            font-size: 1rem;
+            display: none;
+        }
+
+        &.layout-topbar-action-highlight {
+            background-color: var(--primary-color);
+            color: var(--primary-contrast-color);
+        }
+    }
+}
+
+@media (max-width: 500px) {
+    .addProjectBTN {
+        position: fixed;
+        top: 10rem;
+        right: 0.5rem;
+    }
+}

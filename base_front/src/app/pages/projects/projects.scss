@@ -1,0 +1,34 @@
+// img {
+//     width: 100%;
+//     height: auto;
+// }
+
+.dc {
+        flex-direction: column;
+    }
+
+@media (min-width: 769px) {
+    .dc {
+        flex-direction: row;
+    }
+
+    .wid-900 {
+        max-height: 600px;
+    }
+    
+}
+
+.container {
+  display: flex;
+  flex-direction: row; /* Или column */
+}
+.box {
+  padding: 20px;
+  border: 1px solid #ccc;
+  margin: 5px;
+}
+/* Класс для переключения */
+.swap {
+  /* Если нужно именно поменять местами, можно использовать order */
+  /* Но в данном случае [style.order] уже делает работу */
+}
