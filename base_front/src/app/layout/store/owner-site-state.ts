@@ -11,19 +11,63 @@ export const initialOwnerSiteState: OwnerSiteStateInterface = {
         id: 1,
         user: {
             id: 1,
-            username: 'username',
-            email: 'mail@mail.ma',
-            phone: +70000000000,
-            first_name: 'first_name',
-            last_name: 'last_name',
-            ru_first_name: 'ru_first_name',
-            ru_last_name: 'ru_last_name',
+            username: 'snowrideschool',
+            email: 'snowrideschool@mail.ru',
+            phone: +79652084093,
+            first_name: 'Victor',
+            last_name: 'Tsyganov',
+            ru_first_name: 'Виктор',
+            ru_last_name: 'Цыганов',
             role: 'admin'
         },
-        messangers: [],
-        ru_messangers: [],
-        label: 'Site label',
-        ru_label: 'ru_label',
+        messangers: [
+            {
+            id: 3,
+            messanger_name: "telegram",
+            icon: "pi pi-telegram",
+            link: "https://t.me/snowrideschool",
+            info: ""
+        },
+        {
+            id: 2,
+            messanger_name: "whatsapp",
+            icon: "pi pi-whatsapp",
+            link: "https://wa.me/79652084093",
+            info: "*  Meta is recognized as an extremist organization in  Russia!"
+        },
+        {
+            id: 1,
+            messanger_name: "instagram",
+            icon: "pi pi-instagram",
+            link: "https://instagram.com/snowrideschool",
+            info: "*  Meta is recognized as an extremist organization in  Russia!"
+        }
+        ],
+        ru_messangers: [
+            {
+            id: 6,
+            messanger_name: "telegram_ru",
+            icon: "pi pi-telegram",
+            link: "https://t.me/snowrideschool",
+            info: ""
+        },
+        {
+            id: 5,
+            messanger_name: "whatsapp_ru",
+            icon: "pi pi-whatsapp",
+            link: "https://wa.me/79652084093",
+            info: "*  Meta признана экстремистской организацией на территории РФ"
+        },
+        {
+            id: 4,
+            messanger_name: "instagram_ru",
+            icon: "pi pi-instagram",
+            link: "https://instagram.com/snowrideschool",
+            info: "*  Meta признана экстремистской организацией на территории РФ"
+        }
+        ],
+        label: 'Snow ride school',
+        ru_label: 'Синий мастер',
         images: []
     },
     isLoading: false,

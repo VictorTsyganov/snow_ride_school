@@ -6,7 +6,7 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
   },
   {
-    path: 'projects',
+    path: 'riders',
     renderMode: RenderMode.Client,
   },
   {
@@ -22,7 +22,15 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client,
   },
   {
+    path: 'auth',
+    renderMode: RenderMode.Client,
+  },
+  {
     path: 'auth/login',
+    renderMode: RenderMode.Client,
+  },
+  {
+    path: 'auth/sign-up',
     renderMode: RenderMode.Client,
   },
   {

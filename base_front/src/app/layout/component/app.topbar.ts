@@ -8,6 +8,7 @@ import { APP_CONSTANTS } from '../../models/constants/constants';
 import { UIButton } from '../../models/ui/btn';
 import { OwnerSiteState } from '../store/owner-site-state';
 import { AuthService } from '@services/auth.service';
+import { AuthUserState } from '@pages/auth/store/user-state';
 
 @Component({
     selector: 'app-topbar',
@@ -24,7 +25,7 @@ import { AuthService } from '@services/auth.service';
                 </div>
             </div>}
             <a class="layout-topbar-logo" [routerLink]="['/']">
-                <img src="logo.ico" alt="Logo">
+                <img src="logo.ico" alt="Школа обучения катанию на сноуборде">
                 
                 <h3 class="active-hover-link no-wrap" routerLinkActive="active-link-main-page" [routerLinkActiveOptions]="{exact: true}">
                     {{layoutService.isEnLanguage()? ownerSite.owner().label : ownerSite.owner().ru_label}}
@@ -52,16 +53,20 @@ import { AuthService } from '@services/auth.service';
             <div class="layout-topbar-menu" [ngStyle]="topbarMenuStyle">
                 <div class="layout-topbar-menu-content">
                     <button type="button" class="layout-topbar-action" (click)="toggleLanguage()">
-                        <i class="pi" style="font-size-adjust: from-font;">{{layoutService.isEnLanguage()? ru_btn_lang.icon : en_btn_lang.icon}}</i>
-                        <span>{{layoutService.isEnLanguage()? ru_btn_lang.label : en_btn_lang.label}}</span>
+                        <i class="pi" style="font-size-adjust: from-font;">{{layoutService.isEnLanguage()? en_btn_lang.icon : ru_btn_lang.icon}}</i>
+                        <span>{{layoutService.isEnLanguage()? en_btn_lang.label : ru_btn_lang.label}}</span>
                     </button>
                     @if(!authService.isAuthenticated()){<button type="button" class="layout-topbar-action" routerLink="/auth/login" (click)="toggleAuth()">
                         <i [ngClass]="authBtnIconClass"></i>
-                        <span>{{layoutService.isEnLanguage()? ru_btn_auth.label : en_btn_auth.label}}</span>
+                        <span>{{layoutService.isEnLanguage()? en_btn_auth.label : ru_btn_auth.label}}</span>
                     </button>} @else {
+                    <button type="button" class="layout-topbar-action" routerLink="/auth/sign-up" (click)="toggleAuth()">
+                        <i [ngClass]="authBtnIconClass"></i>
+                        <span>{{layoutService.isEnLanguage()? en_btn_user_profile.label : ru_btn_user_profile.label}}</span>
+                    </button>
                     <button type="button" class="layout-topbar-action" routerLink="/" (click)="toggleLogout()">
                         <i [ngClass]="logoutBtnIconClass"></i>
-                        <span>{{layoutService.isEnLanguage()? ru_btn_logout.label : en_btn_logout.label}}</span>
+                        <span>{{layoutService.isEnLanguage()? en_btn_logout.label : ru_btn_logout.label}}</span>
                     </button>
                     }
                 </div>
@@ -76,6 +81,8 @@ export class AppTopbar implements OnInit {
     en_btn_lang: UIButton = APP_CONSTANTS.EN_LANGUAGE_BTN;
     ru_btn_auth: UIButton = APP_CONSTANTS.RU_AUTH_BTN;
     en_btn_auth: UIButton = APP_CONSTANTS.EN_AUTH_BTN;
+    ru_btn_user_profile: UIButton = APP_CONSTANTS.RU_USER_PROFILE_BTN;
+    en_btn_user_profile: UIButton = APP_CONSTANTS.EN_USER_PROFILE_BTN;
     ru_btn_logout: UIButton = APP_CONSTANTS.RU_LOGOUT_BTN;
     en_btn_logout: UIButton = APP_CONSTANTS.EN_LOGOUT_BTN;
     menuLinks!: MenuItem[]
@@ -83,6 +90,7 @@ export class AppTopbar implements OnInit {
     showTopbarMenu: boolean = false;
 
     public layoutService = inject(LayoutService)
+    private authUserState = inject(AuthUserState)
 
     constructor() {}
 
@@ -116,6 +124,7 @@ export class AppTopbar implements OnInit {
 
     toggleLogout(){
         this.showTopbarMenu = false;
+        this.authUserState.reset()
         this.authService.logOut()
     }
 

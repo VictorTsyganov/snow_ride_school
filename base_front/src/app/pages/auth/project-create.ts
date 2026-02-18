@@ -207,8 +207,7 @@ export class ProjectCreate implements OnInit {
         for (let file in this.uploadedFiles) {
             if(typeof this.uploadedFiles[file] === 'object'){
                 formData.append('images', this.uploadedFiles[file])
-            }
-            
+            }  
         }
         this.projectsService.createUpdateProject(projectId, formData).subscribe(() => {
             setTimeout(() => {

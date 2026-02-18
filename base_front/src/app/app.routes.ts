@@ -19,7 +19,7 @@ export const routes: Routes = [
         component: AppLayout,
         children: [
             { path: '', component: Main },
-            { path: 'projects', component: Projects },
+            { path: 'riders', component: Projects },
             { path: 'contacts', component: Contacts },
             { path: 'project-details/:id', component: Project },
             { path: 'vacancies', component: Vacancies, canActivate: [AuthGuard] },

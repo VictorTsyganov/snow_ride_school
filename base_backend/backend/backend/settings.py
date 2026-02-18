@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'rest_framework.authtoken',
     'corsheaders',
     'djoser',
     'rest_framework_simplejwt',
@@ -185,14 +186,16 @@ REST_FRAMEWORK = {
 
 DJOSER = {
     'PERMISSIONS': {
-        'user': ['rest_framework.permissions.IsAuthenticatedOrReadOnly'],
-        'user_list': ['rest_framework.permissions.IsAuthenticatedOrReadOnly'],
-        'user_create': ['rest_framework.permissions.IsAuthenticated']
+        'user': ['rest_framework.permissions.IsAuthenticated'],
+        'user_list': ['rest_framework.permissions.IsAuthenticated'],
+        'user_create': ['rest_framework.permissions.AllowAny']
     },
+    'HIDE_USERS': False,
     'SERIALIZERS': {
-        'user_create': 'api.serializers.NewUserOwnerSiteCreateSerializer',
-        'user': 'api.serializers.UserOwnerSiteSerializer',
+        'user_create': 'api.serializers.UserCreateSerializer',
+        'user': 'api.serializers.UserShowSerializer',
         'set_password': 'api.serializers.CustomSetPasswordSerializer',
+        'current_user': 'api.serializers.CurrentUserSerializer',
         'password_reset_confirm_retype': 'api.serializers.CustomPasswordResetConfirmRetypeSerializer',
     },
     'EMAIL_FRONTEND_PROTOCOL': 'http',
@@ -203,7 +206,7 @@ DJOSER = {
 }
 
 SIMPLE_JWT = {
-   'ACCESS_TOKEN_LIFETIME': timedelta(minutes=10),
+   'ACCESS_TOKEN_LIFETIME': timedelta(days=1),
    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
    'AUTH_HEADER_TYPES': ('Bearer',),
 }

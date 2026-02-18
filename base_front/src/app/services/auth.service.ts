@@ -3,7 +3,7 @@ import {HttpClient, HttpErrorResponse, HttpHeaders} from "@angular/common/http";
 import {catchError, map, Observable, throwError} from "rxjs";
 import {TokenService} from "@services/storages/token.service";
 import {apiEndpoint} from "@models/constants/constants";
-import {IChangePassword, ILogin, ILoginResponse, IResetPassword, IResetPasswordConfirm} from "@models/auth";
+import {IChangePassword, ILogin, ILoginResponse, IResetPassword, IResetPasswordConfirm, ISignUpResponse, IUserProfileDelete} from "@models/auth";
 import {ErrorService} from '@services/error.service';
 import {ConfigService} from '@services/config.service';
 
@@ -35,7 +35,11 @@ export class AuthService {
     return this.tokenService.getAccessToken()
   }
 
-  login(data: ILogin): Observable<any> {
+  get userRole(): string | null {
+    return this.tokenService.getUserRole()
+  }
+
+  login(data: ILogin): Observable<ILoginResponse> {
     return this.http.post<ILoginResponse>(this.configService.setBackendEndpoint(apiEndpoint.AuthEndpoint.login), data, httpOptions)
       .pipe(
         catchError(this.errorHandler.bind(this)),
@@ -44,6 +48,42 @@ export class AuthService {
             this.tokenService.saveAccessToken(response.access)
             this.tokenService.saveRefreshToken(response.refresh)
             this.loggedIn.set(true)
+          }
+          return response
+        }))
+  }
+
+  signUp(data: FormData): Observable<ISignUpResponse> {
+    return this.http.post<ISignUpResponse>(this.configService.setBackendEndpoint(apiEndpoint.AuthEndpoint.users), data)
+      .pipe(
+        catchError(this.errorHandler.bind(this))
+      )
+  }
+
+  updateUser(data: FormData): Observable<ISignUpResponse> {
+    return this.http.patch<ISignUpResponse>(this.configService.setBackendEndpoint(apiEndpoint.AuthEndpoint.authUserInfo), data)
+      .pipe(
+        catchError(this.errorHandler.bind(this))
+      )
+  }
+
+  deleteUser(password: IUserProfileDelete): Observable<any> {
+    const options = {
+      body: password
+    }
+    return this.http.delete<any>(this.configService.setBackendEndpoint(apiEndpoint.AuthEndpoint.authUserInfo), options)
+      .pipe(
+        catchError(this.errorHandler.bind(this))
+      )
+  }
+
+  getAuthUserInfo(): Observable<any> {
+    return this.http.get<any>(this.configService.setBackendEndpoint(apiEndpoint.AuthEndpoint.authUserInfo))
+      .pipe(
+        catchError(this.errorHandler.bind(this)),
+        map((response) => {
+          if (response) {
+            this.tokenService.saveUserRole(response.role)
           }
           return response
         }))
@@ -74,6 +114,22 @@ export class AuthService {
 
   isAuthenticated(): boolean {
     return this.loggedIn() && !!this.token
+  }
+
+  isAdmin(): boolean {
+    return this.userRole === 'admin'
+  }
+
+  isRider(): boolean {
+    return this.userRole === 'rider'
+  }
+
+  isInstructor(): boolean {
+    return this.userRole === 'instructor'
+  }
+
+  getUserRole(): string | null {
+    return this.userRole
   }
 
   resetPassword(data: IResetPassword): Observable<any> {

@@ -13,13 +13,14 @@ import { ShowErrorDialog } from "@pages/components/dialogs/show-error-dialog/sho
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { ProjectsState } from '@pages/projects/store/projects-state';
 import { LoadingService } from '../service/loading.service';
+import { AuthUserState } from '@pages/auth/store/user-state';
 
 @Component({
     selector: 'app-layout',
     standalone: true,
     imports: [CommonModule, AppTopbar, AppSidebar, RouterModule, AppFooter, ShowErrorDialog, ProgressSpinnerModule],
     template: `<app-show-error></app-show-error><div class="layout-wrapper" [ngClass]="containerClass">
-        @if(ownerSite.isLoading() || projectsState.isLoading() || loadingService.isLoading()){<div class="loader-overlay">
+        @if(ownerSite.isLoading() || projectsState.isLoading() || loadingService.isLoading() || authUserState.isLoading()){<div class="loader-overlay">
             <p-progress-spinner strokeWidth="8" fill="transparent" animationDuration=".5s" [style]="{ width: '500px', height: '500px' }" />
         </div>}
         <app-topbar></app-topbar>
@@ -36,6 +37,7 @@ import { LoadingService } from '../service/loading.service';
 export class AppLayout {
     public ownerSite = inject(OwnerSiteState)
     public projectsState = inject(ProjectsState)
+    public authUserState = inject(AuthUserState)
     public loadingService = inject(LoadingService)
     readonly dispatcher = inject(Dispatcher)
     

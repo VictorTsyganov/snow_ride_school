@@ -1,12 +1,13 @@
-from rest_framework import viewsets
-from users.models import OwnerSite, User, OwnerSiteImage
+from rest_framework import viewsets, permissions
+from users.models import OwnerSite, User, OwnerSiteImage, UserMessanger
 from projects.models import Project
 from .serializers import (
     OwnerSiteSerializer,
     ProjectCreateSerializer,
     ProjectShowSerializer,
     UpdateOwnerSiteSerializer,
-    ImageOwnerSiteCreateSerializer
+    OwnerSiteImageCreateSerializer,
+    UserMessangerSerializer
 )
 from djoser.views import UserViewSet as DjoserUserViewSet
 from .permissions import StaffOrReadOnly
@@ -45,9 +46,18 @@ class ProjectsViewSet(viewsets.ModelViewSet):
         return ProjectShowSerializer
 
 
-class ImagesViesSet(viewsets.ModelViewSet):
+class OwnerImagesViesSet(viewsets.ModelViewSet):
     """ Images site info."""
 
     queryset = OwnerSiteImage.objects.all()
     http_method_names = ['post']
-    serializer_class = ImageOwnerSiteCreateSerializer
+    serializer_class = OwnerSiteImageCreateSerializer
+
+
+class UserMessangerViewSet(viewsets.ModelViewSet):
+    """ User messanger info."""
+
+    queryset = UserMessanger.objects.all()
+    permission_classes = (permissions.AllowAny, )
+    http_method_names = ['post']
+    serializer_class = UserMessangerSerializer

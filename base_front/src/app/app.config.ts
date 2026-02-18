@@ -18,18 +18,18 @@ export function initializeAppFactory(configService: ConfigService): () => Observ
 const MyPreset = definePreset(Aura, {
     semantic: {
         primary: {
-          0: 'blue',
-          50: 'blue',
-          100: 'blue',
-          200: 'blue',
-          300: 'blue',
-          400: 'blue',
-          500: 'blue',
-          600: 'blue',
-          700: 'blue',
-          800: 'blue',
-          900: 'blue',
-          950: 'blue'
+          0: '#006db1',
+          50: '#006db1',
+          100: '#006db1',
+          200: '#006db1',
+          300: '#006db1',
+          400: '#006db1',
+          500: '#006db1',
+          600: '#006db1',
+          700: '#006db1',
+          800: '#006db1',
+          900: '#006db1',
+          950: '#006db1'
         }
     }
 });

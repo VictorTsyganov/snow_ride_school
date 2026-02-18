@@ -28,6 +28,14 @@ export class TokenService {
     isPlatformBrowser(this.platformId)? sessionStorage.setItem(constants.TOKEN_KEY, accessToken) : null
   }
 
+  public saveUserRole(role: string): void {
+    isPlatformBrowser(this.platformId)? sessionStorage.setItem(constants.USER_ROLE_KEY, role) : null
+  }
+
+  public getUserRole(): string | null {
+    return isPlatformBrowser(this.platformId)? sessionStorage.getItem(constants.USER_ROLE_KEY) : null
+  }
+
   signOut(): void {
     isPlatformBrowser(this.platformId)? sessionStorage.clear() : null
     this.router.navigate(['']).then(r => r)

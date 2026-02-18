@@ -1,38 +1,14 @@
+import json
 from rest_framework.response import Response
 from rest_framework import serializers, status
-from users.models import OwnerSite, User, Messanger, OwnerSiteMessangers, OwnerSiteRuMessangers, OwnerSiteImage
+from users.models import OwnerSite, User, Messanger, OwnerSiteMessangers, OwnerSiteRuMessangers, OwnerSiteImage, UserMessanger
 from projects.models import Project, Image
-from users.validators import validate_password
+from users.validators import validate_password, validate_user_role, validate_icon
 from djoser.serializers import UserCreateSerializer as BaseUserCreateSerializer
 from djoser.serializers import SetPasswordSerializer, PasswordResetConfirmRetypeSerializer
+from djoser.serializers import UserSerializer as BaseUserSerializer
 from easy_thumbnails.templatetags.thumbnail import thumbnail_url
 from django.shortcuts import get_object_or_404
-
-
-class UserOwnerSiteSerializer(serializers.ModelSerializer):
-
-    class Meta:
-        model = User
-        fields = (
-            'id',
-            'username',
-            'email',
-            'phone',
-            'first_name',
-            'last_name',
-            'ru_first_name',
-            'ru_last_name',
-            'role'
-        )
-
-
-class MessangerSerializer(serializers.ModelSerializer):
-
-    id = serializers.CharField(validators=[])
-
-    class Meta:
-        model = Messanger
-        fields = '__all__'
 
 
 class ThumbnailSerializer(serializers.ImageField):
@@ -46,7 +22,171 @@ class ThumbnailSerializer(serializers.ImageField):
         return None
 
 
-class ImageShowOwnerSiteSerializer(serializers.ModelSerializer):
+class UserMessangerSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = UserMessanger
+        fields = '__all__'
+
+
+class UserShowSerializer(serializers.ModelSerializer):
+    messangers = UserMessangerSerializer(many=True, read_only=True)
+    existing_image = ThumbnailSerializer(alias_name='medium', source='user_image', read_only=True)
+    small_thumbnail = ThumbnailSerializer(alias_name='small', source='user_image', read_only=True)
+
+    class Meta:
+        model = User
+        fields = (
+            'id',
+            'username',
+            'email',
+            'phone',
+            'first_name',
+            'last_name',
+            'ru_first_name',
+            'ru_last_name',
+            'role',
+            'existing_image',
+            'small_thumbnail',
+            'messangers'
+        )
+
+
+class CurrentUserSerializer(BaseUserSerializer):
+    update_messangers = serializers.ListField(
+        child=serializers.JSONField(),
+        write_only=True,
+        required=False
+    )
+    user_image = serializers.ImageField(
+            max_length=100000, allow_empty_file=True, use_url=False, write_only=True, required=False)
+    messangers = UserMessangerSerializer(many=True, read_only=True)
+    existing_image = ThumbnailSerializer(alias_name='medium', source='user_image', read_only=True)
+    small_thumbnail = ThumbnailSerializer(alias_name='small', source='user_image', read_only=True)
+    del_image = serializers.JSONField(write_only=True, required=True)
+
+    class Meta(BaseUserSerializer.Meta):
+        model = User
+        fields = (
+            'id',
+            'email',
+            'username',
+            'is_superuser',
+            'is_staff',
+            'role','first_name',
+            'last_name',
+            'phone',
+            'existing_image',
+            'small_thumbnail',
+            'messangers',
+            'update_messangers',
+            'user_image',
+            'del_image'
+        )
+    
+    def validate(self, attrs):
+        messangers_data = attrs.get('update_messangers', [])
+        if(messangers_data):
+            messanger_links = []
+            for messanger in messangers_data:
+                messanger_json = json.loads(messanger)
+                validate_icon(messanger_json['icon'])
+                if messanger_json['link'] in messanger_links:
+                    raise serializers.ValidationError('Duplicate messanger link found.')
+                messanger_links.append(messanger_json['link'])
+                if UserMessanger.objects.filter(link=messanger_json['link'], user=self.context['request'].user).exists():
+                    pass
+                elif UserMessanger.objects.filter(link=messanger_json['link']):
+                    raise serializers.ValidationError('Messanger with these link already exists.')
+        return attrs
+    
+    def update(self, instance, validated_data):
+        instance.messangers.all().delete()
+        user_image = validated_data.get('user_image')
+        messangers_data = validated_data.pop('update_messangers', [])
+        del_image = validated_data.pop('del_image')
+        if del_image and not user_image:
+            instance.user_image.delete()
+        if(messangers_data):
+            for messanger in messangers_data:
+                messanger_json = json.loads(messanger)
+                UserMessanger.objects.create(user=instance, **messanger_json)
+        instance = super().update(instance, validated_data)
+        return instance
+
+
+class UserCreateSerializer(BaseUserCreateSerializer):
+    messangers = serializers.ListField(
+        child=serializers.JSONField(),
+        write_only=True,
+        required=False
+    )
+    user_image = serializers.ImageField(
+            max_length=100000, allow_empty_file=True, use_url=False, write_only=True, required=False)
+    existing_image = ThumbnailSerializer(alias_name='medium', source='user_image', read_only=True)
+
+    class Meta:
+        model = User
+        fields = (
+            'id',
+            'username',
+            'email',
+            'phone',
+            'first_name',
+            'last_name',
+            'ru_first_name',
+            'ru_last_name',
+            'password',
+            'role',
+            'user_image',
+            'existing_image',
+            'messangers',
+        )
+    
+    def validate_role(self, value):
+        validate_user_role(value)
+        return value
+    
+    def validate_password(self, value):
+        validate_password(value)
+        return value
+    
+    def validate(self, attrs):
+        messangers_data = attrs.get('messangers', [])
+        if(messangers_data):
+            messanger_links = []
+            for messanger in messangers_data:
+                messanger_json = json.loads(messanger)
+                validate_icon(messanger_json['icon'])
+                if messanger_json['link'] in messanger_links:
+                    raise serializers.ValidationError('Duplicate messanger link found.')
+                messanger_links.append(messanger_json['link'])
+                if UserMessanger.objects.filter(link=messanger_json['link']).exists():
+                    raise serializers.ValidationError('Messanger with these link already exists.')
+        return attrs
+    
+    def create(self, validated_data):
+        if (validated_data['role'] == 'admin'):
+            validated_data['is_superuser'] = True
+            validated_data['is_staff'] = True
+        messangers_data = validated_data.pop('messangers', [])
+        user = super().create(validated_data)
+        if(messangers_data):
+            for messanger in messangers_data:
+                messanger_json = json.loads(messanger)
+                UserMessanger.objects.create(user=user, **messanger_json)
+        return user
+
+
+class MessangerSerializer(serializers.ModelSerializer):
+    id = serializers.CharField(validators=[])
+
+    class Meta:
+        model = Messanger
+        fields = '__all__'
+
+
+class ImageShowSerializer(serializers.ModelSerializer):
     image_url = serializers.SerializerMethodField()
     small_thumbnail = ThumbnailSerializer(alias_name='small', source='image', read_only=True)
     medium_thumbnail = ThumbnailSerializer(alias_name='medium', source='image', read_only=True)
@@ -62,20 +202,19 @@ class ImageShowOwnerSiteSerializer(serializers.ModelSerializer):
 
 
 class OwnerSiteSerializer(serializers.ModelSerializer):
-
-    user = UserOwnerSiteSerializer()
+    user = UserShowSerializer()
     messangers = MessangerSerializer(many=True,)
     ru_messangers = MessangerSerializer(many=True,)
-    images = ImageShowOwnerSiteSerializer(many=True, read_only=True)
+    images = ImageShowSerializer(many=True, read_only=True)
 
     class Meta:
         model = OwnerSite
         fields = '__all__'
 
 
-class UserOwnerSiteUpdateializer(serializers.ModelSerializer):
-
+class UpdateUserForUpdateOwnerSiteSerializer(serializers.ModelSerializer):
     username = serializers.CharField(validators=[])
+    email = serializers.CharField(validators=[])
     id = serializers.CharField(validators=[])
 
     class Meta:
@@ -91,39 +230,10 @@ class UserOwnerSiteUpdateializer(serializers.ModelSerializer):
             'ru_last_name',
             'role'
         )
-
-
-class NewUserOwnerSiteCreateSerializer(BaseUserCreateSerializer):
-    class Meta:
-        model = User
-        fields = (
-            'id',
-            'username',
-            'email',
-            'phone',
-            'first_name',
-            'last_name',
-            'ru_first_name',
-            'ru_last_name',
-            'password',
-            'role'
-        )
-
-    def validate_password(self, value):
-        validate_password(value)
-        return value
-    
-    def create(self, validated_data):
-        if (validated_data['role'] == 'admin'):
-            validated_data['is_superuser'] = True
-            validated_data['is_staff'] = True
-        user = super().create(validated_data)
-        return user
       
 
 class UpdateOwnerSiteSerializer(serializers.ModelSerializer):
-
-    user = UserOwnerSiteUpdateializer()
+    user = UpdateUserForUpdateOwnerSiteSerializer()
     messangers = MessangerSerializer(many=True,)
     ru_messangers = MessangerSerializer(many=True,)
 
@@ -170,23 +280,12 @@ class UpdateOwnerSiteSerializer(serializers.ModelSerializer):
         return instance
 
 
-class ImageCreateSerializer(serializers.ModelSerializer):
-    small_thumbnail = ThumbnailSerializer(alias_name='small', source='image', read_only=True)
-
-    class Meta:
-        model = Image
-        fields = ('id', 'image', 'small_thumbnail')
-
-
 class ProjectCreateSerializer(serializers.ModelSerializer):
     images = serializers.ListField(
         child=serializers.ImageField(
             max_length=100000, allow_empty_file=False, use_url=False),
         write_only=True
     )
-
-    existing_images = ImageCreateSerializer(
-        source='images', many=True, read_only=True)
     
     images_for_delete = serializers.ListField(
         child=serializers.IntegerField(),
@@ -196,7 +295,7 @@ class ProjectCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Project
-        fields = ('id', 'title', 'description', 'images', 'existing_images', 'images_for_delete')
+        fields = ('id', 'title', 'description', 'images', 'images_for_delete')
 
     def create(self, validated_data):
 
@@ -228,23 +327,8 @@ class ProjectCreateSerializer(serializers.ModelSerializer):
 
         return super().update(instance, validated_data)
 
-class ImageShowSerializer(serializers.ModelSerializer):
-    image_url = serializers.SerializerMethodField()
-    small_thumbnail = ThumbnailSerializer(alias_name='small', source='image', read_only=True)
-    medium_thumbnail = ThumbnailSerializer(alias_name='medium', source='image', read_only=True)
-    large_thumbnail = ThumbnailSerializer(alias_name='large', source='image', read_only=True)
-    fullscreen_thumbnail = ThumbnailSerializer(alias_name='fullscreen', source='image', read_only=True)
-
-    class Meta:
-        model = Image
-        fields = ('id', 'image_url', 'small_thumbnail', 'medium_thumbnail','large_thumbnail', 'fullscreen_thumbnail')
-
-    def get_image_url(self, obj):
-        return obj.image.url
-
 
 class ProjectShowSerializer(serializers.ModelSerializer):
-
     images = ImageShowSerializer(many=True, read_only=True)
 
     class Meta:
@@ -252,16 +336,13 @@ class ProjectShowSerializer(serializers.ModelSerializer):
         fields = ('id', 'title', 'description', 'images')
 
 
-class ImageOwnerSiteCreateSerializer(serializers.ModelSerializer):
+class OwnerSiteImageCreateSerializer(serializers.ModelSerializer):
     images = serializers.ListField(
         child=serializers.ImageField(
             max_length=100000, allow_empty_file=False, use_url=False),
         write_only=True,
         required=False
     )
-
-    existing_images = ImageCreateSerializer(
-        source='images', many=True, read_only=True)
     
     images_for_delete = serializers.ListField(
         child=serializers.IntegerField(),
@@ -276,7 +357,7 @@ class ImageOwnerSiteCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = OwnerSiteImage
-        fields = ('owner_id', 'images', 'existing_images', 'images_for_delete')
+        fields = ('owner_id', 'images', 'images_for_delete')
 
     def create(self, validated_data):
 
@@ -300,6 +381,7 @@ class ImageOwnerSiteCreateSerializer(serializers.ModelSerializer):
             OwnerSiteImage.objects.filter(id=image_id).delete()
 
         return Response(status=status.HTTP_201_CREATED)
+   
 
 class CustomSetPasswordSerializer(SetPasswordSerializer):
 

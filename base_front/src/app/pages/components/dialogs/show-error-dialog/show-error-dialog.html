@@ -10,21 +10,20 @@
     <div
         *ngIf="errorService.error$ | async as error"
     >
-        <p *ngIf="error.error?.detail">
-            {{error.error?.detail}}
-        </p>
-        <p *ngIf="error.error?.non_field_errors">
-            {{error.error?.non_field_errors[0]}}
-        </p>
-        <p *ngIf="error.error?.current_password">
-            {{error.error?.current_password[0]}}
-        </p>
-        <p *ngIf="error.error?.new_password">
-            {{error.error?.new_password[0]}}
-        </p>
-        <p *ngIf="error.error?.token">
-            {{error.error?.token[0]}}
-        </p>
+        <div *ngFor="let item of showErrors | keyvalue" class="mb-4">
+            <p>ERROR of {{item.key}}.</p>
+            @if(!!errorTypeIsArray(item.value)){
+                @for(text of errorTypeIsArray(item.value); track $index){
+                    <p>{{item.key}}: {{text}}</p>
+                }
+            } @else {
+                <div *ngFor="let nextItem of item.value | keyvalue">
+                    @for(text of nextItem.value; track $index){
+                        <p>{{item.key}} {{nextItem.key}}: {{text}}</p>
+                    }
+                </div>
+            }
+        </div>
         <p *ngIf="error.message">
             {{error.message}}
         </p>

@@ -1,10 +1,11 @@
 from django.contrib import admin
 
 # Register your models here.
-from .models import OwnerSite, Messanger, User, OwnerSiteMessangers, OwnerSiteRuMessangers
+from .models import OwnerSite, Messanger, User, OwnerSiteMessangers, OwnerSiteRuMessangers, UserMessanger
 
 admin.site.register(User)
 admin.site.register(OwnerSite)
 admin.site.register(Messanger)
 admin.site.register(OwnerSiteMessangers)
 admin.site.register(OwnerSiteRuMessangers)
+admin.site.register(UserMessanger)

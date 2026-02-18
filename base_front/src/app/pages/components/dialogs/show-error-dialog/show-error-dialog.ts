@@ -4,6 +4,7 @@ import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from "primeng/button";
 import { CommonModule } from '@angular/common';
 import { LoadingService } from '../../../../layout/service/loading.service';
+import { ErrorInterface } from '@models/errors';
 
 
 @Component({
@@ -15,6 +16,7 @@ import { LoadingService } from '../../../../layout/service/loading.service';
 export class ShowErrorDialog {
 
   visible: boolean = false
+  showErrors: ErrorInterface = {}
 
   public errorService = inject(ErrorService)
   private loadingService = inject(LoadingService)
@@ -23,10 +25,22 @@ export class ShowErrorDialog {
     this.hasError()
   }
 
+  errorTypeIsArray(error: any): string[] | null {
+    if(Array.isArray(error)) {
+      return error
+    } else if(typeof error === 'string') {
+      return [error]
+    } else {
+      return null
+    } 
+  }
+
   private hasError()  {
     this.errorService.error$.subscribe(data => {
       if(data) {
+        this.showErrors = data.error
         this.visible = true
+
       }
     })
   }

@@ -4,6 +4,7 @@ import {inject, Injectable} from "@angular/core";
 import {TokenService} from "@services/storages/token.service";
 import {AuthService} from "@services/auth.service";
 import {constants} from "@models/constants/constants";
+import { Router } from "@angular/router";
 
 const errorDetail = 'No active account found with the given credentials'
 
@@ -13,6 +14,7 @@ export class AuthInterceptor implements HttpInterceptor{
   private refreshTokenSubject:  BehaviorSubject<any> = new BehaviorSubject<any>(null)
   private tokenService = inject(TokenService)
   private authService = inject(AuthService)
+  private router = inject(Router)
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     let authReq = req
@@ -56,6 +58,8 @@ export class AuthInterceptor implements HttpInterceptor{
           this.isRefreshing = false
           if(err.status === 401){
             this.tokenService.signOut()
+            console.log('logout')
+            this.router.navigate(['/auth/login']).then(r => r)
           }
           return throwError(err)
         })

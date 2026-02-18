@@ -1,0 +1,411 @@
+import { Component, inject, OnInit, ViewChild, effect } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
+import { CheckboxModule } from 'primeng/checkbox';
+import { InputTextModule } from 'primeng/inputtext';
+import { PasswordModule } from 'primeng/password';
+import { RippleModule } from 'primeng/ripple';
+import { AuthService } from '@services/auth.service';
+import { DialogModule } from "primeng/dialog";
+import { Toast } from "primeng/toast";
+import { MessageService } from 'primeng/api';
+import { LayoutService } from '../../layout/service/layout.service';
+import { CommonModule } from '@angular/common';
+import { SelectModule } from 'primeng/select';
+import { AddUserMessangerForm } from "@pages/components/add-user-messanger-form/add-user-messanger-form";
+import { TooltipModule } from 'primeng/tooltip';
+import { Dispatcher } from '@ngrx/signals/events';
+import { createAuthUserInfo, deleteAuthUserInfo, loadAuthUserInfo, updateAuthUserInfo } from './store/uesr-api-events';
+import { AuthUserState } from './store/user-state';
+import { ConfigService } from '@services/config.service';
+import { Router, RouterModule } from '@angular/router';
+
+
+@Component({
+    selector: 'app-sign-up',
+    standalone: true,
+    imports: [
+        CommonModule,
+        ButtonModule,
+        CheckboxModule,
+        InputTextModule,
+        PasswordModule,
+        RouterModule,
+        FormsModule,
+        RippleModule,
+        ReactiveFormsModule,
+        DialogModule,
+        Toast,
+        SelectModule,
+        AddUserMessangerForm,
+        TooltipModule
+    ],
+    providers: [MessageService],
+    styleUrl: './forms-style.scss',
+    template: `<p-toast style="width: 300px;" />
+        <p-dialog header="{{layoutService.isEnLanguage() ? 'Do you want to delete your profile?' : 'Вы действительно хотите удалить ваш профиль?'}}" [modal]="true" [(visible)]="visible_del_profile_dialog" [style]="{ width: '35rem' }">
+            <span class="p-text-secondary block mb-8">{{layoutService.isEnLanguage() ? 'Input your password.' : 'Введите ваш пароль.'}}</span>
+            <form 
+                [formGroup]="deleteProfileForm"
+                class="flex items-center gap-4 mb-8"
+            >
+                <label for="current_password" class="font-semibold w-24">{{layoutService.isEnLanguage() ? 'Password' : 'Пароль'}}</label>
+                <input pInputText id="current_password" class="flex-auto w-full" autocomplete="off" placeholder="{{layoutService.isEnLanguage() ? 'Input your password' : 'Введите ваш пароль'}}" formControlName="current_password"/>
+            </form>
+            <div class="flex justify-end gap-2">
+                <p-button [disabled]="deleteProfileForm.invalid" label="{{layoutService.isEnLanguage() ? 'Delete profile' : 'Удалить профиль'}}" (click)="deleteAuthUserProfile()" />
+            </div>
+        </p-dialog>
+        <div class="flex items-center justify-center overflow-hidden">
+            <div class="flex flex-col items-center justify-center">
+                <div style="border-radius: 56px; padding: 0.3rem; background: var(--primary-color)">
+                    <div class="w-full bg-surface-0 dark:bg-surface-900 py-5 px-8 xs:px-10 sm:px-20" style="border-radius: 53px">
+                        <div class="text-center mb-8" style="justify-items: center;">
+                            <img style="margin-bottom: 1rem;" src="sign_up.ico" alt="Logo">
+                            <div class="text-surface-900 dark:text-surface-0 text-3xl mb-4" style="font-weight: 700;">{{pageTitle}}</div>
+                        </div>
+
+                        <form 
+                            [formGroup]="signUpForm"
+                        >
+                            <div class="grid grid-cols-12 gap-4">
+                                <div class="col-span-12 lg:col-span-6">
+                                    <label for="username" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Username' : 'Имя пользователя'}}</label>
+                                    <input pInputText id="username" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input username' : 'Введите имя пользователя'}}" class="w-full md:w-110 mb-4"
+                                        formControlName='username'
+                                        [invalid]="signUpForm.get('username')?.invalid && signUpForm.get('username')?.touched"
+                                    />
+                                    <label for="email" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Email' : 'Электронная почта'}}</label>
+                                    <input pInputText id="email" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input email' : 'Введите адрес электронной почты'}}" class="w-full md:w-110 mb-4"
+                                        formControlName="email"
+                                        [invalid]="signUpForm.get('email')?.invalid && signUpForm.get('email')?.touched"
+                                    />
+                                    <label for="phone" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Phone' : 'Телефон'}}</label>
+                                    <input pInputText id="phone" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input phone' : 'Введите номер телефона'}}" class="w-full md:w-110 mb-4"
+                                        formControlName="phone"
+                                        [invalid]="signUpForm.get('phone')?.invalid && signUpForm.get('phone')?.touched"
+                                    />
+                                    @if(!authService.isAuthenticated()){
+                                        <label for="password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">{{layoutService.isEnLanguage() ? 'Password' : 'Пароль'}}</label>
+                                        <p-password id="password"placeholder="{{layoutService.isEnLanguage() ? 'Input password' : 'Введите пароль'}}" [toggleMask]="true" styleClass="mb-4" [fluid]="true" [feedback]="false"
+                                            formControlName='password'
+                                            [invalid]="signUpForm.get('password')?.invalid && signUpForm.get('password')?.touched"
+                                        ></p-password>
+                                    }
+                                </div>
+                                <div class="col-span-12 lg:col-span-6">
+                                    <label for="first_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'First name' : 'Имя'}}</label>
+                                    <input pInputText id="first_name" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input first name' : 'Введите имя'}}" class="w-full md:w-110 mb-4"
+                                        formControlName="first_name" 
+                                        [invalid]="signUpForm.get('first_name')?.invalid && signUpForm.get('first_name')?.touched"
+                                    />
+
+                                    <label for="last_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Last name' : 'Фамилия'}}</label>
+                                    <input pInputText id="last_name" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input last name' : 'Введите фамилию'}}" class="w-full md:w-110 mb-4"
+                                        formControlName="last_name"
+                                        [invalid]="signUpForm.get('last_name')?.invalid && signUpForm.get('last_name')?.touched"
+                                    />
+
+                                    <label for="role" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Role' : 'Роль'}}</label>
+                                    <p-select [options]="roles" id="role" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Select role' : 'Выберите роль'}}" class="w-full md:w-110 mb-4"
+                                        formControlName="role"
+                                        [optionLabel]="layoutService.isEnLanguage() ? 'name' : 'ru_name'"
+                                        optionValue="code"
+                                        panelStyleClass="custom-select-panel"
+                                        [invalid]="signUpForm.get('role')?.invalid && signUpForm.get('role')?.touched"
+                                    />
+                                    
+                                    <div class="mb-8">
+                                        @if(!authService.isAuthenticated()){
+                                            <label for="re_password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">{{layoutService.isEnLanguage() ? 'Re-enter password' : 'Повторите пароль'}}</label>
+                                            <p-password id="re_password" placeholder="{{layoutService.isEnLanguage() ? 'Re enter password' : 'Повторите пароль'}}" [toggleMask]="true" class="w-full md:w-110" [fluid]="true" [feedback]="false"
+                                                formControlName='re_password'
+                                                [invalid]="signUpForm.get('password')?.invalid && signUpForm.get('password')?.touched || !checkPasswords && signUpForm.get('re_password')?.touched"
+                                            ></p-password>
+
+                                            @if(!checkPasswords){
+                                            <small [style]="{color: 'var(--p-inputtext-invalid-border-color)'}">{{layoutService.isEnLanguage() ? 'Passwords do not match' : 'Пароли не совпадают'}}</small>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <app-add-user-messanger-form></app-add-user-messanger-form>
+                        <h4>{{layoutService.isEnLanguage()? 'User image': 'Фото пользователя'}}</h4>
+                        @if(authUserState.authUser().existing_image && !delFoto){
+                            <div class="flex justify-left flex-wrap" style="max-width: 840px;">
+                                <div class="flex gap-1 items-center mb-2">
+                                    <img [src]="configService.setBackendEndpoint(authUserState.authUser().small_thumbnail)" alt="User image">
+                                    <button
+                                        class="smallBTN layout-topbar-action "
+                                        pTooltip="{{layoutService.isEnLanguage() ? 'Delete foto' : 'Удалить фото'}}" 
+                                        tooltipPosition="bottom"
+                                        (click)="deleteFoto()"
+                                    >
+                                        <i class="pi pi pi-times smallIconBTN"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        } @else {
+                            <form id="imageForm">
+                                <div class="flex justify-between">
+                                    <div>
+                                        @for(imageName of uploadedFileNames; track imageName) {
+                                            <p class="mb-02">{{imageName}}</p>
+                                        }
+                                    </div>
+                                    <div>
+                                        <input id="" type="file" style="display: none;"
+                                            (change)="onFileSelected($event)" #fileUpload>
+                                        <div>
+                                            <button
+                                                class="middleBTN layout-topbar-action "
+                                                type="button"
+                                                pTooltip="{{layoutService.isEnLanguage() ? 'Add foto' : 'Добавить фото'}}" 
+                                                tooltipPosition="bottom"
+                                                (click)="fileUpload.click()"
+                                                [disabled]="uploadedFiles.length > 0"
+                                            >
+                                                <i class="pi pi-plus-circle smallIconBTN" [ngClass]="{'p-disabled': uploadedFiles.length > 0}">{{layoutService.isEnLanguage() ? ' Foto' : ' Фото'}}</i>
+                                            </button>
+                                            <button
+                                                class="middleBTN layout-topbar-action "
+                                                type="reset"
+                                                pTooltip="{{layoutService.isEnLanguage() ? 'Clear foto' : 'Очистить фото'}}" 
+                                                tooltipPosition="bottom"
+                                                (click)="clearFileSelected()"
+                                                [disabled]="uploadedFiles.length === 0"
+                                            >
+                                                <i class="pi pi pi-times smallIconBTN" [ngClass]="{'p-disabled': uploadedFiles.length === 0}">{{layoutService.isEnLanguage() ? ' Foto' : ' Фото'}}</i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        }
+                         <div class="flex btn-direction justify-between items-center">
+                            <p-button
+                                label="{{signUpBtnTitile}}"
+                                type="submit"
+                                class="btn-mb"
+                                (click)="signUp()"
+                            ></p-button>
+                            @if(authService.isAuthenticated()){
+                                <p-button
+                                    label="{{layoutService.isEnLanguage() ? 'Change password' : 'Изменить пароль'}}"
+                                    class="btn-mb"
+                                    routerLink="/change-password"
+                                ></p-button>
+                                <button
+                                    class="layout-topbar-action"
+                                    pTooltip="{{layoutService.isEnLanguage() ? 'Delete user profile' : 'Удалить профиль пользователя'}}" 
+                                    tooltipPosition="top"
+                                    (click)="visible_del_profile_dialog = true"
+                                >
+                                    <i class="pi pi pi-times"></i>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `
+})
+export class SignUp implements OnInit {
+    @ViewChild(AddUserMessangerForm) addUserMessangerForm!: AddUserMessangerForm
+
+    visible_del_profile_dialog: boolean = false
+    uploadedFiles: File[] = [];
+    uploadedFileNames: string[] = [];
+    countUploadedFileNames: number = 3
+    delFoto: boolean = false
+
+    private formBuilder = inject(FormBuilder)
+    public authService = inject(AuthService)
+    private messageService = inject(MessageService)
+    public layoutService = inject(LayoutService)
+    readonly dispatcher = inject(Dispatcher)
+    public authUserState = inject(AuthUserState)
+    public configService = inject(ConfigService)
+    private router = inject(Router)
+
+    roles = [
+        { name: 'Rider', ru_name: 'Райдер', code: 'rider' },
+        { name: 'Instructor', ru_name: 'Инструктор', code: 'instructor' }
+    ]
+
+    signUpForm: FormGroup = this.formBuilder.group({
+        id: [''],
+        username: ['', [Validators.required]],
+        email: ['', [Validators.required, Validators.email]],
+        first_name: ['', [Validators.required]],
+        last_name: ['', [Validators.required]],
+        phone: ['', [Validators.required]],
+        role: ['', [Validators.required]],
+        password: ['', [Validators.required]],
+        re_password: ['', [Validators.required]]
+    })
+
+    deleteProfileForm: FormGroup = this.formBuilder.group({
+        current_password: ['', [Validators.required]],
+    })
+
+    constructor() {
+        effect(() => {
+            if (this.authUserState.successUpdate()){
+                this.delFoto = false
+                this.clearFileSelected()
+            }
+            if (this.authUserState.successDelete()){
+                this.authUserState.reset()
+                this.authService.logOut()
+                this.router.navigate(['']).then(r => r)
+            }
+        })
+        if (this.authService.isAuthenticated()) {
+            this.dispatcher.dispatch(loadAuthUserInfo())
+        }
+    }
+
+    ngOnInit(): void {
+        if (this.authService.isAuthenticated()) {
+            this.signUpForm.controls['username'].disable()
+            setTimeout(() => {
+                let authUser = this.authUserState.authUser()
+                this.signUpForm.get('username')?.setValue(authUser.username)
+                this.signUpForm.get('email')?.setValue(authUser.email)
+                this.signUpForm.get('phone')?.setValue(authUser.phone)
+                this.signUpForm.get('first_name')?.setValue(authUser.first_name)
+                this.signUpForm.get('last_name')?.setValue(authUser.last_name)
+                this.signUpForm.get('role')?.setValue(authUser.role)
+                this.signUpForm.removeControl('password')
+                this.signUpForm.removeControl('re_password')
+                if (authUser?.messangers.length > 0) {
+                    for (let messanger of authUser.messangers) {
+                        this.addUserMessangerForm.messangers.push(this.formBuilder.group({
+                            messanger_name: [messanger.messanger_name, [Validators.required]],
+                            icon: [messanger.icon, [Validators.required]],
+                            link: [messanger.link, [Validators.required]],
+                            info: [messanger.info]
+                        }))
+                    }
+                }
+            }, 1000)
+        }
+    }
+
+    signUp() {
+        this.signUpForm.markAllAsTouched()
+        this.addUserMessangerForm.getFormData()
+        if (this.signUpForm.invalid || this.addUserMessangerForm.userMessangersForm.invalid) {
+            if (this.layoutService.isEnLanguage()) {
+                this.messageService.add({ severity: 'error', summary: 'Error', detail: `Please fill in all required fields` })
+            } else {
+                this.messageService.add({ severity: 'error', summary: 'Ошибка', detail: `Пожалуйста, заполните все обязательные поля` })
+            }
+        } else {
+            if(this.authService.isAuthenticated()) {
+                this.dispatcher.dispatch(updateAuthUserInfo(this.createFormDataForUpdate()))
+            }else{
+                this.dispatcher.dispatch(createAuthUserInfo(this.createFormData()))
+            }
+        }
+    }
+
+    private createFormData(): FormData {
+        const formData = new FormData()
+        formData.append('username', this.signUpForm.get('username')?.value)
+        formData.append('email', this.signUpForm.get('email')?.value)
+        formData.append('first_name', this.signUpForm.get('first_name')?.value)
+        formData.append('last_name', this.signUpForm.get('last_name')?.value)
+        formData.append('phone', this.signUpForm.get('phone')?.value)
+        formData.append('role', this.signUpForm.get('role')?.value)
+        formData.append('password', this.signUpForm.get('password')?.value)
+        for (let file in this.uploadedFiles) {
+            if (typeof this.uploadedFiles[file] === 'object') {
+                formData.append('user_image', this.uploadedFiles[file])
+            }
+        }
+        if (this.addUserMessangerForm.messangers.value.length > 0) {
+            for (let messanger in this.addUserMessangerForm.messangers.value) {
+                formData.append('messangers', JSON.stringify(this.addUserMessangerForm.messangers.value[messanger]))
+            }
+        }
+        return formData
+    }
+
+    private createFormDataForUpdate(): FormData {
+        const formData = new FormData()
+        formData.append('username', this.signUpForm.get('username')?.value)
+        formData.append('email', this.signUpForm.get('email')?.value)
+        formData.append('first_name', this.signUpForm.get('first_name')?.value)
+        formData.append('last_name', this.signUpForm.get('last_name')?.value)
+        formData.append('phone', this.signUpForm.get('phone')?.value)
+        formData.append('role', this.signUpForm.get('role')?.value)
+        formData.append('del_image', this.delFoto.toString())
+        for (let file in this.uploadedFiles) {
+            if (typeof this.uploadedFiles[file] === 'object') {
+                formData.append('user_image', this.uploadedFiles[file])
+            }
+        }
+        if (this.addUserMessangerForm.messangers.value.length > 0) {
+            for (let messanger in this.addUserMessangerForm.messangers.value) {
+                formData.append('update_messangers', JSON.stringify(this.addUserMessangerForm.messangers.value[messanger]))
+            }
+        }
+        return formData
+    }
+
+    get pageTitle(): string {
+        if (this.authService.isAuthenticated()) {
+            return this.layoutService.isEnLanguage() ? 'Change user data' : 'Изменить данные пользователя'
+        } else {
+            return this.layoutService.isEnLanguage() ? 'Sign up to continue' : 'Зарегистрируйтесь, чтобы продолжить'
+        }
+    }
+
+    get signUpBtnTitile(): string {
+        if (this.authService.isAuthenticated()) {
+            return this.layoutService.isEnLanguage() ? 'Save changes' : 'Сохранить изменения'
+        } else {
+            return this.layoutService.isEnLanguage() ? 'Sign up' : 'Зарегистрироваться'
+        }
+    }
+
+    get checkPasswords(): boolean {
+        return this.signUpForm.get('password')?.value === this.signUpForm.get('re_password')?.value
+    }
+
+    onFileSelected(event: any) {
+        let count = 0
+        for (let file in event.target.files) {
+            if (typeof event.target.files[file] === 'object') {
+                this.uploadedFiles.push(event.target.files[file])
+                count++
+                if (count < this.countUploadedFileNames) {
+                    event.target.files[file].name.length > 10 ?
+                        this.uploadedFileNames.push(event.target.files[file].name.slice(0, 10) + '...') :
+                        this.uploadedFileNames.push(event.target.files[file].name)
+                } else if (count === this.countUploadedFileNames) {
+                    this.uploadedFileNames.push('.................')
+                }
+
+            }
+        }
+    }
+    clearFileSelected() {
+        this.uploadedFileNames = []
+        this.uploadedFiles = []
+    }
+
+    deleteFoto() {
+        this.delFoto = true
+    }
+
+    deleteAuthUserProfile() {
+        this.dispatcher.dispatch(deleteAuthUserInfo(this.deleteProfileForm.value))
+    }
+
+}

@@ -20,12 +20,14 @@ import { LoadingService } from '../../layout/service/loading.service';
 import { switchMap } from 'rxjs';
 import { ErrorService } from '@services/error.service';
 
+const MAX_MESSANGERS = 5;
 
 @Component({
     selector: 'app-owner-update',
     standalone: true,
     imports: [ButtonModule, CheckboxModule, InputTextModule, TextareaModule, FormsModule, RouterModule, RippleModule, ReactiveFormsModule, TooltipModule, CommonModule, Toast],
     providers: [MessageService],
+    styleUrl: './forms-style.scss',
     template: `
         <p-toast style="width: 300px;" />
         <div class="flex items-center justify-center overflow-hidden">
@@ -60,46 +62,46 @@ import { ErrorService } from '@services/error.service';
                             
                             <h4 style="text-align: end;">Owner data</h4>
                             <div class="grid grid-cols-12 gap-4">
-                                <div class="col-span-6">
+                                <div class="col-span-12 lg:col-span-6">
                                     <label for="label" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site label</label>
-                                    <input pInputText id="label" type="text" placeholder=">Owner site label" formControlName="label" class="w-full md:w-120 mb-4"
+                                    <input pInputText id="label" type="text" placeholder=">Owner site label" formControlName="label" class="w-full md:w-110 mb-4"
                                     />
 
                                     <label for="ru_label" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site ru_label</label>
-                                    <input pInputText id="ru_label" type="text" placeholder=">Owner site ru_label" formControlName="ru_label" class="w-full md:w-120 mb-4"
+                                    <input pInputText id="ru_label" type="text" placeholder=">Owner site ru_label" formControlName="ru_label" class="w-full md:w-110 mb-4"
                                     />
                                 </div>
-                                <div class="col-span-6" formGroupName="user">
+                                <div class="col-span-12 lg:col-span-6" formGroupName="user">
                                     <label for="username" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site username</label>
-                                    <input pInputText id="username" type="text" placeholder=">Owner site username" formControlName="username" class="w-full md:w-120 mb-4"
+                                    <input pInputText id="username" type="text" placeholder=">Owner site username" formControlName="username" class="w-full md:w-110 mb-4"
                                     />
 
                                     <label for="email" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site email</label>
-                                    <input pInputText id="email" type="text" placeholder=">Owner site email" formControlName="email" class="w-full md:w-120 mb-4"
+                                    <input pInputText id="email" type="text" placeholder=">Owner site email" formControlName="email" class="w-full md:w-110 mb-4"
                                     />
 
                                     <label for="phone" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site phone</label>
-                                    <input pInputText id="phone" type="text" placeholder=">Owner site phone" formControlName="phone" class="w-full md:w-120 mb-4"
+                                    <input pInputText id="phone" type="text" placeholder=">Owner site phone" formControlName="phone" class="w-full md:w-110 mb-4"
                                     />
 
                                     <label for="first_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site first_name</label>
-                                    <input pInputText id="first_name" type="text" placeholder=">Owner site first_name" formControlName="first_name" class="w-full md:w-120 mb-4"
+                                    <input pInputText id="first_name" type="text" placeholder=">Owner site first_name" formControlName="first_name" class="w-full md:w-110 mb-4"
                                     />
 
                                     <label for="last_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site last_name</label>
-                                    <input pInputText id="last_name" type="text" placeholder=">Owner site last_name" formControlName="last_name" class="w-full md:w-120 mb-4"
+                                    <input pInputText id="last_name" type="text" placeholder=">Owner site last_name" formControlName="last_name" class="w-full md:w-110 mb-4"
                                     />
 
                                     <label for="ru_first_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site ru_first_name</label>
-                                    <input pInputText id="ru_first_name" type="text" placeholder=">Owner site ru_first_name" formControlName="ru_first_name" class="w-full md:w-120 mb-4"
+                                    <input pInputText id="ru_first_name" type="text" placeholder=">Owner site ru_first_name" formControlName="ru_first_name" class="w-full md:w-110 mb-4"
                                     />
 
                                     <label for="ru_last_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site ru_last_name</label>
-                                    <input pInputText id="ru_last_name" type="text" placeholder=">Owner site ru_last_name" formControlName="ru_last_name" class="w-full md:w-120 mb-4"
+                                    <input pInputText id="ru_last_name" type="text" placeholder=">Owner site ru_last_name" formControlName="ru_last_name" class="w-full md:w-110 mb-4"
                                     />
 
                                     <label for="role" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site role</label>
-                                    <input pInputText id="role" type="text" placeholder=">Owner site role" formControlName="role" class="w-full md:w-120 mb-4"
+                                    <input pInputText id="role" type="text" placeholder=">Owner site role" formControlName="role" class="w-full md:w-110 mb-4"
                                     />
                                 </div>
                             </div>
@@ -107,21 +109,21 @@ import { ErrorService } from '@services/error.service';
                             @if(messangers.value.length > 0){
                                 <h4 style="text-align: end;">Owner site messangers</h4>
                                 <div formArrayName="messangers" class="grid grid-cols-12 gap-4">
-                                    <div *ngFor="let messanger of messangers.controls; let index = index" [formGroupName]="index" class="col-span-6">
+                                    <div *ngFor="let messanger of messangers.controls; let index = index" [formGroupName]="index" class="col-span-12 lg:col-span-6">
                                         <label for="messanger_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site messanger_name</label>
-                                        <input pInputText id="messanger_name" type="text" placeholder=">Owner site messanger_name" formControlName="messanger_name" class="w-full md:w-120 mb-4"
+                                        <input pInputText id="messanger_name" type="text" placeholder=">Owner site messanger_name" formControlName="messanger_name" class="w-full md:w-110 mb-4"
                                         />
 
                                         <label for="icon" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site icon</label>
-                                        <input pInputText id="icon" type="text" placeholder=">Owner site icon" formControlName="icon" class="w-full md:w-120 mb-4"
+                                        <input pInputText id="icon" type="text" placeholder=">Owner site icon" formControlName="icon" class="w-full md:w-110 mb-4"
                                         />
 
                                         <label for="link" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site link</label>
-                                        <input pInputText id="link" type="text" placeholder=">Owner site link" formControlName="link" class="w-full md:w-120 mb-4"
+                                        <input pInputText id="link" type="text" placeholder=">Owner site link" formControlName="link" class="w-full md:w-110 mb-4"
                                         />
 
                                         <label for="info" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">Owner site info</label>
-                                        <textarea id="info" placeholder="Owner site info" rows="2" pTextarea formControlName='info' class="mb-4 w-full"></textarea>
+                                        <textarea id="info" placeholder="Owner site info" rows="2" pTextarea formControlName='info' class="w-full md:w-110 mb-4"></textarea>
                                         <div class="flex justify-end">
                                             <button
                                                 class="smallBTN layout-topbar-action "
@@ -149,21 +151,21 @@ import { ErrorService } from '@services/error.service';
                             @if(ru_messangers.value.length > 0){
                                 <h4 style="text-align: end;">Owner site ru_messangers</h4>
                                 <div formArrayName="ru_messangers" class="grid grid-cols-12 gap-4">
-                                    <div *ngFor="let ru_messanger of ru_messangers.controls; let index = index" [formGroupName]="index" class="col-span-6">
+                                    <div *ngFor="let ru_messanger of ru_messangers.controls; let index = index" [formGroupName]="index" class="col-span-12 lg:col-span-6">
                                         <label for="messanger_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site messanger_name</label>
-                                        <input pInputText id="messanger_name" type="text" placeholder=">Owner site messanger_name" formControlName="messanger_name" class="w-full md:w-120 mb-4"
+                                        <input pInputText id="messanger_name" type="text" placeholder=">Owner site messanger_name" formControlName="messanger_name" class="w-full md:w-110 mb-4"
                                         />
 
                                         <label for="icon" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site icon</label>
-                                        <input pInputText id="icon" type="text" placeholder=">Owner site icon" formControlName="icon" class="w-full md:w-120 mb-4"
+                                        <input pInputText id="icon" type="text" placeholder=">Owner site icon" formControlName="icon" class="w-full md:w-110 mb-4"
                                         />
 
                                         <label for="link" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Owner site link</label>
-                                        <input pInputText id="link" type="text" placeholder=">Owner site link" formControlName="link" class="w-full md:w-120 mb-4"
+                                        <input pInputText id="link" type="text" placeholder=">Owner site link" formControlName="link" class="w-full md:w-110 mb-4"
                                         />
 
                                         <label for="info" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">Owner site info</label>
-                                        <textarea id="info" placeholder="Owner site info" rows="2" pTextarea formControlName='info' class="mb-4 w-full"></textarea>
+                                        <textarea id="info" placeholder="Owner site info" rows="2" pTextarea formControlName='info' class="w-full md:w-110 mb-4"></textarea>
                                         <div class="flex justify-end">
                                             <button
                                                 class="smallBTN layout-topbar-action "
@@ -244,10 +246,10 @@ import { ErrorService } from '@services/error.service';
                                 }
                             </div>
                         }
-                        <div class="flex justify-between">
+                        <div class="flex btn-direction justify-between">
                             <p-button
                                 label="Update site Owner data"
-                                styleClass="mb-8"
+                                class="btn-mb"
                                 type="submit"
                                 [disabled]="updateOwnerForm.invalid || lockUpdateBTN || noImagesForUpdate"
                                 (click)="ownerSiteUpdate()"
@@ -255,6 +257,7 @@ import { ErrorService } from '@services/error.service';
 
                             <p-button
                                 label="Change site Owner password"
+                                class="btn-mb"
                                 styleClass="mb-8"
                                 routerLink="/change-password"
                             ></p-button>
@@ -326,8 +329,8 @@ export class OwnerUpdate implements OnInit {
                 ru_last_name: ['', [Validators.required]],
                 role: [{ value: '', disabled: true }, [Validators.required]]
             }),
-            messangers: this.formBuilder.array([], Validators.maxLength(4)),
-            ru_messangers: this.formBuilder.array([], Validators.maxLength(4)),
+            messangers: this.formBuilder.array([], Validators.maxLength(MAX_MESSANGERS)),
+            ru_messangers: this.formBuilder.array([], Validators.maxLength(MAX_MESSANGERS)),
             label: ['', [Validators.required]],
             ru_label: ['', [Validators.required]]
         })
@@ -374,7 +377,7 @@ export class OwnerUpdate implements OnInit {
     }
 
     addMessanger() {
-        if (this.messangers.length < 4) {
+        if (this.messangers.length < MAX_MESSANGERS) {
             this.messangers.push(this.createMessangerForm())
         } else {
             this.messageService.add({ severity: 'contrast', summary: 'Rejected', detail: 'Limit is over!' });
@@ -387,7 +390,7 @@ export class OwnerUpdate implements OnInit {
     }
 
     addRuMessanger() {
-        if (this.ru_messangers.length < 4) {
+        if (this.ru_messangers.length < MAX_MESSANGERS) {
             this.ru_messangers.push(this.createMessangerForm())
         } else {
             this.messageService.add({ severity: 'contrast', summary: 'Rejected', detail: 'Limit is over!' });

@@ -1,0 +1,13 @@
+.btn-direction {
+    flex-direction: row;
+}
+
+@media (max-width: 430px) {
+    .btn-direction {
+        flex-direction: column;
+    }
+    .btn-mb {
+        margin-bottom: 0.3rem;
+    }
+
+}

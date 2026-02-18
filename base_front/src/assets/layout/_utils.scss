@@ -27,3 +27,7 @@
 .no-wrap {
     white-space: nowrap;
 }
+
+.custom-select-panel .p-select-option.p-select-option-selected {
+    color: white !important;
+}

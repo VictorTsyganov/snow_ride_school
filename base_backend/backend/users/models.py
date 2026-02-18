@@ -13,10 +13,14 @@ class User(AbstractUser):
 
     USER = 'user'
     ADMIN = 'admin'
+    RIDER = 'rider'
+    INSTRUCTOR = 'instructor'
 
     USER_ROLES = (
         (USER, 'Пользователь'),
         (ADMIN, 'Администратор'),
+        (RIDER, 'Райдер'),
+        (INSTRUCTOR, 'Инструктор'),
     )
 
     username = models.CharField(
@@ -26,27 +30,32 @@ class User(AbstractUser):
     )
     email = models.EmailField(
         verbose_name='email_address',
-        max_length=254
+        max_length=254,
+        unique=True
     )
     phone = PhoneNumberField(
         verbose_name='phone_number',
         region='RU',
     )
     first_name = models.CharField(
-        verbose_name='owner_name',
+        verbose_name='first_name',
         max_length=150
     )
     last_name = models.CharField(
-        verbose_name='owner_last_name',
+        verbose_name='last_name',
         max_length=150
     )
     ru_first_name = models.CharField(
-        verbose_name='ru_owner_name',
-        max_length=150
+        verbose_name='ru_first_name',
+        max_length=150,
+        blank=True,
+        null=True
     )
     ru_last_name = models.CharField(
-        verbose_name='ru_owner_last_name',
-        max_length=150
+        verbose_name='ru_last_name',
+        max_length=150,
+        blank=True,
+        null=True
     )
     password = models.CharField(
         verbose_name='password',
@@ -60,6 +69,18 @@ class User(AbstractUser):
         default=USER,
         blank=True
     )
+    user_image = ThumbnailerImageField(
+        verbose_name='user_image',
+        upload_to='users_images/',
+        blank=True,
+        null=True,
+    )
+
+    def delete(self, *args, **kwargs):
+        if self.user_image:
+            if os.path.isfile(self.user_image.path):
+                os.remove(self.user_image.path)
+        super(User, self).delete(*args, **kwargs)
 
     class Meta:
         ordering = ('id',)
@@ -76,6 +97,61 @@ class User(AbstractUser):
             or self.is_superuser
             or self.is_staff
         )
+
+class UserMessanger(models.Model):
+    """Model user messanger."""
+
+    TELEGRAM = 'pi pi-telegram'
+    WHATSAPP = 'pi pi-whatsapp'
+    INSTAGRAM = 'pi pi-instagram'
+    CUSTOM = 'pi pi-send'
+
+    USER_MESSENGER_ICONS = (
+        (TELEGRAM, 'Telegram'),
+        (WHATSAPP, 'WhatsApp'),
+        (INSTAGRAM, 'Instagram'),
+        (CUSTOM, 'Custom'),
+    )
+
+    messanger_name = models.CharField(
+        verbose_name='user_messanger_name',
+        max_length=50,
+    )
+
+    icon = models.CharField(
+        verbose_name='user_messanger_icon',
+        max_length=50,
+        choices=USER_MESSENGER_ICONS,
+        default=CUSTOM,
+    )
+    link = models.URLField(
+        verbose_name='user_messanger_link',
+        max_length=200,
+        unique=True
+    )
+    info = models.TextField(
+        verbose_name='user_messanger_info',
+        blank=True,
+        null=True
+    )
+    ru_info = models.TextField(
+        verbose_name='ru_user_messanger_info',
+        blank=True,
+        null=True
+    )
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='messangers',
+        verbose_name='user_messangers'
+    )
+    class Meta:
+        ordering = ('-id',)
+        verbose_name = 'user messanger'
+        verbose_name_plural = 'user messanger'
+
+    def __str__(self):
+        return self.messanger_name
 
 class Messanger(models.Model):
     """Model messanger."""
