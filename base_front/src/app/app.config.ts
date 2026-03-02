@@ -10,10 +10,12 @@ import { ConfigService } from '@services/config.service';
 import { Observable } from 'rxjs';
 import { authInterceptorProviders } from '@services/interceptors/auth-interceptor';
 import { AuthGuard } from '@services/guards/auth.guard';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
 export function initializeAppFactory(configService: ConfigService): () => Observable<any> {
   return () => configService.initializeApp()
- }
+}
 
 const MyPreset = definePreset(Aura, {
     semantic: {
@@ -41,6 +43,13 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideClientHydration(),
     provideHttpClient(),
+    provideTranslateService({
+      defaultLanguage: 'ru',
+      loader: provideTranslateHttpLoader({
+        prefix: './i18n/',
+        suffix: '.json'
+      })
+    }),
     importProvidersFrom(HttpClientModule, ),
     authInterceptorProviders,
     ConfigService,

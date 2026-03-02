@@ -1,7 +1,7 @@
 import { OwnerSiteStateInterface } from "@models/layout/owner-site";
 import {signalStore, withState} from '@ngrx/signals'
 import {withReducer, on, withEffects, Events} from '@ngrx/signals/events'
-import { loadOwnerSite, loadOwnerSiteFailure, loadOwnerSiteSuccess } from "./owner-site-api-events";
+import { loadOwnerSite, loadOwnerSiteFailure, loadOwnerSiteSuccess, updateOwnerSite } from "./owner-site-api-events";
 import { inject } from "@angular/core";
 import { LayoutService } from "../service/layout.service";
 import { catchError, map, mergeMap, of } from "rxjs";
@@ -103,7 +103,9 @@ export const OwnerSiteState = signalStore(
                         map(ownerSite => loadOwnerSiteSuccess(ownerSite)),
                         catchError(errors => of(loadOwnerSiteFailure(errors)))
                     ))
-                )
+                ),
+            updateOwnerSite$: events
+                .on(updateOwnerSite)
         })    
     )
 )

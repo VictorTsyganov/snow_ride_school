@@ -1,5 +1,5 @@
 <p-toast style="width: 300px;" />
-<h4 style="text-align: end;">{{layoutService.isEnLanguage() ? 'Messengers' : 'Мессенджеры'}}</h4>
+<h4 style="text-align: end;">{{'MESSENGERS.LABEL' | translate}}</h4>
 @if(messangers.value.length > 0){
     <form 
         [formGroup]="userMessangersForm"
@@ -7,8 +7,8 @@
         <div formArrayName="messangers" class="grid grid-cols-12 gap-4">
             <div *ngFor="let messanger of messangers.controls; let index = index" [formGroupName]="index" class="col-span-12 lg:col-span-6">
                 
-                <label for="select_messanger" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Messanger' : 'Мессенджер'}}</label>
-                <p-select [options]="select_messangers" id="select_messanger" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Select messanger' : 'Выберите мессенджер'}}" class="w-full md:w-110 mb-4"
+                <label for="select_messanger" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'MESSENGERS.MESSENGER_FORM.MESSENGER_NAME_LABEL' | translate}}</label>
+                <p-select [options]="select_messangers" id="select_messanger" type="text" placeholder="{{'MESSENGERS.MESSENGER_FORM.MESSENGER_NAME_PLACEHOLDER' | translate}}" class="w-full md:w-110 mb-4"
                     [optionLabel]="layoutService.isEnLanguage() ? 'messanger_name' : 'ru_name'"
                     optionValue="messanger_name"
                     formControlName="messanger_name"
@@ -17,8 +17,8 @@
                     [invalid]="getMessanger(index).get('messanger_name')?.invalid && getMessanger(index).get('messanger_name')?.touched"
                 />
 
-                <label for="link" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Link' : 'Ссылка'}}</label>
-                <input pInputText id="link" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input link' : 'Введите ссылку'}}"
+                <label for="link" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'MESSENGERS.MESSENGER_FORM.MESSENGER_LINK_LABEL' | translate}}</label>
+                <input pInputText id="link" type="text" placeholder="{{'MESSENGERS.MESSENGER_FORM.MESSENGER_LINK_PLACEHOLDER' | translate}}"
                     formControlName="link"
                     [invalid]="getMessanger(index).get('link')?.invalid && getMessanger(index).get('link')?.touched"
                     class="w-full md:w-110 mb-4"

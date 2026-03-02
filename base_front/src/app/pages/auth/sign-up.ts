@@ -19,6 +19,7 @@ import { createAuthUserInfo, deleteAuthUserInfo, loadAuthUserInfo, updateAuthUse
 import { AuthUserState } from './store/user-state';
 import { ConfigService } from '@services/config.service';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 
 @Component({
@@ -38,22 +39,23 @@ import { Router, RouterModule } from '@angular/router';
         Toast,
         SelectModule,
         AddUserMessangerForm,
-        TooltipModule
+        TooltipModule,
+        TranslateModule
     ],
     providers: [MessageService],
     styleUrl: './forms-style.scss',
     template: `<p-toast style="width: 300px;" />
-        <p-dialog header="{{layoutService.isEnLanguage() ? 'Do you want to delete your profile?' : 'Вы действительно хотите удалить ваш профиль?'}}" [modal]="true" [(visible)]="visible_del_profile_dialog" [style]="{ width: '35rem' }">
-            <span class="p-text-secondary block mb-8">{{layoutService.isEnLanguage() ? 'Input your password.' : 'Введите ваш пароль.'}}</span>
+        <p-dialog header="{{'SIGN_UP.CONFIRM_DELETE_PROFILE_DIALOG_HEADER' | translate}}" [modal]="true" [(visible)]="visible_del_profile_dialog" [style]="{ width: '35rem' }">
+            <span class="p-text-secondary block mb-8">{{'SIGN_UP.CONFIRM_DELETE_PROFILE_DIALOG_INFO' | translate}}</span>
             <form 
                 [formGroup]="deleteProfileForm"
                 class="flex items-center gap-4 mb-8"
             >
-                <label for="current_password" class="font-semibold w-24">{{layoutService.isEnLanguage() ? 'Password' : 'Пароль'}}</label>
-                <input pInputText id="current_password" class="flex-auto w-full" autocomplete="off" placeholder="{{layoutService.isEnLanguage() ? 'Input your password' : 'Введите ваш пароль'}}" formControlName="current_password"/>
+                <label for="current_password" class="font-semibold w-24">{{'SIGN_UP.CONFIRM_DELETE_PROFILE_DIALOG_FORM.PASSWORD_LABEL' | translate}}</label>
+                <input pInputText id="current_password" class="flex-auto w-full" autocomplete="off" placeholder="{{'SIGN_UP.CONFIRM_DELETE_PROFILE_DIALOG_FORM.PASSWORD_PLACEHOLDER' | translate}}" formControlName="current_password"/>
             </form>
             <div class="flex justify-end gap-2">
-                <p-button [disabled]="deleteProfileForm.invalid" label="{{layoutService.isEnLanguage() ? 'Delete profile' : 'Удалить профиль'}}" (click)="deleteAuthUserProfile()" />
+                <p-button [disabled]="deleteProfileForm.invalid" label="{{'SIGN_UP.CONFIRM_DELETE_PROFILE_DIALOG_FORM.SUBMIT_DELETE_PROFILE_BTN_LABEL' | translate}}" (click)="deleteAuthUserProfile()" />
             </div>
         </p-dialog>
         <div class="flex items-center justify-center overflow-hidden">
@@ -70,44 +72,44 @@ import { Router, RouterModule } from '@angular/router';
                         >
                             <div class="grid grid-cols-12 gap-4">
                                 <div class="col-span-12 lg:col-span-6">
-                                    <label for="username" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Username' : 'Имя пользователя'}}</label>
-                                    <input pInputText id="username" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input username' : 'Введите имя пользователя'}}" class="w-full md:w-110 mb-4"
+                                    <label for="username" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.USERNAME_LABEL' | translate}}</label>
+                                    <input pInputText id="username" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.USERNAME_PLACEHOLDER' | translate}}" class="w-full md:w-110 mb-4"
                                         formControlName='username'
                                         [invalid]="signUpForm.get('username')?.invalid && signUpForm.get('username')?.touched"
                                     />
-                                    <label for="email" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Email' : 'Электронная почта'}}</label>
-                                    <input pInputText id="email" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input email' : 'Введите адрес электронной почты'}}" class="w-full md:w-110 mb-4"
+                                    <label for="email" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.EMAIL_LABEL' | translate}}</label>
+                                    <input pInputText id="email" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.EMAIL_PLACEHOLDER' | translate}}" class="w-full md:w-110 mb-4"
                                         formControlName="email"
                                         [invalid]="signUpForm.get('email')?.invalid && signUpForm.get('email')?.touched"
                                     />
-                                    <label for="phone" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Phone' : 'Телефон'}}</label>
-                                    <input pInputText id="phone" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input phone' : 'Введите номер телефона'}}" class="w-full md:w-110 mb-4"
+                                    <label for="phone" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.PHONE_LABEL' | translate}}</label>
+                                    <input pInputText id="phone" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.PHONE_PLACEHOLDER' | translate}}" class="w-full md:w-110 mb-4"
                                         formControlName="phone"
                                         [invalid]="signUpForm.get('phone')?.invalid && signUpForm.get('phone')?.touched"
                                     />
                                     @if(!authService.isAuthenticated()){
-                                        <label for="password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">{{layoutService.isEnLanguage() ? 'Password' : 'Пароль'}}</label>
-                                        <p-password id="password"placeholder="{{layoutService.isEnLanguage() ? 'Input password' : 'Введите пароль'}}" [toggleMask]="true" styleClass="mb-4" [fluid]="true" [feedback]="false"
+                                        <label for="password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">{{'SIGN_UP.SIGN_UP_FORM.PASSWORD_LABEL' | translate}}</label>
+                                        <p-password id="password"placeholder="{{'SIGN_UP.SIGN_UP_FORM.PASSWORD_PLACEHOLDER' | translate}}" [toggleMask]="true" styleClass="mb-4" [fluid]="true" [feedback]="false"
                                             formControlName='password'
                                             [invalid]="signUpForm.get('password')?.invalid && signUpForm.get('password')?.touched"
                                         ></p-password>
                                     }
                                 </div>
                                 <div class="col-span-12 lg:col-span-6">
-                                    <label for="first_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'First name' : 'Имя'}}</label>
-                                    <input pInputText id="first_name" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input first name' : 'Введите имя'}}" class="w-full md:w-110 mb-4"
+                                    <label for="first_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.FIRST_NAME_LABEL' | translate}}</label>
+                                    <input pInputText id="first_name" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.FIRST_NAME_PLACEHOLDER' | translate}}" class="w-full md:w-110 mb-4"
                                         formControlName="first_name" 
                                         [invalid]="signUpForm.get('first_name')?.invalid && signUpForm.get('first_name')?.touched"
                                     />
 
-                                    <label for="last_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Last name' : 'Фамилия'}}</label>
-                                    <input pInputText id="last_name" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input last name' : 'Введите фамилию'}}" class="w-full md:w-110 mb-4"
+                                    <label for="last_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.LAST_NAME_LABEL' | translate}}</label>
+                                    <input pInputText id="last_name" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.LAST_NAME_PLACEHOLDER' | translate}}" class="w-full md:w-110 mb-4"
                                         formControlName="last_name"
                                         [invalid]="signUpForm.get('last_name')?.invalid && signUpForm.get('last_name')?.touched"
                                     />
 
-                                    <label for="role" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Role' : 'Роль'}}</label>
-                                    <p-select [options]="roles" id="role" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Select role' : 'Выберите роль'}}" class="w-full md:w-110 mb-4"
+                                    <label for="role" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.ROLE_LABEL' | translate}}</label>
+                                    <p-select [options]="roles" id="role" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.ROLE_PLACEHOLDER' | translate}}" class="w-full md:w-110 mb-4"
                                         formControlName="role"
                                         [optionLabel]="layoutService.isEnLanguage() ? 'name' : 'ru_name'"
                                         optionValue="code"
@@ -117,14 +119,14 @@ import { Router, RouterModule } from '@angular/router';
                                     
                                     <div class="mb-8">
                                         @if(!authService.isAuthenticated()){
-                                            <label for="re_password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">{{layoutService.isEnLanguage() ? 'Re-enter password' : 'Повторите пароль'}}</label>
-                                            <p-password id="re_password" placeholder="{{layoutService.isEnLanguage() ? 'Re enter password' : 'Повторите пароль'}}" [toggleMask]="true" class="w-full md:w-110" [fluid]="true" [feedback]="false"
+                                            <label for="re_password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">{{'SIGN_UP.SIGN_UP_FORM.CONFIRM_PASSWORD_LABEL' | translate}}</label>
+                                            <p-password id="re_password" placeholder="{{'SIGN_UP.SIGN_UP_FORM.CONFIRM_PASSWORD_PLACEHOLDER' | translate}}" [toggleMask]="true" class="w-full md:w-110" [fluid]="true" [feedback]="false"
                                                 formControlName='re_password'
                                                 [invalid]="signUpForm.get('password')?.invalid && signUpForm.get('password')?.touched || !checkPasswords && signUpForm.get('re_password')?.touched"
                                             ></p-password>
 
                                             @if(!checkPasswords){
-                                            <small [style]="{color: 'var(--p-inputtext-invalid-border-color)'}">{{layoutService.isEnLanguage() ? 'Passwords do not match' : 'Пароли не совпадают'}}</small>
+                                            <small [style]="{color: 'var(--p-inputtext-invalid-border-color)'}">{{'SIGN_UP.SIGN_UP_FORM.MATCH_PASSWORD_ERROR' | translate}}</small>
                                             }
                                         }
                                     </div>
@@ -132,16 +134,16 @@ import { Router, RouterModule } from '@angular/router';
                             </div>
                         </form>
                         <app-add-user-messanger-form></app-add-user-messanger-form>
-                        <h4>{{layoutService.isEnLanguage()? 'User image': 'Фото пользователя'}}</h4>
-                        @if(authUserState.authUser().existing_image && !delFoto){
+                        <h4>{{'SIGN_UP.USER_IMAGE_LABEL' | translate}}</h4>
+                        @if(authUserState.authUser().existing_image && !delPhoto){
                             <div class="flex justify-left flex-wrap" style="max-width: 840px;">
                                 <div class="flex gap-1 items-center mb-2">
                                     <img [src]="configService.setBackendEndpoint(authUserState.authUser().small_thumbnail)" alt="User image">
                                     <button
                                         class="smallBTN layout-topbar-action "
-                                        pTooltip="{{layoutService.isEnLanguage() ? 'Delete foto' : 'Удалить фото'}}" 
+                                        pTooltip="{{layoutService.isEnLanguage() ? 'Delete photo' : 'Удалить фото'}}" 
                                         tooltipPosition="bottom"
-                                        (click)="deleteFoto()"
+                                        (click)="deletePhoto()"
                                     >
                                         <i class="pi pi pi-times smallIconBTN"></i>
                                     </button>
@@ -162,22 +164,22 @@ import { Router, RouterModule } from '@angular/router';
                                             <button
                                                 class="middleBTN layout-topbar-action "
                                                 type="button"
-                                                pTooltip="{{layoutService.isEnLanguage() ? 'Add foto' : 'Добавить фото'}}" 
+                                                pTooltip="{{layoutService.isEnLanguage() ? 'Add photo' : 'Добавить фото'}}" 
                                                 tooltipPosition="bottom"
                                                 (click)="fileUpload.click()"
                                                 [disabled]="uploadedFiles.length > 0"
                                             >
-                                                <i class="pi pi-plus-circle smallIconBTN" [ngClass]="{'p-disabled': uploadedFiles.length > 0}">{{layoutService.isEnLanguage() ? ' Foto' : ' Фото'}}</i>
+                                                <i class="pi pi-plus-circle smallIconBTN" [ngClass]="{'p-disabled': uploadedFiles.length > 0}">{{layoutService.isEnLanguage() ? ' Photo' : ' Фото'}}</i>
                                             </button>
                                             <button
                                                 class="middleBTN layout-topbar-action "
                                                 type="reset"
-                                                pTooltip="{{layoutService.isEnLanguage() ? 'Clear foto' : 'Очистить фото'}}" 
+                                                pTooltip="{{layoutService.isEnLanguage() ? 'Clear photo' : 'Очистить фото'}}" 
                                                 tooltipPosition="bottom"
                                                 (click)="clearFileSelected()"
                                                 [disabled]="uploadedFiles.length === 0"
                                             >
-                                                <i class="pi pi pi-times smallIconBTN" [ngClass]="{'p-disabled': uploadedFiles.length === 0}">{{layoutService.isEnLanguage() ? ' Foto' : ' Фото'}}</i>
+                                                <i class="pi pi pi-times smallIconBTN" [ngClass]="{'p-disabled': uploadedFiles.length === 0}">{{layoutService.isEnLanguage() ? ' Photo' : ' Фото'}}</i>
                                             </button>
                                         </div>
                                     </div>
@@ -220,7 +222,7 @@ export class SignUp implements OnInit {
     uploadedFiles: File[] = [];
     uploadedFileNames: string[] = [];
     countUploadedFileNames: number = 3
-    delFoto: boolean = false
+    delPhoto: boolean = false
 
     private formBuilder = inject(FormBuilder)
     public authService = inject(AuthService)
@@ -255,7 +257,7 @@ export class SignUp implements OnInit {
     constructor() {
         effect(() => {
             if (this.authUserState.successUpdate()){
-                this.delFoto = false
+                this.delPhoto = false
                 this.clearFileSelected()
             }
             if (this.authUserState.successDelete()){
@@ -344,7 +346,7 @@ export class SignUp implements OnInit {
         formData.append('last_name', this.signUpForm.get('last_name')?.value)
         formData.append('phone', this.signUpForm.get('phone')?.value)
         formData.append('role', this.signUpForm.get('role')?.value)
-        formData.append('del_image', this.delFoto.toString())
+        formData.append('del_image', this.delPhoto.toString())
         for (let file in this.uploadedFiles) {
             if (typeof this.uploadedFiles[file] === 'object') {
                 formData.append('user_image', this.uploadedFiles[file])
@@ -400,8 +402,8 @@ export class SignUp implements OnInit {
         this.uploadedFiles = []
     }
 
-    deleteFoto() {
-        this.delFoto = true
+    deletePhoto() {
+        this.delPhoto = true
     }
 
     deleteAuthUserProfile() {

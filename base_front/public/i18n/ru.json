@@ -1,0 +1,134 @@
+{
+  "HOME": {
+    "TITLE": "Главная страница",
+    "HELLO": "Привет, {{name}}!"
+  },
+  "TOPBAR": {
+    "LANG_BTN_LABEL": "Язык",
+    "AUTH_BTN_LABEL": "Авторизация",
+    "USER_PROFILE_BTN_LABEL": "Профиль",
+    "LOGOUT_BTN_LABEL": "Выход"
+  },
+  "LOGIN": {
+    "HEADER": "Войдите, чтобы продолжить",
+    "RESET_PASSWORD_HEADER": "Сброс пароля",
+    "RESET_PASSWORD_HEADER_INFO": "Введите адрес вашей электронной почты",
+    "RESET_PASSWORD_FORM": {
+      "EMAIL_LABEL": "Электронная почта",
+      "EMAIL_PLACEHOLDER": "Введите адрес вашей электронной почты",
+      "SUBMIT_BTN_LABEL": "Сброс пароля"
+    },
+    "LOGIN_FORM": {
+      "USERNAME_LABEL": "Имя пользователя",
+      "USERNAME_PLACEHOLDER": "Введите имя пользователя",
+      "PASSWORD_LABEL": "Пароль",
+      "PASSWORD_PLACEHOLDER": "Введите пароль",
+      "SUBMIT_SIGN_IN_BTN_LABEL": "Войти",
+      "SUBMIT_SIGN_UP_BTN_LABEL": "Зарегистрироваться",
+      "FORGOT_PASSWORD_LABEL": "Забыли пароль?"
+    }
+  },
+  "SIGN_UP": {
+    "CONFIRM_DELETE_PROFILE_DIALOG_HEADER": "Вы действительно хотите удалить ваш профиль?",
+    "CONFIRM_DELETE_PROFILE_DIALOG_INFO": "Введите ваш пароль.",
+    "CONFIRM_DELETE_PROFILE_DIALOG_FORM": {
+      "PASSWORD_LABEL": "Пароль",
+      "PASSWORD_PLACEHOLDER": "Введите пароль",
+      "SUBMIT_DELETE_PROFILE_BTN_LABEL": "Удалить профиль"
+    },
+    "SIGN_UP_FORM": {
+      "USERNAME_LABEL": "Имя пользователя",
+      "USERNAME_PLACEHOLDER": "Введите имя пользователя",
+      "EMAIL_LABEL": "Электронная почта",
+      "EMAIL_PLACEHOLDER": "Введите адрес вашей электронной почты",
+      "PASSWORD_LABEL": "Пароль",
+      "PASSWORD_PLACEHOLDER": "Введите пароль",
+      "CONFIRM_PASSWORD_LABEL": "Подтвердите пароль",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "Подтвердите ваш пароль",
+      "PHONE_LABEL": "Телефон",
+      "PHONE_PLACEHOLDER": "Введите номер вашего телефона",
+      "FIRST_NAME_LABEL": "Имя",
+      "FIRST_NAME_PLACEHOLDER": "Введите ваше имя",
+      "LAST_NAME_LABEL": "Фамилия",
+      "LAST_NAME_PLACEHOLDER": "Введите вашу фамилию",
+      "ROLE_LABEL": "Роль",
+      "ROLE_PLACEHOLDER": "Выберите роль",
+      "MATCH_PASSWORD_ERROR": "Пароли не совпадают"
+    },
+    "USER_IMAGE_LABEL": "Фото пользователя"
+  },
+  "MESSENGERS": {
+    "LABEL": "Мессенджеры",
+    "MESSENGER_FORM": {
+      "MESSENGER_NAME_LABEL": "Мессенджер",
+      "MESSENGER_NAME_PLACEHOLDER": "Выберите мессенджер",
+      "MESSENGER_LINK_LABEL": "Ссылка на профиль",
+      "MESSENGER_LINK_PLACEHOLDER": "Введите ссылку на профиль в мессенджере"
+    }
+  },
+  "CHANGE_PASSWORD": {
+    "LABEL": "Добро пожаловать в форму изменения пароля",
+    "CHANGE_PASSWORD_FORM": {
+      "CURRENT_PASSWORD_LABEL": "Текущий пароль",
+      "CURRENT_PASSWORD_PLACEHOLDER": "Введите текущий пароль",
+      "NEW_PASSWORD_LABEL": "Новый пароль",
+      "NEW_PASSWORD_PLACEHOLDER": "Введите новый пароль",
+      "CONFIRM_NEW_PASSWORD_LABEL": "Подтвердите новый пароль",
+      "CONFIRM_NEW_PASSWORD_PLACEHOLDER": "Подтвердите новый пароль",
+      "MATCH_PASSWORD_ERROR": "Пароли не совпадают",
+      "SUBMIT_CHANGE_PASSWORD_BTN_LABEL": "Изменить пароль"
+    }
+  },
+  "OWNER_UPDATE": {
+    "LABEL": "Добро пожаловать в форму обновления данных сайта",
+    "OWNER_UPDATE_FORM_INFO": "Пожалуйста, заполните форму ниже, чтобы обновить данные сайта.",
+    "OWNER_UPDATE_FORM": {
+      "FORM_LABEL": "Форма обновления данных сайта",
+      "LABEL": "Заголовок сайта",
+      "PLACEHOLDER": "Введите заголовок сайта",
+      "RU_LABEL": "Заголовок (рус) сайта",
+      "RU_PLACEHOLDER": "Введите заголовок (рус) сайта",
+      "USERNAME": "Имя пользователя",
+      "USERNAME_PLACEHOLDER": "Введите имя пользователя",
+      "EMAIL": "Электронная почта",
+      "EMAIL_PLACEHOLDER": "Введите адрес электронной почты",
+      "PHONE": "Телефон",
+      "PHONE_PLACEHOLDER": "Введите номер телефона",
+      "FIRST_NAME": "Имя",
+      "FIRST_NAME_PLACEHOLDER": "Введите имя",
+      "LAST_NAME": "Фамилия",
+      "LAST_NAME_PLACEHOLDER": "Введите фамилию",
+      "RU_FIRST_NAME": "Имя (рус)",
+      "RU_FIRST_NAME_PLACEHOLDER": "Введите имя (рус)",
+      "RU_LAST_NAME": "Фамилия (рус)",
+      "RU_LAST_NAME_PLACEHOLDER": "Введите фамилию (рус)",
+      "ROLE": "Роль",
+      "ROLE_PLACEHOLDER": "Выберите роль",
+      "MESSENGER": {
+        "LABEL": "Мессенджеры",
+        "NAME": "Название мессенджера",
+        "NAME_PLACEHOLDER": "Введите название",
+        "LINK": "Ссылка",
+        "LINK_PLACEHOLDER": "Введите ссылку",
+        "ICON": "Иконка",
+        "ICON_PLACEHOLDER": "Введите иконку",
+        "INFO": "Информация",
+        "INFO_PLACEHOLDER": "Введите информацию о мессенджере"
+      },
+      "RU_MESSENGER": {
+        "RU_LABEL": "Русс мессенджеры",
+        "RU_NAME": "Название русс мессенджера",
+        "RU_NAME_PLACEHOLDER": "Введите название",
+        "RU_LINK": "Ссылка",
+        "RU_LINK_PLACEHOLDER": "Введите ссылку",
+        "RU_ICON": "Иконка",
+        "RU_ICON_PLACEHOLDER": "Введите иконку",
+        "RU_INFO": "Информация",
+        "RU_INFO_PLACEHOLDER": "Введите информацию о русском мессенджере"
+      },
+      "IMAGES_FORM": {
+        "LABEL": "Изображения сайта"
+      }
+    }
+  }
+}

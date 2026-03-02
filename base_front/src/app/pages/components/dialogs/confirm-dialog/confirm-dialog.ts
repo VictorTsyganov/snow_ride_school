@@ -3,6 +3,7 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import {ToastModule} from "primeng/toast";
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { ProjectInterface } from '@models/project';
+import { LayoutService } from '../../../../layout/service/layout.service';
 
 @Component({
   selector: 'app-confirm-dialog',
@@ -18,20 +19,21 @@ export class ConfirmDialog {
 
   private confirmationService = inject(ConfirmationService)
   private messageService = inject(MessageService)
+  private layoutService = inject(LayoutService)
 
   confirmDelete(project: ProjectInterface) {
         this.confirmationService.confirm({
-            message: `Do you want to delete this project ${project.title}?`,
-            header: 'Danger Zone',
+            message: this.layoutService.isEnLanguage() ? `Do you want to delete this project ${project.title}?` : `Вы уверены, что хотите удалить проект ${project.title}?`,
+            header: this.layoutService.isEnLanguage() ? 'Attention!' : 'Внимание!',
             icon: 'pi pi-info-circle',
-            rejectLabel: 'Cancel',
+            rejectLabel: this.layoutService.isEnLanguage() ? 'Cancel' : 'Отмена',
             rejectButtonProps: {
-                label: 'Cancel',
+                label: this.layoutService.isEnLanguage() ? 'Cancel' : 'Отмена',
                 severity: 'secondary',
                 outlined: true,
             },
             acceptButtonProps: {
-                label: 'Delete',
+                label: this.layoutService.isEnLanguage() ? 'Delete' : 'Удалить',
                 severity: 'danger',
             },
 
@@ -40,24 +42,30 @@ export class ConfirmDialog {
                 this.deleteProject.emit(project)
             },
             reject: () => {
-                this.messageService.add({ severity: 'contrast', summary: 'Rejected', detail: 'You have rejected' });
+                this.messageService.add(
+                    {
+                        severity: 'contrast',
+                        summary: this.layoutService.isEnLanguage() ? 'Rejected' : 'Отменено',
+                        detail: this.layoutService.isEnLanguage() ? 'You have rejected' : 'Вы отменили действие'
+                    }
+                );
             },
         });
     }
 
    confirmChangePassword() {
         this.confirmationService.confirm({
-            message: `Do you want change password?`,
-            header: 'Danger Zone',
+            message: this.layoutService.isEnLanguage() ? `Do you want change password?` : `Вы уверены, что хотите изменить пароль?`,
+            header: this.layoutService.isEnLanguage() ? 'Attention!' : 'Внимание!',
             icon: 'pi pi-info-circle',
-            rejectLabel: 'Cancel',
+            rejectLabel: this.layoutService.isEnLanguage() ? 'Cancel' : 'Отмена',
             rejectButtonProps: {
-                label: 'Cancel',
+                label: this.layoutService.isEnLanguage() ? 'Cancel' : 'Отмена',
                 severity: 'secondary',
                 outlined: true,
             },
             acceptButtonProps: {
-                label: 'Confirm',
+                label: this.layoutService.isEnLanguage() ? 'Confirm' : 'Подтвердить',
                 severity: 'danger',
             },
 
@@ -65,7 +73,13 @@ export class ConfirmDialog {
                 this.changePassword.emit(true)
             },
             reject: () => {
-                this.messageService.add({ severity: 'contrast', summary: 'Rejected', detail: 'You have rejected' });
+                this.messageService.add(
+                    {
+                        severity: 'contrast',
+                        summary: this.layoutService.isEnLanguage() ? 'Rejected' : 'Отменено',
+                        detail: this.layoutService.isEnLanguage() ? 'You have rejected' : 'Вы отменили действие'
+                    }
+                );
             },
         });
     } 

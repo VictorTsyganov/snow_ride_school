@@ -8,6 +8,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { LayoutService } from '../../../layout/service/layout.service';
 import { SelectChangeEvent, SelectModule } from 'primeng/select';
 import { IUserSelectMessanger } from '@models/auth';
+import { TranslateModule } from '@ngx-translate/core';
 
 const MAX_MESSANGERS = 5;
 const en_meta_forbidden: string = '*  Meta is recognized as an extremist organization in  Russia!';
@@ -22,7 +23,8 @@ const ru_meta_forbidden: string = '*  Meta признана экстремист
     Toast,
     InputTextModule,
     TooltipModule,
-    SelectModule
+    SelectModule,
+    TranslateModule
   ],
   providers: [MessageService],
   templateUrl: './add-user-messanger-form.html',

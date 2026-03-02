@@ -1,0 +1,138 @@
+{
+  "HOME": {
+    "TITLE": "Main page",
+    "HELLO": "Hellow, {{name}}!"
+  },
+  "TOPBAR": {
+    "LANG_BTN_LABEL": "Language",
+    "AUTH_BTN_LABEL": "Authorization",
+    "USER_PROFILE_BTN_LABEL": "Profile",
+    "LOGOUT_BTN_LABEL": "Logout"
+  },
+  "LOGIN": {
+    "HEADER": "Sign in to continue",
+    "RESET_PASSWORD_HEADER": "Reset password",
+    "RESET_PASSWORD_HEADER_INFO": "Input your email.",
+    "RESET_PASSWORD_FORM": {
+      "EMAIL_LABEL": "Email",
+      "EMAIL_PLACEHOLDER": "Input your email address",
+      "SUBMIT_BTN_LABEL": "Reset password"
+    },
+    "LOGIN_FORM": {
+      "USERNAME_LABEL": "Username",
+      "USERNAME_PLACEHOLDER": "Input username",
+      "PASSWORD_LABEL": "Password",
+      "PASSWORD_PLACEHOLDER": "Input password",
+      "SUBMIT_SIGN_IN_BTN_LABEL": "Sign in",
+      "SUBMIT_SIGN_UP_BTN_LABEL": "Sign up",
+      "FORGOT_PASSWORD_LABEL": "Forgot password?"
+    }
+  },
+  "SIGN_UP": {
+    "CONFIRM_DELETE_PROFILE_DIALOG_HEADER": "Do you want to delete your profile?",
+    "CONFIRM_DELETE_PROFILE_DIALOG_INFO": "Enter your password.",
+    "CONFIRM_DELETE_PROFILE_DIALOG_FORM": {
+      "PASSWORD_LABEL": "Password",
+      "PASSWORD_PLACEHOLDER": "Input password",
+      "SUBMIT_DELETE_PROFILE_BTN_LABEL": "Delete profile"
+    },
+    "SIGN_UP_FORM": {
+      "USERNAME_LABEL": "Username",
+      "USERNAME_PLACEHOLDER": "Input username",
+      "EMAIL_LABEL": "Email",
+      "EMAIL_PLACEHOLDER": "Input your email address",
+      "PASSWORD_LABEL": "Password",
+      "PASSWORD_PLACEHOLDER": "Input password",
+      "CONFIRM_PASSWORD_LABEL": "Confirm password",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "Confirm your password",
+      "PHONE_LABEL": "Phone number",
+      "PHONE_PLACEHOLDER": "Input your phone number",
+      "FIRST_NAME_LABEL": "First name",
+      "FIRST_NAME_PLACEHOLDER": "Input your first name",
+      "LAST_NAME_LABEL": "Last name",
+      "LAST_NAME_PLACEHOLDER": "Input your last name",
+      "ROLE_LABEL": "Role",
+      "ROLE_PLACEHOLDER": "Select role",
+      "MATCH_PASSWORD_ERROR": "Passwords do not match"
+    },
+    "USER_IMAGE_LABEL": "User photo",
+    "USER_ADD_IMAGE_BTN_LABEL": "Add photo",
+    "USER_REMOVE_IMAGE_BTN_LABEL": "Remove photo",
+    "USER_CLEAR_IMAGE_BTN_LABEL": "Clear photo",
+    "USER_ADD_IMAGE_BTN_ICON": "Photo"
+  },
+  "MESSENGERS": {
+    "LABEL": "Messengers",
+    "MESSENGER_FORM": {
+      "MESSENGER_NAME_LABEL": "Messenger",
+      "MESSENGER_NAME_PLACEHOLDER": "Select messenger",
+      "MESSENGER_LINK_LABEL": "Messenger link",
+      "MESSENGER_LINK_PLACEHOLDER": "Enter messenger link"
+    }
+  },
+  "CHANGE_PASSWORD": {
+    "LABEL": "Welcome to change password!",
+    "CHANGE_PASSWORD_FORM": {
+      "CURRENT_PASSWORD_LABEL": "Current password",
+      "CURRENT_PASSWORD_PLACEHOLDER": "Input current password",
+      "NEW_PASSWORD_LABEL": "New password",
+      "NEW_PASSWORD_PLACEHOLDER": "Input new password",
+      "CONFIRM_NEW_PASSWORD_LABEL": "Confirm new password",
+      "CONFIRM_NEW_PASSWORD_PLACEHOLDER": "Confirm new password",
+      "MATCH_PASSWORD_ERROR": "Passwords do not match",
+      "SUBMIT_CHANGE_PASSWORD_BTN_LABEL": "Change password"
+    }
+  },
+  "OWNER_UPDATE": {
+    "LABEL": "Welcome to site data update form",
+    "OWNER_UPDATE_FORM_INFO": "Please, fill the form below to update site data.",
+    "OWNER_UPDATE_FORM": {
+      "FORM_LABEL": "Site update form",
+      "LABEL": "Site label",
+      "PLACEHOLDER": "Input site label",
+      "RU_LABEL": "Site ru label",
+      "RU_PLACEHOLDER": "Input site ru label",
+      "USERNAME": "Owner site username",
+      "USERNAME_PLACEHOLDER": "Input owner site username",
+      "EMAIL": "Owner site email",
+      "EMAIL_PLACEHOLDER": "Input owner site email",
+      "PHONE": "Owner site phone",
+      "PHONE_PLACEHOLDER": "Input owner site phone",
+      "FIRST_NAME": "Owner site first name",
+      "FIRST_NAME_PLACEHOLDER": "Input owner site first name",
+      "LAST_NAME": "Owner site last name",
+      "LAST_NAME_PLACEHOLDER": "Input owner site last name",
+      "RU_FIRST_NAME": "Owner site ru first name",
+      "RU_FIRST_NAME_PLACEHOLDER": "Input owner site ru first name",
+      "RU_LAST_NAME": "Owner site ru last name",
+      "RU_LAST_NAME_PLACEHOLDER": "Input owner site ru last name",
+      "ROLE": "Owner site role",
+      "ROLE_PLACEHOLDER": "Select owner site role",
+      "MESSENGER": {
+        "LABEL": "Owner site messengers",
+        "NAME": "Messenger name",
+        "NAME_PLACEHOLDER": "Input messenger name",
+        "LINK": "Messenger link",
+        "LINK_PLACEHOLDER": "Input messenger link",
+        "ICON": "Messenger icon",
+        "ICON_PLACEHOLDER": "Input messenger icon",
+        "INFO": "Messenger info",
+        "INFO_PLACEHOLDER": "Input messenger info"
+      },
+      "RU_MESSENGER": {
+        "RU_LABEL": "Owner site ru messengers",
+        "RU_NAME": "Ru messenger name",
+        "RU_NAME_PLACEHOLDER": "Input ru messenger name",
+        "RU_LINK": "Ru messenger link",
+        "RU_LINK_PLACEHOLDER": "Input ru messenger link",
+        "RU_ICON": "Ru messenger icon",
+        "RU_ICON_PLACEHOLDER": "Input ru messenger icon",
+        "RU_INFO": "Ru messenger info",
+        "RU_INFO_PLACEHOLDER": "Input ru messenger info"
+      },
+      "IMAGES_FORM": {
+        "LABEL": "Site images"
+      }
+    }
+  }
+}

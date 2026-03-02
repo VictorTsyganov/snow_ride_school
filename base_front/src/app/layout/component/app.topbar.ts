@@ -9,11 +9,12 @@ import { UIButton } from '../../models/ui/btn';
 import { OwnerSiteState } from '../store/owner-site-state';
 import { AuthService } from '@services/auth.service';
 import { AuthUserState } from '@pages/auth/store/user-state';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-topbar',
     standalone: true,
-    imports: [RouterModule, CommonModule, StyleClassModule],
+    imports: [RouterModule, CommonModule, StyleClassModule, TranslatePipe],
     template: ` <div class="layout-topbar">
         <div class="layout-topbar-logo-container">
             @if(layoutService.isMobile()){
@@ -53,20 +54,20 @@ import { AuthUserState } from '@pages/auth/store/user-state';
             <div class="layout-topbar-menu" [ngStyle]="topbarMenuStyle">
                 <div class="layout-topbar-menu-content">
                     <button type="button" class="layout-topbar-action" (click)="toggleLanguage()">
-                        <i class="pi" style="font-size-adjust: from-font;">{{layoutService.isEnLanguage()? en_btn_lang.icon : ru_btn_lang.icon}}</i>
-                        <span>{{layoutService.isEnLanguage()? en_btn_lang.label : ru_btn_lang.label}}</span>
+                        <i class="pi" style="font-size-adjust: from-font;">{{layoutService.isEnLanguage()? ru_btn_lang.icon : en_btn_lang.icon}}</i>
+                        <span>{{'TOPBAR.LANG_BTN_LABEL' | translate }}</span>
                     </button>
                     @if(!authService.isAuthenticated()){<button type="button" class="layout-topbar-action" routerLink="/auth/login" (click)="toggleAuth()">
                         <i [ngClass]="authBtnIconClass"></i>
-                        <span>{{layoutService.isEnLanguage()? en_btn_auth.label : ru_btn_auth.label}}</span>
+                        <span>{{'TOPBAR.AUTH_BTN_LABEL' | translate }}</span>
                     </button>} @else {
                     <button type="button" class="layout-topbar-action" routerLink="/auth/sign-up" (click)="toggleAuth()">
                         <i [ngClass]="authBtnIconClass"></i>
-                        <span>{{layoutService.isEnLanguage()? en_btn_user_profile.label : ru_btn_user_profile.label}}</span>
+                        <span>{{'TOPBAR.USER_PROFILE_BTN_LABEL' | translate}}</span>
                     </button>
                     <button type="button" class="layout-topbar-action" routerLink="/" (click)="toggleLogout()">
                         <i [ngClass]="logoutBtnIconClass"></i>
-                        <span>{{layoutService.isEnLanguage()? en_btn_logout.label : ru_btn_logout.label}}</span>
+                        <span>{{'TOPBAR.LOGOUT_BTN_LABEL' | translate}}</span>
                     </button>
                     }
                 </div>
@@ -91,8 +92,7 @@ export class AppTopbar implements OnInit {
 
     public layoutService = inject(LayoutService)
     private authUserState = inject(AuthUserState)
-
-    constructor() {}
+    private translate = inject(TranslateService)
 
     ngOnInit(): void {
         if (this.layoutService.isDesktop()){
@@ -115,8 +115,13 @@ export class AppTopbar implements OnInit {
     toggleLanguage() {
         this.layoutService.layoutConfig.update((state) => ({ ...state, enLanguage: !state.enLanguage }));
         this.setMenuLinks();
+        this.changeLang(this.layoutService.isEnLanguage()? 'en' : 'ru');
         this.showTopbarMenu = false;
     }
+
+    private changeLang(lang: string) {
+    this.translate.use(lang);
+  }
 
     toggleAuth(){
         this.showTopbarMenu = false;

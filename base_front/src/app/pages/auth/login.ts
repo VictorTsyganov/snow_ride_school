@@ -13,25 +13,39 @@ import { MessageService } from 'primeng/api';
 import { LoadingService } from '../../layout/service/loading.service';
 import { LayoutService } from '../../layout/service/layout.service';
 import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-login',
     standalone: true,
-    imports: [CommonModule, ButtonModule, CheckboxModule, InputTextModule, PasswordModule, FormsModule, RouterModule, RippleModule, ReactiveFormsModule, DialogModule, Toast],
+    imports: [
+        CommonModule,
+        ButtonModule,
+        CheckboxModule,
+        InputTextModule,
+        PasswordModule,
+        FormsModule,
+        RouterModule,
+        RippleModule,
+        ReactiveFormsModule,
+         DialogModule,
+         Toast,
+         TranslateModule
+    ],
     providers: [MessageService],
     styleUrl: './forms-style.scss',
     template: `<p-toast style="width: 300px;" />
-        <p-dialog header="{{layoutService.isEnLanguage() ? 'Reset password' : 'Сброс пароля'}}" [modal]="true" [(visible)]="visible_email_dialog" [style]="{ width: '35rem' }">
-            <span class="p-text-secondary block mb-8">{{layoutService.isEnLanguage() ? 'Input your email.' : 'Введите ваш email.'}}</span>
+        <p-dialog header="{{'LOGIN.RESET_PASSWORD_HEADER' | translate}}" [modal]="true" [(visible)]="visible_email_dialog" [style]="{ width: '35rem' }">
+            <span class="p-text-secondary block mb-8">{{'LOGIN.RESET_PASSWORD_HEADER_INFO' | translate}}</span>
             <form 
                 [formGroup]="resetPasswordForm"
                 class="flex items-center gap-4 mb-8"
             >
-                <label for="email" class="font-semibold w-24">Email</label>
-                <input pInputText id="email" class="flex-auto w-full" autocomplete="off" placeholder="{{layoutService.isEnLanguage() ? 'Input your email' : 'Введите ваш email'}}" formControlName="email"/>
+                <label for="email" class="font-semibold w-24">{{'LOGIN.RESET_PASSWORD_FORM.EMAIL_LABEL' | translate}}</label>
+                <input pInputText id="email" class="flex-auto w-full" autocomplete="off" placeholder="{{'LOGIN.RESET_PASSWORD_FORM.EMAIL_PLACEHOLDER' | translate}}" formControlName="email"/>
             </form>
             <div class="flex justify-end gap-2">
-                <p-button [disabled]="resetPasswordForm.invalid" label="{{layoutService.isEnLanguage() ? 'Reset password' : 'Сброс пароля'}}" (click)="resetPassword()" />
+                <p-button [disabled]="resetPasswordForm.invalid" label="{{'LOGIN.RESET_PASSWORD_FORM.SUBMIT_BTN_LABEL' | translate}}" (click)="resetPassword()" />
             </div>
         </p-dialog>
         <div class="flex items-center justify-center overflow-hidden">
@@ -40,31 +54,31 @@ import { CommonModule } from '@angular/common';
                     <div class="w-full bg-surface-0 dark:bg-surface-900 py-5 px-8 xs:px-10 sm:px-20" style="border-radius: 53px">
                         <div class="text-center mb-8" style="justify-items: center;">
                             <img style="margin-bottom: 1rem;" src="favicon.ico" alt="Logo">
-                            <div class="text-surface-900 dark:text-surface-0 text-3xl mb-4" style="font-weight: 700;">{{layoutService.isEnLanguage() ? 'Sign in to continue' : 'Войдите, чтобы продолжить'}}</div>
+                            <div class="text-surface-900 dark:text-surface-0 text-3xl mb-4" style="font-weight: 700;">{{'LOGIN.HEADER' | translate}}</div>
                         </div>
 
                         <form 
                             [formGroup]="authForm"
                             (ngSubmit)="login()"
                         >
-                            <label for="username" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{layoutService.isEnLanguage() ? 'Username' : 'Имя пользователя'}}</label>
-                            <input pInputText id="username" type="text" placeholder="{{layoutService.isEnLanguage() ? 'Input username' : 'Введите имя пользователя'}}" class="w-full md:w-120 mb-8"
+                            <label for="username" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'LOGIN.LOGIN_FORM.USERNAME_LABEL' | translate}}</label>
+                            <input pInputText id="username" type="text" placeholder="{{'LOGIN.LOGIN_FORM.USERNAME_PLACEHOLDER' | translate}}" class="w-full md:w-120 mb-8"
                                 formControlName='username'
                                 [invalid]="authForm.get('username')?.invalid && authForm.get('username')?.touched"
                             />
 
-                            <label for="password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">{{layoutService.isEnLanguage() ? 'Password' : 'Пароль'}}</label>
-                            <p-password id="password"placeholder="{{layoutService.isEnLanguage() ? 'Input password' : 'Введите пароль'}}" [toggleMask]="true" styleClass="mb-4" [fluid]="true" [feedback]="false"
+                            <label for="password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">{{'LOGIN.LOGIN_FORM.PASSWORD_LABEL' | translate}}</label>
+                            <p-password id="password"placeholder="{{'LOGIN.LOGIN_FORM.PASSWORD_PLACEHOLDER' | translate}}" [toggleMask]="true" styleClass="mb-4" [fluid]="true" [feedback]="false"
                                 formControlName='password'
                                 [invalid]="authForm.get('password')?.invalid && authForm.get('password')?.touched"
                             ></p-password>
 
                             <div class="flex btn-direction justify-between align-middle mb-8">
-                                <p-button class="btn-mb" label="{{layoutService.isEnLanguage() ? 'Sign in' : 'Войти'}}" type="submit"></p-button>
-                                <p-button class="btn-mb" label="{{layoutService.isEnLanguage() ? 'Sign up' : 'Зарегистрироваться'}}" type="button" routerLink="/auth/sign-up"></p-button>
+                                <p-button class="btn-mb" label="{{'LOGIN.LOGIN_FORM.SUBMIT_SIGN_IN_BTN_LABEL' | translate}}" type="submit"></p-button>
+                                <p-button class="btn-mb" label="{{'LOGIN.LOGIN_FORM.SUBMIT_SIGN_UP_BTN_LABEL' | translate}}" type="button" routerLink="/auth/sign-up"></p-button>
                                 <p-button
                                     class="btn-mb"
-                                    label="{{layoutService.isEnLanguage() ? 'Forgot your password?' : 'Забыли пароль?'}}"
+                                    label="{{'LOGIN.LOGIN_FORM.FORGOT_PASSWORD_LABEL' | translate}}"
                                     link (click)="visible_email_dialog = true"
                                     [style]="{fontSize: 'large'}"
                                 />
