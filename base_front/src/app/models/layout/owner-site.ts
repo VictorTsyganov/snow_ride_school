@@ -30,13 +30,23 @@ export interface OwnerSiteInterface {
     images: ImageInterface[]
 }
 
+export interface OwnerSiteUpdateRequestInterface {
+    id: number,
+    user: UserInterface,
+    messangers: MessangerInterface[],
+    ru_messangers: MessangerInterface[],
+    label: string,
+    ru_label: string | null
+}
+
 export interface OwnerSiteStateInterface {
     owner: OwnerSiteInterface,
     isLoading: boolean,
+    successUpdate: boolean,
     errors: any 
 }
 
-export interface OwnerSiteUpdateRequestInterface {
+export interface OwnerSiteImagesUpdateRequestInterface {
     images_for_delete: number[],
     images: File[]
 }

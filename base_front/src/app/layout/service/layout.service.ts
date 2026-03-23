@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, effect, signal, computed, inject } from '@angular/core';
 import { catchError, Observable, Subject, throwError } from 'rxjs';
 import {getWindow} from "ssr-window";
-import { OwnerSiteInterface, OwnerSiteUpdateRequestInterface } from '../../models/layout/owner-site';
+import { OwnerSiteInterface, OwnerSiteImagesUpdateRequestInterface, OwnerSiteUpdateRequestInterface } from '../../models/layout/owner-site';
 import { ConfigService } from '@services/config.service';
 import { apiEndpoint } from '@models/constants/constants';
 import { ErrorService } from '@services/error.service';
@@ -199,15 +199,15 @@ export class LayoutService {
         // )
     }
 
-    updateOwnersSite(data: OwnerSiteInterface): Observable<OwnerSiteInterface> {
+    updateOwnersSite(data: OwnerSiteUpdateRequestInterface): Observable<OwnerSiteInterface> {
         return this.http.patch<OwnerSiteInterface>(this.configService.setBackendEndpoint(apiEndpoint.OwnerSiteEndpoints.owner), data)
         .pipe(
             catchError(this.errorHandler.bind(this))
         )
     }
 
-    updateOwnersSiteImages(data: FormData): Observable<OwnerSiteUpdateRequestInterface> {
-        return this.http.post<OwnerSiteUpdateRequestInterface>(this.configService.setBackendEndpoint(apiEndpoint.OwnerSiteEndpoints.ownerImages), data)
+    updateOwnersSiteImages(data: FormData): Observable<OwnerSiteImagesUpdateRequestInterface> {
+        return this.http.post<OwnerSiteImagesUpdateRequestInterface>(this.configService.setBackendEndpoint(apiEndpoint.OwnerSiteEndpoints.ownerImages), data)
         .pipe(
             catchError(this.errorHandler.bind(this))
         )

@@ -61,10 +61,10 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
                         <i [ngClass]="authBtnIconClass"></i>
                         <span>{{'TOPBAR.AUTH_BTN_LABEL' | translate }}</span>
                     </button>} @else {
-                    <button type="button" class="layout-topbar-action" routerLink="/auth/sign-up" (click)="toggleAuth()">
+                    @if (!authService.isAdmin()) {<button type="button" class="layout-topbar-action" routerLink="/auth/sign-up" (click)="toggleAuth()">
                         <i [ngClass]="authBtnIconClass"></i>
                         <span>{{'TOPBAR.USER_PROFILE_BTN_LABEL' | translate}}</span>
-                    </button>
+                    </button>}
                     <button type="button" class="layout-topbar-action" routerLink="/" (click)="toggleLogout()">
                         <i [ngClass]="logoutBtnIconClass"></i>
                         <span>{{'TOPBAR.LOGOUT_BTN_LABEL' | translate}}</span>

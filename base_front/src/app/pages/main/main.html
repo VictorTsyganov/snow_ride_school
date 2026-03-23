@@ -1,11 +1,11 @@
 <div class="addProjectBTN">
     <div class="layout-topbar-menu-content">
-        @if(authService.isAuthenticated()){
+        @if(authService.isAuthenticated() && authService.isAdmin()){
         <button
             type="button"
             class="layout-topbar-action"
             routerLink="/owner-update"
-            pTooltip="Update owner" 
+            pTooltip="{{layoutService.isEnLanguage() ? 'Update owner site data' : 'Обновить данные владельца сайта'}}" 
             tooltipPosition="bottom"
         >
             <i class="pi pi-pencil"></i>

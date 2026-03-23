@@ -236,6 +236,7 @@ class UpdateOwnerSiteSerializer(serializers.ModelSerializer):
     user = UpdateUserForUpdateOwnerSiteSerializer()
     messangers = MessangerSerializer(many=True,)
     ru_messangers = MessangerSerializer(many=True,)
+    images = ImageShowSerializer(many=True, read_only=True)
 
     class Meta:
         model = OwnerSite

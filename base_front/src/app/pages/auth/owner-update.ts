@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
@@ -15,7 +15,7 @@ import { MessageService } from 'primeng/api';
 import { Toast } from "primeng/toast";
 import { LayoutService } from '../../layout/service/layout.service';
 import { Dispatcher } from '@ngrx/signals/events';
-import { loadOwnerSite } from '../../layout/store/owner-site-api-events';
+import { loadOwnerSite, updateOwnerSite } from '../../layout/store/owner-site-api-events';
 import { LoadingService } from '../../layout/service/loading.service';
 import { switchMap } from 'rxjs';
 import { ErrorService } from '@services/error.service';
@@ -304,7 +304,6 @@ const MAX_MESSANGERS = 5;
                                 label="{{layoutService.isEnLanguage()? 'Update owner data' : 'Обновить данные владельца'}}"
                                 class="btn-mb"
                                 type="submit"
-                                [disabled]="lockUpdateBTN"
                                 (click)="ownerSiteUpdate()"
                             ></p-button>
 
@@ -315,7 +314,6 @@ const MAX_MESSANGERS = 5;
                                 routerLink="/change-password"
                             ></p-button>
                         </div>
-                        
                     </div>
                 </div>
             </div>
@@ -327,7 +325,6 @@ export class OwnerUpdate implements OnInit {
     uploadedFiles: File[] = [];
     uploadedFileNames: string[] = [];
     countUploadedFileNames: number = 3
-    lockUpdateBTN: boolean = false
     OwnerSiteImages: ImageInterface[] = []
     imagesForDelete: number[] = []
 
@@ -351,6 +348,18 @@ export class OwnerUpdate implements OnInit {
     }
 
     updateOwnerForm!: FormGroup
+
+    constructor() {
+        effect(() => {
+            if(this.ownerSiteState.successUpdate()) {
+                if(this.imagesForDelete.length > 0 || this.uploadedFiles.length > 0) {
+                    this.loadSiteImages()
+                } else {
+                    this.router.navigate(['/']).then(r => r)
+                }
+            }
+        })
+    }
 
     ngOnInit(): void {
         this.setOwnerDataToForm()
@@ -494,31 +503,7 @@ export class OwnerUpdate implements OnInit {
                 this.messageService.add({ severity: 'error', summary: 'Ошибка', detail: `Пожалуйста, заполните все обязательные поля` })
             }
         } else {
-            this.lockUpdateBTN = true
-            this.loadingService.setIsLoadingTrue()
-            const formData = new FormData
-            formData.append('owner_id', this.updateOwnerForm.value['id'])
-            this.imagesForDelete.forEach((item) => {
-                formData.append('images_for_delete', String(item))
-            })
-            for (let file in this.uploadedFiles) {
-                if (typeof this.uploadedFiles[file] === 'object') {
-                    formData.append('images', this.uploadedFiles[file])
-                }
-            }
-            this.layoutService.updateOwnersSite(this.updateOwnerForm.value)
-                .pipe(
-                    switchMap(() => this.layoutService.updateOwnersSiteImages(formData))
-                ).subscribe(() => {
-                    setTimeout(() => {
-                        this.dispatcher.dispatch(loadOwnerSite())
-                        this.setOwnerDataToForm()
-                        this.lockUpdateBTN = false
-                        this.loadingService.setIsloadingFalse()
-                        this.router.navigate(['/']).then(r => r)
-                    }, 1000)
-                })
-            this.enableSubmitBtnIfError()
+            this.dispatcher.dispatch(updateOwnerSite(this.updateOwnerForm.value))
         }
     }
 
@@ -526,10 +511,32 @@ export class OwnerUpdate implements OnInit {
         return (this.OwnerSiteImages.length === 0 && this.uploadedFiles.length === 0)
     }
 
-    private enableSubmitBtnIfError(): void {
+    private loadSiteImages() {
+        this.loadingService.setIsLoadingTrue()
+        const formData = new FormData
+        formData.append('owner_id', this.updateOwnerForm.value['id'])
+        this.imagesForDelete.forEach((item) => {
+            formData.append('images_for_delete', String(item))
+        })
+        for (let file in this.uploadedFiles) {
+            if (typeof this.uploadedFiles[file] === 'object') {
+                formData.append('images', this.uploadedFiles[file])
+            }
+        }
+        this.layoutService.updateOwnersSiteImages(formData)
+            .subscribe(() => {
+                    this.clearFileSelected()
+                    this.dispatcher.dispatch(loadOwnerSite())
+                    this.loadingService.setIsloadingFalse()
+                    this.router.navigate(['/']).then(r => r)
+            })
+        this.disabelLoaderIfError()
+    }
+
+    private disabelLoaderIfError(): void {
         this.errorService.error$.subscribe(data => {
             if (data) {
-                this.lockUpdateBTN = false
+                this.loadingService.setIsloadingFalse()
             }
         })
         

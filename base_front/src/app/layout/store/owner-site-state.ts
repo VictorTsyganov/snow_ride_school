@@ -1,7 +1,7 @@
 import { OwnerSiteStateInterface } from "@models/layout/owner-site";
 import {signalStore, withState} from '@ngrx/signals'
 import {withReducer, on, withEffects, Events} from '@ngrx/signals/events'
-import { loadOwnerSite, loadOwnerSiteFailure, loadOwnerSiteSuccess, updateOwnerSite } from "./owner-site-api-events";
+import { loadOwnerSite, loadOwnerSiteFailure, loadOwnerSiteSuccess, updateOwnerSite, updateOwnerSiteFailure, updateOwnerSiteSuccess } from "./owner-site-api-events";
 import { inject } from "@angular/core";
 import { LayoutService } from "../service/layout.service";
 import { catchError, map, mergeMap, of } from "rxjs";
@@ -71,6 +71,7 @@ export const initialOwnerSiteState: OwnerSiteStateInterface = {
         images: []
     },
     isLoading: false,
+    successUpdate: false,
     errors: null
 }
 
@@ -86,6 +87,18 @@ export const OwnerSiteState = signalStore(
         ),
         on(loadOwnerSiteFailure, (errors) => ({
             isLoading: false,
+            errors
+        })),
+        on(updateOwnerSite, () => ({
+            isLoading: true,
+            successUpdate: false,
+        })),
+        on(updateOwnerSiteSuccess, 
+            ({payload: owner}) => ({owner, isLoading: false, successUpdate: true})
+        ),
+        on(updateOwnerSiteFailure, (errors) => ({
+            isLoading: false,
+            successUpdate: false,
             errors
         }))
     ),
@@ -106,6 +119,13 @@ export const OwnerSiteState = signalStore(
                 ),
             updateOwnerSite$: events
                 .on(updateOwnerSite)
+                .pipe(
+                    mergeMap((payload) => 
+                    layoutservice.updateOwnersSite(payload.payload).pipe(
+                        map(ownerSite => updateOwnerSiteSuccess(ownerSite)),
+                        catchError(errors => of(updateOwnerSiteFailure(errors)))
+                    ))
+                )
         })    
     )
 )
