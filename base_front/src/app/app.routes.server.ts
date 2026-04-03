@@ -6,7 +6,7 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
   },
   {
-    path: 'riders',
+    path: 'posts',
     renderMode: RenderMode.Client,
   },
   {
@@ -34,11 +34,11 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client,
   },
   {
-    path: 'project-create',
+    path: 'post-create',
     renderMode: RenderMode.Client,
   },
   {
-    path: 'project-create/:id',
+    path: 'post-create/:id',
     renderMode: RenderMode.Client,
   },
   {

@@ -1,21 +1,88 @@
 <app-confirm-dialog
     (deleteProject) = "deleteProject($event)"
 ></app-confirm-dialog>
-<div class="addProjectBTN">
+<p-drawer
+    [(visible)]="visibleSidebar"
+    header="{{layoutService.isEnLanguage() ? 'Posts toolbar' : 'Панель инструментов'}}"
+    [modal]="false"
+    position="right"
+>
+    <hr>
+    <h4>{{(projectState.isInitialProjectState(projectState.project()) ? 'PROJECTS.ADD_PROJECT_BTN_LABEL' : 'PROJECTS.EDIT_PROJECT_BTN_LABEL') | translate}}</h4>
     <div class="layout-topbar-menu-content">
-        @if(authService.isAuthenticated()){
         <button
             type="button"
             class="layout-topbar-action"
-            routerLink="/project-create"
-            pTooltip="Add new project" 
+            routerLink="/post-create" 
+        >
+            <i class="{{projectState.isInitialProjectState(projectState.project()) ? 'pi pi-plus-circle' : 'pi pi-pencil'}}"></i>
+        </button>
+    </div>
+    <hr>
+    @if(authService.isAuthenticated() && !projectState.isInitialProjectState(projectState.project())){<h4>{{'PROJECTS.MY_PROJECTS_LABEL' | translate}}</h4>
+    <div class="layout-topbar-menu-content">
+        <button
+            type="button"
+            class="layout-topbar-action"
+            (click)="showMyposts()"
+        >
+            <i>my</i>
+        </button>
+    </div>
+    <hr>}
+    <h4>{{'PROJECTS.ALL_PROJECTS_LABEL' | translate}}</h4>
+    <div class="layout-topbar-menu-content">
+        <button
+            type="button"
+            class="layout-topbar-action"
+            (click)="showAllPosts()"
+        >
+            <i class="pi pi-filter-slash"></i>
+        </button>
+    </div>
+    <hr>
+    <h4>{{'PROJECTS.PROJECTS_FILTER' | translate}}</h4>
+    <label for="first_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.FIRST_NAME_LABEL' | translate}}</label>
+    <input pInputText id="first_name" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.FIRST_NAME_PLACEHOLDER' | translate}}" class="w-full mb-4"
+        formControlName="first_name" 
+    />
+
+    <label for="last_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.LAST_NAME_LABEL' | translate}}</label>
+    <input pInputText id="last_name" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.LAST_NAME_PLACEHOLDER' | translate}}" class="w-full mb-4"
+        formControlName="last_name"
+    />
+
+    <label for="role" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.ROLE_LABEL' | translate}}</label>
+    <p-select [options]="roles" id="role" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.ROLE_PLACEHOLDER' | translate}}" class="w-full mb-4"
+        formControlName="role"
+        [optionLabel]="layoutService.isEnLanguage() ? 'name' : 'ru_name'"
+        optionValue="code"
+        panelStyleClass="custom-select-panel"
+    />
+    <div class="layout-topbar-menu-content">
+        <button
+            type="button"
+            class="layout-topbar-action"
+            (click)="filterPosts()"
+        >
+            <i class="pi pi-filter"></i>
+        </button>
+    </div>
+    <hr>
+</p-drawer>
+<div class="addProjectBTN">
+    <div class="layout-topbar-menu-content">
+        <button
+            type="button"
+            class="layout-topbar-action"
+            (click)="visibleSidebar = !visibleSidebar"
+            pTooltip="{{layoutService.isEnLanguage() ? 'Show posts toolbar' : 'Показать панель инструментов'}}" 
             tooltipPosition="bottom"
         >
-            <i class="pi pi-plus-circle"></i>
-        </button>}
+            <i class="pi pi-arrow-left"></i>
+        </button>
     </div>
 </div>
-
 @for(project of projectsState.projects(); track project.id){
     <div style="justify-items: center;">
         <a [routerLink]="[`/project-details/${project.id}/`]">

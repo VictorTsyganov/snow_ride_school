@@ -38,7 +38,16 @@ export class ProjectsService {
       )
   }
 
-  createUpdateProject(id: number | null, data: FormData): Observable<ProjectInterface> {
+  myProject(): Observable<ProjectInterface> {
+    return this.http.get<ProjectInterface>(this.configService.setBackendEndpoint(
+      `${apiEndpoint.ProjectsEndpoints.myProject}`
+    ))
+    .pipe(
+        catchError(this.errorHandler.bind(this))
+      )
+  }
+
+  createUpdateProject(data: FormData, id?: number | null): Observable<ProjectInterface> {
     if (id) {
       return this.http.patch<ProjectInterface>(this.configService.setBackendEndpoint(`${apiEndpoint.ProjectsEndpoints.projects}${id}/`), data)
       .pipe(

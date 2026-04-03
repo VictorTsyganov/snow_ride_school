@@ -1,12 +1,12 @@
 export const APP_CONSTANTS = {
     RU_APP_MENU_ITEMS: [
-        {id: '1', label: 'Райдеры', routerLink: '/riders', visible: true, icon: 'pi pi-fw pi-images' },
+        {id: '1', label: 'Посты', routerLink: '/posts', visible: true, icon: 'pi pi-fw pi-images' },
         {id: '2', label: 'Контакты', routerLink: '/contacts', visible: true, icon: 'pi pi-fw pi-address-book' },
         {id: '3', label: 'Вакансии', routerLink: '/vacancies', visible: false, icon: 'pi pi-fw pi-linkedin' },
         {id: '4', label: 'Партнеры', routerLink: '/partners', visible: false, icon: 'pi pi-fw pi-briefcase' },
     ],
     EN_APP_MENU_ITEMS: [
-        {id: '1', label: 'Riders', routerLink: ['/riders'], visible: true, icon: 'pi pi-fw pi-images' },
+        {id: '1', label: 'Posts', routerLink: ['/posts'], visible: true, icon: 'pi pi-fw pi-images' },
         {id: '2', label: 'Contacts', routerLink: ['/contacts'], visible: true, icon: 'pi pi-fw pi-address-book' },
         {id: '3', label: 'Vacancies', routerLink: ['/vacancies'], visible: false, icon: 'pi pi-fw pi-linkedin' },
         {id: '4', label: 'Partners', routerLink: ['/partners'], visible: false, icon: 'pi pi-fw pi-briefcase' },
@@ -47,7 +47,8 @@ export const apiEndpoint = {
     resetPassword: 'auth/users/reset_password/',
   },
   ProjectsEndpoints: {
-    projects: 'api/projects/'
+    projects: 'api/projects/',
+    myProject: 'api/projects/my_project/'
   },
   OwnerSiteEndpoints: {
     owner: 'api/owner/1/',

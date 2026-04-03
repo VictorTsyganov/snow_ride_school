@@ -1,18 +1,3 @@
-<div class="addProjectBTN">
-    <div class="layout-topbar-menu-content">
-        @if(authService.isAuthenticated() && authService.isAdmin()){
-        <button
-            type="button"
-            class="layout-topbar-action"
-            routerLink="/owner-update"
-            pTooltip="{{layoutService.isEnLanguage() ? 'Update owner site data' : 'Обновить данные владельца сайта'}}" 
-            tooltipPosition="bottom"
-        >
-            <i class="pi pi-pencil"></i>
-        </button>}
-    </div>
-</div>
-
 <div class="flex justify-center mt-4 mb-4">
     <p-carousel [value]="ownerSiteState.owner().images" [numVisible]="1" [numScroll]="1" [circular]="true" autoplayInterval="3000" style="max-width: 1200px;">
         <ng-template let-image #item>
@@ -27,4 +12,3 @@
         </ng-template>
     </p-carousel>
 </div>
-

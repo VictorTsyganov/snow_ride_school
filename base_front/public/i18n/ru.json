@@ -7,7 +7,8 @@
     "LANG_BTN_LABEL": "Язык",
     "AUTH_BTN_LABEL": "Авторизация",
     "USER_PROFILE_BTN_LABEL": "Профиль",
-    "LOGOUT_BTN_LABEL": "Выход"
+    "LOGOUT_BTN_LABEL": "Выход",
+    "EDIT_SITE_BTN_LABEL": "Редактировать сайт"
   },
   "LOGIN": {
     "HEADER": "Войдите, чтобы продолжить",
@@ -48,9 +49,9 @@
       "PHONE_LABEL": "Телефон",
       "PHONE_PLACEHOLDER": "Введите номер вашего телефона",
       "FIRST_NAME_LABEL": "Имя",
-      "FIRST_NAME_PLACEHOLDER": "Введите ваше имя",
+      "FIRST_NAME_PLACEHOLDER": "Введите имя",
       "LAST_NAME_LABEL": "Фамилия",
-      "LAST_NAME_PLACEHOLDER": "Введите вашу фамилию",
+      "LAST_NAME_PLACEHOLDER": "Введите фамилию",
       "ROLE_LABEL": "Роль",
       "ROLE_PLACEHOLDER": "Выберите роль",
       "MATCH_PASSWORD_ERROR": "Пароли не совпадают"
@@ -128,6 +129,36 @@
       },
       "IMAGES_FORM": {
         "LABEL": "Изображения сайта"
+      }
+    }
+  },
+  "PROJECTS": {
+    "ADD_PROJECT_BTN_LABEL": "Добавить новый пост",
+    "EDIT_PROJECT_BTN_LABEL": "Редактировать пост",
+    "CONFIRM_DELETE_PROJECT_DIALOG_HEADER": "Подтверждение удаления поста",
+    "CONFIRM_DELETE_PROJECT_DIALOG_INFO": "Вы уверены, что хотите удалить этот пост?",
+    "SUBMIT_DELETE_POST_BTN_LABEL": "Удалить пост",
+    "MY_PROJECTS_LABEL": "Мой пост",
+    "ALL_PROJECTS_LABEL": "Все посты",
+    "PROJECTS_FILTER": "Фильтр постов",
+    "PROJECTS_CREATE": {
+      "LABEL": "Добро пожаловать в форму создания нового поста",
+      "UPDATE_LABEL": "Добро пожаловать в форму обновления поста",
+      "INFO": "Пожалуйста, заполните форму ниже, чтобы создать новый пост",
+      "UPDATE_INFO": "Пожалуйста, заполните форму ниже, чтобы обновить пост",
+      "FORM": {
+        "TITLE_LABEL": "Заголовок поста",
+        "TITLE_PLACEHOLDER": "Введите заголовок поста",
+        "BIO_LABEL": "Об авторе",
+        "BIO_PLACEHOLDER": "Введите информацию о авторе",
+        "DESCRIPTION_LABEL": "Описание поста",
+        "DESCRIPTION_PLACEHOLDER": "Введите описание поста",
+        "IMAGES_LABEL": "Фотографии для поста",
+        "SHOW_CONTACTS_LABEL": "Показывать контакты",
+        "INSTRUCTOR_CATEGORY_LABEL": "Категория инструктора",
+        "INSTRUCTOR_CATEGORY_PLACEHOLDER": "Введите категорию инструктора",
+        "EXPERIENCE_LABEL": "Опыт (лет)",
+        "EXPERIENCE_PLACEHOLDER": "Введите опыт"
       }
     }
   }

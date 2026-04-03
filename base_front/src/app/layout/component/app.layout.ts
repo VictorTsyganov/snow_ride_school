@@ -20,7 +20,7 @@ import { AuthUserState } from '@pages/auth/store/user-state';
     standalone: true,
     imports: [CommonModule, AppTopbar, AppSidebar, RouterModule, AppFooter, ShowErrorDialog, ProgressSpinnerModule],
     template: `<app-show-error></app-show-error><div class="layout-wrapper" [ngClass]="containerClass">
-        @if(ownerSite.isLoading() || projectsState.isLoading() || loadingService.isLoading() || authUserState.isLoading()){<div class="loader-overlay">
+        @if(ownerSite.isLoading() || projectsState.isLoading() || loadingService.isLoading() || authUserState.isLoading() || projectState.isLoading()){<div class="loader-overlay">
             <p-progress-spinner strokeWidth="8" fill="transparent" animationDuration=".5s" [style]="{ width: '500px', height: '500px' }" />
         </div>}
         <app-topbar></app-topbar>
@@ -39,6 +39,7 @@ export class AppLayout {
     public projectsState = inject(ProjectsState)
     public authUserState = inject(AuthUserState)
     public loadingService = inject(LoadingService)
+    public projectState = inject(ProjectsState)
     readonly dispatcher = inject(Dispatcher)
     
     overlayMenuOpenSubscription: Subscription;

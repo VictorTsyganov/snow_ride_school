@@ -123,7 +123,7 @@ export class Login {
             this.authService.login(this.authForm.value).subscribe(() => {
                 this.authService.getAuthUserInfo().subscribe(() => {
                     this.loadingService.setIsloadingFalse()
-                    this.router.navigate(['/']).then(r=>r)
+                    this.router.navigate(['/posts']).then(r=>r)
                 })
             })
         }

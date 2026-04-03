@@ -1,3 +1,5 @@
+import { UserInterface } from "./layout/owner-site"
+
 export interface ImageInterface {
     id: number,
     image_url: string,
@@ -11,7 +13,13 @@ export interface ProjectInterface {
     id: number,
     title: string,
     description: string,
-    images: ImageInterface[]
+    images: ImageInterface[],
+    show_contacts: boolean,
+    author: UserInterface,
+    bio: string,
+    instructor_category: string | null,
+    experience: number,
+    rating: number | null
 }
 
 export interface ProjectsStateInterface {
@@ -23,5 +31,12 @@ export interface ProjectsStateInterface {
 export interface ProjectStateInterface {
     project: ProjectInterface,
     isLoading: boolean,
+    successUpdate: boolean,
+    successDelete: boolean,
     errors: any
+}
+
+export interface ProjectUpdateInterface {
+    id: number,
+    data: FormData
 }

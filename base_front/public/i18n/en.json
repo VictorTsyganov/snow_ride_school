@@ -7,7 +7,8 @@
     "LANG_BTN_LABEL": "Language",
     "AUTH_BTN_LABEL": "Authorization",
     "USER_PROFILE_BTN_LABEL": "Profile",
-    "LOGOUT_BTN_LABEL": "Logout"
+    "LOGOUT_BTN_LABEL": "Logout",
+    "EDIT_SITE_BTN_LABEL": "Edit Site"
   },
   "LOGIN": {
     "HEADER": "Sign in to continue",
@@ -48,9 +49,9 @@
       "PHONE_LABEL": "Phone number",
       "PHONE_PLACEHOLDER": "Input your phone number",
       "FIRST_NAME_LABEL": "First name",
-      "FIRST_NAME_PLACEHOLDER": "Input your first name",
+      "FIRST_NAME_PLACEHOLDER": "Input first name",
       "LAST_NAME_LABEL": "Last name",
-      "LAST_NAME_PLACEHOLDER": "Input your last name",
+      "LAST_NAME_PLACEHOLDER": "Input last name",
       "ROLE_LABEL": "Role",
       "ROLE_PLACEHOLDER": "Select role",
       "MATCH_PASSWORD_ERROR": "Passwords do not match"
@@ -132,6 +133,36 @@
       },
       "IMAGES_FORM": {
         "LABEL": "Site images"
+      }
+    }
+  },
+  "PROJECTS": {
+    "ADD_PROJECT_BTN_LABEL": "Add new post",
+    "EDIT_PROJECT_BTN_LABEL": "Edit post",
+    "CONFIRM_DELETE_PROJECT_DIALOG_HEADER": "Confirm Post Deletion",
+    "CONFIRM_DELETE_PROJECT_DIALOG_INFO": "Are you sure you want to delete this post?",
+    "SUBMIT_DELETE_POST_BTN_LABEL": "Delete post",
+    "MY_PROJECTS_LABEL": "My post",
+    "ALL_PROJECTS_LABEL": "All posts",
+    "PROJECTS_FILTER": "Posts filter",
+    "PROJECTS_CREATE": {
+      "LABEL": "Welcome to post create form",
+      "UPDATE_LABEL": "Welcome to post update form",
+      "INFO": "Please, fill the form below to create new post.",
+      "UPDATE_INFO": "Please, fill the form below to update post",
+      "FORM": {
+        "TITLE_LABEL": "Post title",
+        "TITLE_PLACEHOLDER": "Input post title",
+        "BIO_LABEL": "About author",
+        "BIO_PLACEHOLDER": "Input info about author",
+        "DESCRIPTION_LABEL": "Post description",
+        "DESCRIPTION_PLACEHOLDER": "Input post description",
+        "IMAGES_LABEL": "Post images",
+        "SHOW_CONTACTS_LABEL": "Show contacts",
+        "INSTRUCTOR_CATEGORY_LABEL": "Instructor category",
+        "INSTRUCTOR_CATEGORY_PLACEHOLDER": "Input instructor category",
+        "EXPERIENCE_LABEL": "Experience (years)",
+        "EXPERIENCE_PLACEHOLDER": "Input Experience"
       }
     }
   }

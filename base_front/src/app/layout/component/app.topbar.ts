@@ -10,11 +10,19 @@ import { OwnerSiteState } from '../store/owner-site-state';
 import { AuthService } from '@services/auth.service';
 import { AuthUserState } from '@pages/auth/store/user-state';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TooltipModule } from 'primeng/tooltip';
+import { ProjectState } from '@pages/projects/store/project-state';
 
 @Component({
     selector: 'app-topbar',
     standalone: true,
-    imports: [RouterModule, CommonModule, StyleClassModule, TranslatePipe],
+    imports: [
+        RouterModule,
+        CommonModule,
+        StyleClassModule,
+        TranslatePipe,
+        TooltipModule
+    ],
     template: ` <div class="layout-topbar">
         <div class="layout-topbar-logo-container">
             @if(layoutService.isMobile()){
@@ -25,14 +33,16 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
                 </button>
                 </div>
             </div>}
-            <a class="layout-topbar-logo" [routerLink]="['/']">
-                <img src="logo.ico" alt="Школа обучения катанию на сноуборде">
-                
-                <h3 class="active-hover-link no-wrap" routerLinkActive="active-link-main-page" [routerLinkActiveOptions]="{exact: true}">
-                    {{layoutService.isEnLanguage()? ownerSite.owner().label : ownerSite.owner().ru_label}}
-                </h3>
-                
-            </a>
+            <div style="width: max-content;">
+                <a class="layout-topbar-logo" [routerLink]="['/']">
+                    <img src="logo.ico" alt="Школа обучения катанию на сноуборде">
+                    
+                    <h3 class="active-hover-link no-wrap" routerLinkActive="active-link-main-page" [routerLinkActiveOptions]="{exact: true}">
+                        {{layoutService.isEnLanguage()? ownerSite.owner().label : ownerSite.owner().ru_label}}
+                    </h3>
+                    
+                </a>
+            </div>
         </div>
         <div class="layout-topbar-menu-container">
             @if(this.layoutService.isDesktop()){@for(item of menuLinks; track item.id){<div class="layout-topbar-menu-item">
@@ -64,7 +74,18 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
                     @if (!authService.isAdmin()) {<button type="button" class="layout-topbar-action" routerLink="/auth/sign-up" (click)="toggleAuth()">
                         <i [ngClass]="authBtnIconClass"></i>
                         <span>{{'TOPBAR.USER_PROFILE_BTN_LABEL' | translate}}</span>
-                    </button>}
+                    </button>} @else {
+                        <button
+                            type="button"
+                            class="layout-topbar-action"
+                            routerLink="/owner-update"
+                            pTooltip="{{layoutService.isEnLanguage() ? 'Update owner site data' : 'Обновить данные владельца сайта'}}" 
+                            tooltipPosition="bottom"
+                        >
+                            <i class="pi pi-pencil"></i>
+                            <span>{{'TOPBAR.EDIT_SITE_BTN_LABEL' | translate}}</span>
+                        </button>
+                    }
                     <button type="button" class="layout-topbar-action" routerLink="/" (click)="toggleLogout()">
                         <i [ngClass]="logoutBtnIconClass"></i>
                         <span>{{'TOPBAR.LOGOUT_BTN_LABEL' | translate}}</span>
@@ -91,21 +112,22 @@ export class AppTopbar implements OnInit {
     showTopbarMenu: boolean = false;
 
     public layoutService = inject(LayoutService)
+    private projectState = inject(ProjectState)
     private authUserState = inject(AuthUserState)
     private translate = inject(TranslateService)
 
     ngOnInit(): void {
-        if (this.layoutService.isDesktop()){
+        if (this.layoutService.isDesktop()) {
             this.showTopbarMenu = true
         } else {
             this.showTopbarMenu = false
         }
-        
+
         this.setMenuLinks();
     }
 
     private setMenuLinks(): void {
-        if(this.layoutService.isEnLanguage()){
+        if (this.layoutService.isEnLanguage()) {
             this.menuLinks = APP_CONSTANTS.EN_APP_MENU_ITEMS;
         } else {
             this.menuLinks = APP_CONSTANTS.RU_APP_MENU_ITEMS;
@@ -115,21 +137,22 @@ export class AppTopbar implements OnInit {
     toggleLanguage() {
         this.layoutService.layoutConfig.update((state) => ({ ...state, enLanguage: !state.enLanguage }));
         this.setMenuLinks();
-        this.changeLang(this.layoutService.isEnLanguage()? 'en' : 'ru');
+        this.changeLang(this.layoutService.isEnLanguage() ? 'en' : 'ru');
         this.showTopbarMenu = false;
     }
 
     private changeLang(lang: string) {
-    this.translate.use(lang);
-  }
+        this.translate.use(lang);
+    }
 
-    toggleAuth(){
+    toggleAuth() {
         this.showTopbarMenu = false;
     }
 
-    toggleLogout(){
+    toggleLogout() {
         this.showTopbarMenu = false;
         this.authUserState.reset()
+        this.projectState.reset()
         this.authService.logOut()
     }
 
@@ -139,23 +162,23 @@ export class AppTopbar implements OnInit {
 
     @HostListener('window:resize', ['$event'])
     onResize(event: any) {
-        if(event.target.innerWidth < 991){
+        if (event.target.innerWidth < 991) {
             this.showTopbarMenu = false;
         }
     }
 
     get topbarMenuStyle() {
-    return {
-        'display': (!this.layoutService.isDesktop() && !this.showTopbarMenu)? 'none': 'block',
+        return {
+            'display': (!this.layoutService.isDesktop() && !this.showTopbarMenu) ? 'none' : 'block',
         }
     }
 
     get authBtnIconClass(): string | string[] | Record<string, boolean> {
-        return this.layoutService.isEnLanguage()? this.ru_btn_auth.icon : this.en_btn_auth.icon;
+        return this.layoutService.isEnLanguage() ? this.ru_btn_auth.icon : this.en_btn_auth.icon;
     }
 
     get logoutBtnIconClass(): string | string[] | Record<string, boolean> {
-        return this.layoutService.isEnLanguage()? this.ru_btn_logout.icon : this.en_btn_logout.icon;
+        return this.layoutService.isEnLanguage() ? this.ru_btn_logout.icon : this.en_btn_logout.icon;
     }
 
 }

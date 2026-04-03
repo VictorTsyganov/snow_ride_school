@@ -244,7 +244,7 @@ export class SignUp implements OnInit {
         email: ['', [Validators.required, Validators.email]],
         first_name: ['', [Validators.required]],
         last_name: ['', [Validators.required]],
-        phone: ['', [Validators.required]],
+        phone: [''],
         role: ['', [Validators.required]],
         password: ['', [Validators.required]],
         re_password: ['', [Validators.required]]
