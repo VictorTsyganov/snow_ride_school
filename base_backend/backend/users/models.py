@@ -36,6 +36,8 @@ class User(AbstractUser):
     phone = PhoneNumberField(
         verbose_name='phone_number',
         region='RU',
+        blank=True,
+        null=True
     )
     first_name = models.CharField(
         verbose_name='first_name',

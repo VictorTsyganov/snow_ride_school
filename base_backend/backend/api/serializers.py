@@ -9,6 +9,7 @@ from djoser.serializers import SetPasswordSerializer, PasswordResetConfirmRetype
 from djoser.serializers import UserSerializer as BaseUserSerializer
 from easy_thumbnails.templatetags.thumbnail import thumbnail_url
 from django.shortcuts import get_object_or_404
+from django.core.exceptions import ValidationError
 
 
 class ThumbnailSerializer(serializers.ImageField):
@@ -282,10 +283,15 @@ class UpdateOwnerSiteSerializer(serializers.ModelSerializer):
 
 
 class ProjectCreateSerializer(serializers.ModelSerializer):
+    author = UserShowSerializer(
+        read_only=True
+    )
+
     images = serializers.ListField(
         child=serializers.ImageField(
             max_length=100000, allow_empty_file=False, use_url=False),
-        write_only=True
+        write_only=True,
+        required=False
     )
     
     images_for_delete = serializers.ListField(
@@ -296,11 +302,33 @@ class ProjectCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Project
-        fields = ('id', 'title', 'description', 'images', 'images_for_delete')
+        fields = (
+            'id',
+            'title',
+            'description',
+            'images',
+            'images_for_delete',
+            'author',
+            'show_contacts',
+            'bio',
+            'instructor_category',
+            'experience')
 
+    def validate(self, data):
+        request = self.context['request']
+        author = request.user
+        if (
+            request.method == 'POST'
+            and Project.objects.filter(author=author).exists()
+        ):
+            raise ValidationError('User can only have one post.')
+        return data
+    
     def create(self, validated_data):
-
-        images_data = validated_data.pop('images')
+        if 'images' in validated_data:
+            images_data = validated_data.pop('images')
+        else:
+            images_data = []
 
         project = Project.objects.create(**validated_data)
 
@@ -331,10 +359,25 @@ class ProjectCreateSerializer(serializers.ModelSerializer):
 
 class ProjectShowSerializer(serializers.ModelSerializer):
     images = ImageShowSerializer(many=True, read_only=True)
+    author = UserShowSerializer(read_only=True)
+    rating = serializers.IntegerField(
+        source='reviews__score__avg', read_only=True, default=0
+    )
 
     class Meta:
         model = Project
-        fields = ('id', 'title', 'description', 'images')
+        fields = (
+            'id',
+            'title',
+            'description',
+            'images',
+            'author',
+            'show_contacts',
+            'bio',
+            'instructor_category',
+            'experience',
+            'rating'
+        )
 
 
 class OwnerSiteImageCreateSerializer(serializers.ModelSerializer):

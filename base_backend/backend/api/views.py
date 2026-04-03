@@ -1,4 +1,6 @@
-from rest_framework import viewsets, permissions
+from rest_framework import viewsets, permissions, status
+from rest_framework.decorators import action
+from rest_framework.response import Response
 from users.models import OwnerSite, User, OwnerSiteImage, UserMessanger
 from projects.models import Project
 from .serializers import (
@@ -10,7 +12,7 @@ from .serializers import (
     UserMessangerSerializer
 )
 from djoser.views import UserViewSet as DjoserUserViewSet
-from .permissions import StaffOrReadOnly
+from .permissions import StaffOrReadOnly, AuthorOrStaffOrReadOnly
 
 
 class OwnerSiteViewSet(viewsets.ModelViewSet):
@@ -37,13 +39,41 @@ class ProjectsViewSet(viewsets.ModelViewSet):
     """ Projects site info."""
 
     queryset = Project.objects.all()
-    permission_classes = (StaffOrReadOnly, )
+    permission_classes = (AuthorOrStaffOrReadOnly, )
 
     def get_serializer_class(self):
         if (self.request.method == 'POST'
                 or self.request.method == 'PATCH'):
             return ProjectCreateSerializer
         return ProjectShowSerializer
+    
+    def perform_create(self, serializer):
+        serializer.save(author=self.request.user)
+
+    @action(
+        detail=False,
+        methods=['get', 'patch', 'delete'],
+        url_path='my_project',
+        permission_classes=(permissions.IsAuthenticated,),
+    )
+    def my_project(self, request):
+        instance = request.user
+        project = instance.projects.first()
+        if request.method == 'GET':
+            if not project:
+                return Response(status=status.HTTP_204_NO_CONTENT)
+            serializer = self.get_serializer(project)
+            return Response(serializer.data)
+        if request.method == "PATCH":
+            serializer = self.get_serializer(
+                instance,
+                request.data,
+                partial=True
+            )
+            serializer.is_valid(raise_exception=True)
+            serializer.save(role=instance.role, partial=True)
+            return Response(serializer.data)
+        return Response(status=status.HTTP_405_METHOD_NOT_ALLOWED)
 
 
 class OwnerImagesViesSet(viewsets.ModelViewSet):
