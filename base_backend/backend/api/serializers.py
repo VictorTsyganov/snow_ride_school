@@ -12,6 +12,8 @@ from django.shortcuts import get_object_or_404
 from django.core.exceptions import ValidationError
 
 
+project_limit_fotos = 6
+
 class ThumbnailSerializer(serializers.ImageField):
     def __init__(self, alias_name, **kwargs):
         self.alias_name = alias_name
@@ -319,9 +321,22 @@ class ProjectCreateSerializer(serializers.ModelSerializer):
     def validate(self, data):
         request = self.context['request']
         author = request.user
+        author_projects = Project.objects.filter(author=author)
         if (
             request.method == 'POST'
-            and Project.objects.filter(author=author).exists()
+            and len(data.get('images', [])) > project_limit_fotos
+        ):
+            raise serializers.ValidationError(f"Max fotos - ({project_limit_fotos}) for post.")
+        if (
+            request.method == 'PATCH'
+            and (len(data.get('images', []))
+                 + Image.objects.filter(project = author_projects[0]).count()
+                 - len(data.get('images_for_delete', []))) > project_limit_fotos
+        ):
+            raise serializers.ValidationError(f"Max fotos - ({project_limit_fotos}) for post.")
+        if (
+            request.method == 'POST'
+            and author_projects.exists()
         ):
             raise ValidationError('User can only have one post.')
         return data

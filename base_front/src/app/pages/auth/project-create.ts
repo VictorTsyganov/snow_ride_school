@@ -25,6 +25,8 @@ import { DialogModule } from "primeng/dialog";
 import { SelectModule } from 'primeng/select';
 
 
+const maxSelectedImages: number = 6
+
 @Component({
     selector: 'app-post-create',
     standalone: true,
@@ -48,7 +50,7 @@ import { SelectModule } from 'primeng/select';
 ],
     providers: [MessageService],
     styleUrl: './forms-style.scss',
-    template: `<p-toast style="width: 300px;" />
+    template: `<p-toast style="width: 40vw;" />
         <p-dialog header="{{'PROJECTS.CONFIRM_DELETE_PROJECT_DIALOG_HEADER' | translate}}" [modal]="true" [(visible)]="visible_del_project_dialog" [style]="{ width: '35rem' }">
             <span class="p-text-secondary block mb-8">{{'PROJECTS.CONFIRM_DELETE_PROJECT_DIALOG_INFO' | translate}}</span>
             <div class="flex justify-end gap-2">
@@ -273,18 +275,28 @@ export class ProjectCreate implements OnInit, OnDestroy {
 
     onFileSelected(event: any) {
         let count = 0
-        for (let file in event.target.files) {
-            if (typeof event.target.files[file] === 'object') {
-                this.uploadedFiles.push(event.target.files[file])
-                count++
-                if (count < this.countUploadedFileNames) {
-                    event.target.files[file].name.length > 10 ?
-                        this.uploadedFileNames.push(event.target.files[file].name.slice(0, 10) + '...') :
-                        this.uploadedFileNames.push(event.target.files[file].name)
-                } else if (count === this.countUploadedFileNames) {
-                    this.uploadedFileNames.push('.................')
-                }
+        if (event.target.files.length + this.projectIdImages.length > maxSelectedImages) {
+            if (this.layoutService.isEnLanguage()) {
+                this.messageService.add({ severity: 'contrast', summary: 'Error', detail: `You can select no more than ${maxSelectedImages} images.` })
+            } else {
+                this.messageService.add({ severity: 'contrast', summary: 'Ошибка', detail: `Вы можете выбрать не более ${maxSelectedImages} фото.` })
+            }
+            event.target.value = ''; 
+            return;
+        } else {
+            for (let file in event.target.files) {
+                if (typeof event.target.files[file] === 'object') {
+                    this.uploadedFiles.push(event.target.files[file])
+                    count++
+                    if (count < this.countUploadedFileNames) {
+                        event.target.files[file].name.length > 10 ?
+                            this.uploadedFileNames.push(event.target.files[file].name.slice(0, 10) + '...') :
+                            this.uploadedFileNames.push(event.target.files[file].name)
+                    } else if (count === this.countUploadedFileNames) {
+                        this.uploadedFileNames.push('.................')
+                    }
 
+                }
             }
         }
     }
