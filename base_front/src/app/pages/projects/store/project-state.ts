@@ -27,7 +27,9 @@ export const initialProjectState: ProjectStateInterface = {
         bio: "",
         instructor_category: null,
         experience: 0,
-        rating: null
+        rating: null,
+        riding_type: null,
+        region: null
     },
     isLoading: false,
     successUpdate: false,

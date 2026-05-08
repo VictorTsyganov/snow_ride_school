@@ -7,11 +7,9 @@ import { InputTextModule } from 'primeng/inputtext';
 import { RippleModule } from 'primeng/ripple';
 import { TooltipModule } from 'primeng/tooltip';
 import { TextareaModule } from 'primeng/textarea';
-import { ProjectsService } from '@services/projects.service';
 import { CommonModule } from '@angular/common';
 import { ImageInterface, ProjectInterface } from '@models/project';
 import { ConfigService } from '@services/config.service';
-import { LoadingService } from '../../layout/service/loading.service';
 import { ErrorService } from '@services/error.service';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { TranslateModule } from '@ngx-translate/core';
@@ -24,6 +22,7 @@ import { createProject, deleteProject, loadMyProject, loadProjectById, updatePro
 import { MessageService } from 'primeng/api';
 import { Toast } from "primeng/toast";
 import { DialogModule } from "primeng/dialog";
+import { SelectModule } from 'primeng/select';
 
 
 @Component({
@@ -35,16 +34,17 @@ import { DialogModule } from "primeng/dialog";
     InputTextModule,
     TextareaModule,
     FormsModule,
+    ReactiveFormsModule,
     RouterModule,
     RippleModule,
-    ReactiveFormsModule,
     TooltipModule,
     CommonModule,
     ToggleSwitchModule,
     TranslateModule,
     InputNumberModule,
     Toast,
-    DialogModule
+    DialogModule,
+    SelectModule
 ],
     providers: [MessageService],
     styleUrl: './forms-style.scss',
@@ -82,6 +82,20 @@ import { DialogModule } from "primeng/dialog";
                             <input pInputText id="instructor_category" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.INSTRUCTOR_CATEGORY_PLACEHOLDER' | translate }}" formControlName="instructor_category" class="w-full md:w-120 mb-8"
                                 [invalid]="createProjectForm.get('instructor_category')?.invalid && createProjectForm.get('instructor_category')?.touched"
                             />}
+
+                            <label for="riding_type" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'PROJECTS.PROJECTS_CREATE.FORM.RIDING_TYPE_LABEL' | translate}}</label>
+                            <p-select [options]="riding_types" id="riding_type" type="text" placeholder="{{'PROJECTS.PROJECTS_CREATE.FORM.RIDING_TYPE_PLACEHOLDER' | translate}}" class="w-full md:w-120 mb-8"
+                                formControlName="riding_type"
+                                [optionLabel]="layoutService.isEnLanguage() ? 'name' : 'ru_name'"
+                                optionValue="code"
+                                panelStyleClass="custom-select-panel"
+                                [invalid]="createProjectForm.get('riding_type')?.invalid && createProjectForm.get('riding_type')?.touched"
+                            />
+
+                            <label for="region" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_LABEL' | translate }}</label>
+                            <input pInputText id="region" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_PLACEHOLDER' | translate }}" formControlName="region" class="w-full md:w-120 mb-8"
+                                [invalid]="createProjectForm.get('region')?.invalid && createProjectForm.get('region')?.touched"
+                            />
 
                             <label for="experience" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.EXPERIENCE_LABEL' | translate }}</label>
                             <p-inputnumber inputId="integeronly" 
@@ -174,7 +188,7 @@ import { DialogModule } from "primeng/dialog";
         </div>
     `
 })
-export class ProjectCreate implements OnDestroy {
+export class ProjectCreate implements OnInit, OnDestroy {
     uploadedFiles: File[] = [];
     uploadedFileNames: string[] = [];
     countUploadedFileNames: number = 3
@@ -183,6 +197,11 @@ export class ProjectCreate implements OnDestroy {
     projectIdImages: ImageInterface[] = []
     imagesForDelete: number[] = []
     visible_del_project_dialog: boolean = false
+    riding_types = [
+        { name: 'Snowboarder', ru_name: 'Сноубордист', code: 'snowboarder' },
+        { name: 'Skier', ru_name: 'Лыжник', code: 'skier' },
+        { name: 'Both', ru_name: 'Оба варианта', code: 'both' }
+    ]
 
     private formBuilder = inject(FormBuilder)
     private router = inject(Router)
@@ -201,18 +220,13 @@ export class ProjectCreate implements OnDestroy {
         bio: ['', [Validators.required]],
         instructor_category: [''],
         experience: [''],
+        region: ['', [Validators.required]],
+        riding_type: ['', [Validators.required]],
         show_contacts: [false, [Validators.required]],
     })
 
     constructor() {
         effect(() => {
-            const project = this.projectState.project();
-            if (project) {
-                this.setDataToForm(project)
-                this.projectId = project.id
-            } else {
-                this.projectState.reset()
-            }
             if (this.projectState.successDelete()){
                 this.projectState.reset()
                 this.router.navigate(['/posts']).then(r => r)
@@ -228,6 +242,17 @@ export class ProjectCreate implements OnDestroy {
             this.dispatcher.dispatch(loadMyProject())
         }
     }
+    ngOnInit(): void {
+        setTimeout(() => {
+            const project = this.projectState.project();
+            if (project) {
+                this.setDataToForm(project)
+                this.projectId = project.id
+            } else {
+                this.projectState.reset()
+            }
+        }, 1000)
+    }
     ngOnDestroy(): void {
         this.projectState.reset()
     }
@@ -240,6 +265,8 @@ export class ProjectCreate implements OnDestroy {
             this.createProjectForm.get('bio')?.setValue(response.bio)
             this.createProjectForm.get('instructor_category')?.setValue(response.instructor_category)
             this.createProjectForm.get('experience')?.setValue(response.experience)
+            this.createProjectForm.get('riding_type')?.setValue(response.riding_type)
+            this.createProjectForm.get('region')?.setValue(response.region)
             this.projectIdImages = response.images
         }
     }
@@ -291,6 +318,8 @@ export class ProjectCreate implements OnDestroy {
             formData.append('bio', this.createProjectForm.value['bio'])
             formData.append('instructor_category', this.createProjectForm.value['instructor_category'])
             formData.append('experience', this.createProjectForm.value['experience'])
+            formData.append('riding_type', this.createProjectForm.value['riding_type'])
+            formData.append('region', this.createProjectForm.value['region'])
             if (this.projectId) {
                 this.imagesForDelete.forEach((item) => {
                     formData.append('images_for_delete', String(item))

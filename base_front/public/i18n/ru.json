@@ -133,6 +133,9 @@
     }
   },
   "PROJECTS": {
+    "NO_PROJECTS_LABEL": "Посты пользователей не найдены",
+    "PROJECTS_LOADING_LABEL": "Загрузка постов...",
+    "PROJECTS_END_LABEL": "Все посты загружены",
     "ADD_PROJECT_BTN_LABEL": "Добавить новый пост",
     "EDIT_PROJECT_BTN_LABEL": "Редактировать пост",
     "CONFIRM_DELETE_PROJECT_DIALOG_HEADER": "Подтверждение удаления поста",
@@ -158,7 +161,11 @@
         "INSTRUCTOR_CATEGORY_LABEL": "Категория инструктора",
         "INSTRUCTOR_CATEGORY_PLACEHOLDER": "Введите категорию инструктора",
         "EXPERIENCE_LABEL": "Опыт (лет)",
-        "EXPERIENCE_PLACEHOLDER": "Введите опыт"
+        "EXPERIENCE_PLACEHOLDER": "Введите опыт",
+        "RIDING_TYPE_LABEL": "Тип катания",
+        "RIDING_TYPE_PLACEHOLDER": "Выберите тип катания",
+        "REGION_LABEL": "Регион",
+        "REGION_PLACEHOLDER": "Введите регион"
       }
     }
   }

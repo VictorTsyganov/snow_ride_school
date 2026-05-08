@@ -29,6 +29,8 @@ export class Project implements OnInit {
     instructor_category: null,
     experience: 0,
     rating: null,
+    region: null,
+    riding_type: null,
     author: {
       id: 0,
       username: '',

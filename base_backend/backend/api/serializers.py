@@ -312,7 +312,9 @@ class ProjectCreateSerializer(serializers.ModelSerializer):
             'show_contacts',
             'bio',
             'instructor_category',
-            'experience')
+            'experience',
+            'riding_type',
+            'region')
 
     def validate(self, data):
         request = self.context['request']
@@ -376,7 +378,9 @@ class ProjectShowSerializer(serializers.ModelSerializer):
             'bio',
             'instructor_category',
             'experience',
-            'rating'
+            'rating',
+            'riding_type',
+            'region'
         )
 
 

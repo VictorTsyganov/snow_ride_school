@@ -137,6 +137,9 @@
     }
   },
   "PROJECTS": {
+    "NO_PROJECTS_LABEL": "Users posts not found",
+    "PROJECTS_LOADING_LABEL": "Loading posts...",
+    "PROJECTS_END_LABEL": "All posts are loaded",
     "ADD_PROJECT_BTN_LABEL": "Add new post",
     "EDIT_PROJECT_BTN_LABEL": "Edit post",
     "CONFIRM_DELETE_PROJECT_DIALOG_HEADER": "Confirm Post Deletion",
@@ -162,7 +165,11 @@
         "INSTRUCTOR_CATEGORY_LABEL": "Instructor category",
         "INSTRUCTOR_CATEGORY_PLACEHOLDER": "Input instructor category",
         "EXPERIENCE_LABEL": "Experience (years)",
-        "EXPERIENCE_PLACEHOLDER": "Input Experience"
+        "EXPERIENCE_PLACEHOLDER": "Input Experience",
+        "RIDING_TYPE_LABEL": "Riding type",
+        "RIDING_TYPE_PLACEHOLDER": "Select riding type",
+        "REGION_LABEL": "Region",
+        "REGION_PLACEHOLDER": "Input region"
       }
     }
   }

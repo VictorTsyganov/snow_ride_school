@@ -1,6 +1,7 @@
 from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from django_filters import rest_framework as filters
 from users.models import OwnerSite, User, OwnerSiteImage, UserMessanger
 from projects.models import Project
 from .serializers import (
@@ -35,11 +36,30 @@ class UserViewSet(DjoserUserViewSet):
     permission_classes = (StaffOrReadOnly, )
 
 
+class FilterProjects(filters.FilterSet):
+    author_first_name = filters.CharFilter(
+        field_name='author__first_name', lookup_expr='icontains')
+    author_last_name = filters.CharFilter(
+        field_name='author__last_name', lookup_expr='icontains')
+    author_role = filters.CharFilter(
+        field_name='author__role', lookup_expr='exact')
+    riding_type = filters.CharFilter(
+        field_name='riding_type', lookup_expr='exact')
+    region = filters.CharFilter(
+        field_name='region', lookup_expr='icontains')
+
+    class Meta:
+        model = Project
+        fields = ['author_first_name', 'author_last_name', 'author_role', 'region', 'riding_type']
+
+
 class ProjectsViewSet(viewsets.ModelViewSet):
     """ Projects site info."""
 
     queryset = Project.objects.all()
     permission_classes = (AuthorOrStaffOrReadOnly, )
+    filter_backends = (filters.DjangoFilterBackend,)
+    filterset_class = FilterProjects
 
     def get_serializer_class(self):
         if (self.request.method == 'POST'

@@ -27,3 +27,8 @@
   /* Если нужно именно поменять местами, можно использовать order */
   /* Но в данном случае [style.order] уже делает работу */
 }
+
+.clicked-btn {
+  background-color: #007bff;
+  color: white;
+}

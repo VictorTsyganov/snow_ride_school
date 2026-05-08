@@ -6,26 +6,30 @@ import { Router, RouterModule } from '@angular/router';
 import { TooltipModule } from 'primeng/tooltip';
 import { ProjectsState } from './store/projects-state';
 import { Dispatcher } from '@ngrx/signals/events';
-import { loadProjects } from './store/projects-api-events';
+import { loadProjects, loadProjectsNextPage } from './store/projects-api-events';
 import { CommonModule } from '@angular/common';
 import { GalleriaModule } from 'primeng/galleria';
 import { ConfigService } from '@services/config.service';
 import { ProjectsService } from '@services/projects.service';
 import { ConfirmDialog } from '@pages/components/dialogs/confirm-dialog/confirm-dialog';
-import { ProjectInterface } from '@models/project';
+import { ProjectInterface, ProjectsStateInterface } from '@models/project';
 import { DrawerModule } from 'primeng/drawer';
 import { TranslateModule } from '@ngx-translate/core';
 import { SelectModule } from 'primeng/select';
 import { InputTextModule } from 'primeng/inputtext';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { loadMyProject } from './store/project-api-events';
 import { ProjectState } from './store/project-state';
+import { InfiniteScrollDirective } from '../../directives/infinite-scroll';
 
 
 @Component({
   selector: 'app-projects',
   standalone: true,
   imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
     ButtonModule,
     RouterModule,
     TooltipModule,
@@ -35,8 +39,9 @@ import { ProjectState } from './store/project-state';
     DrawerModule,
     TranslateModule,
     SelectModule,
-    InputTextModule
-  ],
+    InputTextModule,
+    InfiniteScrollDirective
+],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
@@ -44,9 +49,19 @@ export class Projects {
   @ViewChild(ConfirmDialog) confirmDialog!: ConfirmDialog
 
   visibleSidebar: boolean = false
+  showTheEnd: boolean = false
+  showMyPost: boolean = false
+  filteredPosts: boolean = false
   roles = [
+      { name: 'All', ru_name: 'Все', code: '' },
       { name: 'Rider', ru_name: 'Райдер', code: 'rider' },
       { name: 'Instructor', ru_name: 'Инструктор', code: 'instructor' }
+  ]
+  riding_types = [
+      { name: 'All', ru_name: 'Все', code: '' },
+      { name: 'Snowboarder', ru_name: 'Сноубордист', code: 'snowboarder' },
+      { name: 'Skier', ru_name: 'Лыжник', code: 'skier' },
+      { name: 'Both', ru_name: 'Оба варианта', code: 'both' }
   ]
   
   public projectsState = inject(ProjectsState)
@@ -57,17 +72,19 @@ export class Projects {
   private router = inject(Router)
   private formBuilder = inject(FormBuilder)
 
-  signUpForm: FormGroup = this.formBuilder.group({
-      first_name: [''],
-      last_name: [''],
-      role: [''],
+  filterForm: FormGroup = this.formBuilder.group({
+      author_first_name: [''],
+      author_last_name: [''],
+      author_role: [''],
+      riding_type: [''],
+      region: ['']
   })
 
   constructor() {
     if(this.authService.isAuthenticated()) {
       this.dispatcher.dispatch(loadMyProject())
     }
-    this.dispatcher.dispatch(loadProjects())
+    this.dispatcher.dispatch(loadProjects({}))
   }
 
   public authService = inject(AuthService)
@@ -83,7 +100,7 @@ export class Projects {
 
   deleteProject(project: ProjectInterface): void {
     this.projectsService.delProject(project.id).subscribe((data) => {
-      this.dispatcher.dispatch(loadProjects())
+      this.dispatcher.dispatch(loadProjects({}))
     })
   }
 
@@ -92,18 +109,50 @@ export class Projects {
   }
 
   showMyposts(): void {
-    console.log('show my posts')
+    this.showTheEnd = false
+    if (this.showMyPost) {
+      this.showMyPost = false
+      this.dispatcher.dispatch(loadProjects({}))
+    } else {
+      this.showMyPost = true
+      let myProjectState: ProjectsStateInterface = {
+        count: null,
+        next: null,
+        previous: null,
+        projects: [this.projectState.project()],
+        isLoading: false,
+        errors: undefined
+      }
+      this.projectsState.setMyProject(myProjectState)
+    }
     this.visibleSidebar = false
+    this.filteredPosts = false
   }
 
   showAllPosts(): void {
-    console.log('show all posts')
+    this.showTheEnd = false
+    this.dispatcher.dispatch(loadProjects({}))
+    this.filterForm.reset()
     this.visibleSidebar = false
+    this.filteredPosts = false
+    this.showMyPost = false
   }
 
   filterPosts(): void {
-    console.log('filter posts')
+    this.showTheEnd = false
+    this.dispatcher.dispatch(loadProjects(this.filterForm.getRawValue()))
     this.visibleSidebar = false
+    this.filteredPosts = true
+    this.showMyPost = false
+  }
+
+  nextPage(): void {
+    let nextPageUrl = this.projectsState.next()
+    if (nextPageUrl) {
+      this.dispatcher.dispatch(loadProjectsNextPage(nextPageUrl))
+    } else {
+      this.showTheEnd = true
+    }
   }
 
 }

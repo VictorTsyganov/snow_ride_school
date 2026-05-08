@@ -1,9 +1,9 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { ConfigService } from './config.service';
 import {apiEndpoint} from "@models/constants/constants";
-import { ProjectInterface } from '@models/project';
+import { GetProjectsRequestInterface, GetProjectsResponseInterface, ProjectInterface } from '@models/project';
 import { ErrorService } from './error.service';
 
 @Injectable({
@@ -20,10 +20,24 @@ export class ProjectsService {
     this.apiEndpoint = apiEndpoint
   }
 
-  getProjects(): Observable<ProjectInterface[]> {
-    return this.http.get<ProjectInterface[]>(this.configService.setBackendEndpoint(
+  getProjects(getParams: GetProjectsRequestInterface): Observable<GetProjectsResponseInterface> {
+    console.log('get projects with params', getParams)
+    let params = new HttpParams()
+    if (getParams?.author_first_name) params = params.set('author_first_name', getParams.author_first_name)
+    if (getParams?.author_last_name) params = params.set('author_last_name', getParams.author_last_name)
+    if (getParams?.author_role) params = params.set('author_role', getParams.author_role)
+    if (getParams?.region) params = params.set('region', getParams.region)
+    if (getParams?.riding_type) params = params.set('riding_type', getParams.riding_type)
+    return this.http.get<GetProjectsResponseInterface>(this.configService.setBackendEndpoint(
       apiEndpoint.ProjectsEndpoints.projects
-    ))
+    ), { params })
+    .pipe(
+        catchError(this.errorHandler.bind(this))
+      )
+  }
+
+  getProjectsNextPage(url: string): Observable<GetProjectsResponseInterface> {
+    return this.http.get<GetProjectsResponseInterface>(url)
     .pipe(
         catchError(this.errorHandler.bind(this))
       )

@@ -25,11 +25,55 @@
             type="button"
             class="layout-topbar-action"
             (click)="showMyposts()"
+            [ngClass]="{'clicked-btn': showMyPost}"
         >
-            <i>my</i>
+            <i>{{showMyPost? 'all' : 'my'}}</i>
         </button>
     </div>
     <hr>}
+    <h4>{{'PROJECTS.PROJECTS_FILTER' | translate}}</h4>
+    <form [formGroup]="filterForm" (ngSubmit)="filterPosts()">
+        <label for="author_first_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.FIRST_NAME_LABEL' | translate}}</label>
+        <input pInputText id="author_first_name" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.FIRST_NAME_PLACEHOLDER' | translate}}" class="w-full mb-4"
+            formControlName="author_first_name" 
+        />
+
+        <label for="author_last_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.LAST_NAME_LABEL' | translate}}</label>
+        <input pInputText id="author_last_name" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.LAST_NAME_PLACEHOLDER' | translate}}" class="w-full mb-4"
+            formControlName="author_last_name"
+        />
+
+        <label for="author_role" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.ROLE_LABEL' | translate}}</label>
+        <p-select [options]="roles" id="author_role" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.ROLE_PLACEHOLDER' | translate}}" class="w-full mb-4"
+            formControlName="author_role"
+            [optionLabel]="layoutService.isEnLanguage() ? 'name' : 'ru_name'"
+            optionValue="code"
+            panelStyleClass="custom-select-panel"
+        />
+
+        <label for="riding_type" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'PROJECTS.PROJECTS_CREATE.FORM.RIDING_TYPE_LABEL' | translate}}</label>
+        <p-select [options]="riding_types" id="riding_type" type="text" placeholder="{{'PROJECTS.PROJECTS_CREATE.FORM.RIDING_TYPE_PLACEHOLDER' | translate}}" class="w-full mb-4"
+            formControlName="riding_type"
+            [optionLabel]="layoutService.isEnLanguage() ? 'name' : 'ru_name'"
+            optionValue="code"
+            panelStyleClass="custom-select-panel"
+        />
+
+        <label for="region" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_LABEL' | translate }}</label>
+        <input pInputText id="region" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_PLACEHOLDER' | translate }}" formControlName="region" class="w-full mb-4"
+        />
+
+        <div class="layout-topbar-menu-content">
+            <button
+                type="submit"
+                class="layout-topbar-action"
+                [ngClass]="{'clicked-btn': filteredPosts}"
+            >
+                <i class="pi pi-filter"></i>
+            </button>
+        </div>
+    </form>
+    <hr>
     <h4>{{'PROJECTS.ALL_PROJECTS_LABEL' | translate}}</h4>
     <div class="layout-topbar-menu-content">
         <button
@@ -38,34 +82,6 @@
             (click)="showAllPosts()"
         >
             <i class="pi pi-filter-slash"></i>
-        </button>
-    </div>
-    <hr>
-    <h4>{{'PROJECTS.PROJECTS_FILTER' | translate}}</h4>
-    <label for="first_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.FIRST_NAME_LABEL' | translate}}</label>
-    <input pInputText id="first_name" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.FIRST_NAME_PLACEHOLDER' | translate}}" class="w-full mb-4"
-        formControlName="first_name" 
-    />
-
-    <label for="last_name" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.LAST_NAME_LABEL' | translate}}</label>
-    <input pInputText id="last_name" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.LAST_NAME_PLACEHOLDER' | translate}}" class="w-full mb-4"
-        formControlName="last_name"
-    />
-
-    <label for="role" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'SIGN_UP.SIGN_UP_FORM.ROLE_LABEL' | translate}}</label>
-    <p-select [options]="roles" id="role" type="text" placeholder="{{'SIGN_UP.SIGN_UP_FORM.ROLE_PLACEHOLDER' | translate}}" class="w-full mb-4"
-        formControlName="role"
-        [optionLabel]="layoutService.isEnLanguage() ? 'name' : 'ru_name'"
-        optionValue="code"
-        panelStyleClass="custom-select-panel"
-    />
-    <div class="layout-topbar-menu-content">
-        <button
-            type="button"
-            class="layout-topbar-action"
-            (click)="filterPosts()"
-        >
-            <i class="pi pi-filter"></i>
         </button>
     </div>
     <hr>
@@ -83,47 +99,59 @@
         </button>
     </div>
 </div>
-@for(project of projectsState.projects(); track project.id){
-    <div style="justify-items: center;">
-        <a [routerLink]="[`/project-details/${project.id}/`]">
-            <h1 class="active-hover-link no-wrap">
-                {{project.title}}
-            </h1>  
-        </a>
+@if(projectsState.projects().length === 0){
+    <div class="flex flex-column align-items-center">
+        <i class="pi pi-inbox text-6xl" style="font-size: x-large; display: flex; align-items: center;"></i>
+        <h2 class="text-2xl ml-3">{{'PROJECTS.NO_PROJECTS_LABEL' | translate}}</h2>
     </div>
-    <div class="w-full flex justify-between align-top dc">
-        <div class="wid-900" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 1 : 2">
-            <p-galleria [value]="project.images" [circular]="true" [showItemNavigators]="true" [showThumbnails]="false" [containerStyle]="{ 'max-width': '900px' }" [numVisible]="5">
-                <ng-template #item let-item>
-                    <img style="width: 100%; height: auto;" [src]="configService.setBackendEndpoint(item.medium_thumbnail)" />
-                </ng-template>
-            </p-galleria>
+} @else {
+    @for(project of projectsState.projects(); track project.id){
+        <div style="justify-items: center;">
+            <a [routerLink]="[`/project-details/${project.id}/`]">
+                <h1 class="active-hover-link no-wrap">
+                    {{project.title}}
+                </h1>  
+            </a>
         </div>
-        <div class="w-full flex" style="flex-direction: column; justify-content: space-between; padding: 1rem;" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 2 : 1">
-            <p class="mt-1">{{project.description}}</p>
-            <div class="layout-topbar-menu-content" style="justify-content: end;">
-                @if(authService.isAuthenticated()){
-                <button
-                    type="button"
-                    class="layout-topbar-action"
-                    pTooltip="Edit project" 
-                    tooltipPosition="top"
-                    (click)="editProject(project.id)"
-                >
-                    <i class="pi pi-pencil"></i>
-                </button>
-                <button
-                    type="button"
-                    class="layout-topbar-action"
-                    pTooltip="Dell project" 
-                    tooltipPosition="top"
-                    (click)="showDelConfirmDialog(project)"
-                >
-                    <i class="pi pi-times"></i>
-                </button>
-                }
+        <div class="w-full flex justify-between align-top dc">
+            <div class="wid-900" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 1 : 2">
+                <p-galleria [value]="project.images" [circular]="true" [showItemNavigators]="true" [showThumbnails]="false" [containerStyle]="{ 'max-width': '900px' }" [numVisible]="5">
+                    <ng-template #item let-item>
+                        <img style="width: 100%; height: auto;" [src]="configService.setBackendEndpoint(item.medium_thumbnail)" />
+                    </ng-template>
+                </p-galleria>
+            </div>
+            <div class="w-full flex" style="flex-direction: column; justify-content: space-between; padding: 1rem;" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 2 : 1">
+                <p class="mt-1">{{project.description}}</p>
+                <div class="layout-topbar-menu-content" style="justify-content: end;">
+                    @if(authService.isAuthenticated() && authService.isAdmin() || authService.isAuthenticated() && projectState.project().author.id === project.author.id){
+                    <button
+                        type="button"
+                        class="layout-topbar-action"
+                        pTooltip="Edit project" 
+                        tooltipPosition="top"
+                        (click)="editProject(project.id)"
+                    >
+                        <i class="pi pi-pencil"></i>
+                    </button>
+                    <button
+                        type="button"
+                        class="layout-topbar-action"
+                        pTooltip="Dell project" 
+                        tooltipPosition="top"
+                        (click)="showDelConfirmDialog(project)"
+                    >
+                        <i class="pi pi-times"></i>
+                    </button>
+                    }
+                </div>
             </div>
         </div>
-    </div>
-    
+    }
+    <div appInfiniteScroll (scrolled)="nextPage()" class="flex justify-center mt-4 mb-4"></div>
+    @if(showTheEnd){
+        <div class="flex justify-center mt-4 mb-4">
+            {{'PROJECTS.PROJECTS_END_LABEL' | translate }}
+        </div>
+    }
 }

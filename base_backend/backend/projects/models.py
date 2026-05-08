@@ -6,6 +6,18 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 
 
 class Project(models.Model):
+    """Model project."""
+
+    SNOWBOARDER = 'snowboarder'
+    SKIER = 'skier'
+    BOTH = 'both'
+
+    RIDING_TYPES = (
+        (SNOWBOARDER, 'Сноубордист'),
+        (SKIER, 'Лыжник'),
+        (BOTH, 'Оба варианта'),
+    )
+
     author = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
@@ -41,6 +53,21 @@ class Project(models.Model):
         blank=True,
         null=True,
     )
+
+    riding_type = models.CharField(
+        verbose_name='riding_type',
+        max_length=20,
+        choices=RIDING_TYPES,
+        default=SNOWBOARDER,
+        blank=True
+    )
+
+    region = models.CharField(
+        verbose_name='region',
+        max_length=200,
+        blank=True,
+        null=True,
+    )
     
     show_contacts = models.BooleanField(
         verbose_name='show_contacts',
@@ -55,7 +82,7 @@ class Project(models.Model):
     )
 
     class Meta:
-        ordering = ('-id',)
+        ordering = ('-rating',)
         verbose_name = 'project'
         verbose_name_plural = 'project'
 
