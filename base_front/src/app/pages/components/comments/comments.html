@@ -1,0 +1,8 @@
+<p>comments works!</p>
+<pre>{{commentState.comment()| json}}</pre>
+@for(comment of commentsState.comments(); track comment.id){
+    <pre>{{comment | json}}</pre>
+    <button (click)="onBTNclickGetComments(comment.id) ">get rev</button>
+}
+<br><hr>
+<button (click)="onBTNclick() ">next</button>

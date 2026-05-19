@@ -1,16 +1,20 @@
 from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from django.shortcuts import get_object_or_404
+from django.db.models import Avg
 from django_filters import rest_framework as filters
 from users.models import OwnerSite, User, OwnerSiteImage, UserMessanger
-from projects.models import Project
+from projects.models import Project, Review, Comment
 from .serializers import (
     OwnerSiteSerializer,
     ProjectCreateSerializer,
     ProjectShowSerializer,
     UpdateOwnerSiteSerializer,
     OwnerSiteImageCreateSerializer,
-    UserMessangerSerializer
+    UserMessangerSerializer,
+    ReviewSerializer,
+    CommentSerializer
 )
 from djoser.views import UserViewSet as DjoserUserViewSet
 from .permissions import StaffOrReadOnly, AuthorOrStaffOrReadOnly
@@ -56,7 +60,9 @@ class FilterProjects(filters.FilterSet):
 class ProjectsViewSet(viewsets.ModelViewSet):
     """ Projects site info."""
 
-    queryset = Project.objects.all()
+    queryset = Project.objects.all().annotate(
+        Avg('reviews__score')
+    ).order_by('-reviews__score__avg')
     permission_classes = (AuthorOrStaffOrReadOnly, )
     filter_backends = (filters.DjangoFilterBackend,)
     filterset_class = FilterProjects
@@ -111,3 +117,34 @@ class UserMessangerViewSet(viewsets.ModelViewSet):
     permission_classes = (permissions.AllowAny, )
     http_method_names = ['post']
     serializer_class = UserMessangerSerializer
+
+
+class ReviewViewSet(viewsets.ModelViewSet):
+    serializer_class = ReviewSerializer
+    permission_classes = (AuthorOrStaffOrReadOnly,)
+
+    def get_queryset(self):
+        project = get_object_or_404(
+            Project,
+            id=self.kwargs.get('project_id'))
+        return project.reviews.all()
+
+    def perform_create(self, serializer):
+        project = get_object_or_404(
+            Project,
+            id=self.kwargs.get('project_id'))
+        serializer.save(author=self.request.user, project=project)
+
+
+class CommentViewSet(viewsets.ModelViewSet):
+    serializer_class = CommentSerializer
+    permission_classes = (AuthorOrStaffOrReadOnly,)
+
+    def get_queryset(self):
+        return Comment.objects.filter(review__id=self.kwargs.get('review_id'))
+
+    def perform_create(self, serializer):
+        review = get_object_or_404(
+            Review,
+            id=self.kwargs.get('review_id'))
+        serializer.save(author=self.request.user, review=review)

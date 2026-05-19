@@ -9,10 +9,17 @@ import { LoadingService } from '../../../layout/service/loading.service';
 import { ProjectState } from '../store/project-state';
 import { Dispatcher } from '@ngrx/signals/events';
 import { loadProjectById } from '../store/project-api-events';
+import { Reviews } from "@pages/components/reviews/reviews";
+import { Comments } from '@pages/components/comments/comments';
 
 @Component({
   selector: 'app-project',
-  imports: [CommonModule, GalleriaModule],
+  imports: [
+    CommonModule,
+    GalleriaModule,
+    Reviews,
+    Comments
+  ],
   templateUrl: './project.html',
   styleUrl: './project.scss',
 })

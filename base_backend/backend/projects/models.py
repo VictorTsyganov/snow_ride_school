@@ -82,7 +82,7 @@ class Project(models.Model):
     )
 
     class Meta:
-        ordering = ('-rating',)
+        ordering = ('rating',)
         verbose_name = 'project'
         verbose_name_plural = 'project'
 

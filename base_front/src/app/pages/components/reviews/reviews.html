@@ -1,0 +1,8 @@
+<p>reviews works!</p>
+<pre>{{reviewState.review() | json}}</pre>
+@for(review of reviewsState.reviews(); track review.id){
+    <pre>{{review | json}}</pre>
+    <button (click)="onBTNclickGetReview(review.id) ">get rev</button>
+}
+<br><hr>
+<button (click)="onBTNclick() ">next</button>

@@ -2,7 +2,7 @@ import json
 from rest_framework.response import Response
 from rest_framework import serializers, status
 from users.models import OwnerSite, User, Messanger, OwnerSiteMessangers, OwnerSiteRuMessangers, OwnerSiteImage, UserMessanger
-from projects.models import Project, Image
+from projects.models import Project, Image, Review, Comment
 from users.validators import validate_password, validate_user_role, validate_icon
 from djoser.serializers import UserCreateSerializer as BaseUserCreateSerializer
 from djoser.serializers import SetPasswordSerializer, PasswordResetConfirmRetypeSerializer
@@ -452,8 +452,58 @@ class CustomSetPasswordSerializer(SetPasswordSerializer):
         validate_password(value['new_password'])
         return value
 
+
 class CustomPasswordResetConfirmRetypeSerializer(PasswordResetConfirmRetypeSerializer):
     
     def validate_new_password(self, value):
         validate_password(value)
         return value
+
+
+class ReviewSerializer(serializers.ModelSerializer):
+    project = serializers.SlugRelatedField(
+        slug_field='title',
+        read_only=True
+    )
+    author = serializers.SlugRelatedField(
+        slug_field='username',
+        read_only=True
+    )
+
+    def validate_score(self, value):
+        if 0 > value >= 10:
+            raise serializers.ValidationError(
+                'Оценка может быть только от 1 до 10'
+            )
+        return value
+
+    def validate(self, data):
+        request = self.context['request']
+        author = request.user
+        project_id = self.context.get('view').kwargs.get('project_id')
+        project = get_object_or_404(Project, pk=project_id)
+        if (
+            request.method == 'POST'
+            and Review.objects.filter(project=project, author=author).exists()
+        ):
+            raise ValidationError('Можно оставить только один отзыв')
+        return data
+
+    class Meta:
+        fields = '__all__'
+        model = Review
+
+
+class CommentSerializer(serializers.ModelSerializer):
+    review = serializers.SlugRelatedField(
+        slug_field='text',
+        read_only=True
+    )
+    author = serializers.SlugRelatedField(
+        slug_field='username',
+        read_only=True
+    )
+
+    class Meta:
+        fields = '__all__'
+        model = Comment

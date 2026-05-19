@@ -26,7 +26,7 @@ export interface ProjectInterface {
 
 export interface ProjectsStateInterface {
     count: number | null,
-    next: string |null,
+    next: string | null,
     previous: string | null,
     projects: ProjectInterface[],
     isLoading: boolean,

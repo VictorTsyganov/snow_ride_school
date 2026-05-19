@@ -71,6 +71,8 @@ export class Projects {
   private projectsService = inject(ProjectsService)
   private router = inject(Router)
   private formBuilder = inject(FormBuilder)
+  public authService = inject(AuthService)
+  public layoutService = inject(LayoutService)
 
   filterForm: FormGroup = this.formBuilder.group({
       author_first_name: [''],
@@ -86,9 +88,6 @@ export class Projects {
     }
     this.dispatcher.dispatch(loadProjects({}))
   }
-
-  public authService = inject(AuthService)
-  public layoutService = inject(LayoutService)
 
   showDelConfirmDialog(project: ProjectInterface) {
     this.confirmDialog.confirmDelete(project)

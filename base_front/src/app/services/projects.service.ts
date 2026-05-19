@@ -21,7 +21,6 @@ export class ProjectsService {
   }
 
   getProjects(getParams: GetProjectsRequestInterface): Observable<GetProjectsResponseInterface> {
-    console.log('get projects with params', getParams)
     let params = new HttpParams()
     if (getParams?.author_first_name) params = params.set('author_first_name', getParams.author_first_name)
     if (getParams?.author_last_name) params = params.set('author_last_name', getParams.author_last_name)
