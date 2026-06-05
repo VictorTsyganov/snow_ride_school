@@ -4,9 +4,11 @@ export interface ImageInterface {
     id: number,
     image_url: string,
     small_thumbnail: string,
+    vertical_thumbnail: string,
     medium_thumbnail: string,
     large_thumbnail: string,
-    fullscreen_thumbnail: string
+    fullscreen_thumbnail: string,
+    orientation?: string
 }
 
 export interface ProjectInterface {

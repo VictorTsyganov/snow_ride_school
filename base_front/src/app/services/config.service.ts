@@ -45,6 +45,7 @@ export class ConfigService {
   }
 
   setBackendEndpoint(endpoint: string) {
-    return this.config.API_BASE_URL + endpoint;
+    const fullUrl = this.config.API_BASE_URL + endpoint
+    return fullUrl.replace(/([^:]\/)\/+/g, "$1")
   }
 }

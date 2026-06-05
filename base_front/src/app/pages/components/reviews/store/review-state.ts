@@ -35,36 +35,58 @@ export const ReviewState = signalStore(
     withReducer(
         on(loadReviewById, () => ({
             isLoading: true,
+            successUpdate: false,
+            successDelete: false
         })),
         on(loadReviewByIdSuccess, 
-            ({payload: review}) => ({review, isLoading: false})
+            ({payload: review}) => ({
+                review,
+                isLoading: false,
+                successUpdate: false,
+                successDelete: false})
         ),
         on(loadReviewByIdFailure, (errors) => ({
             isLoading: false,
+            successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( createReview, () => ({
             isLoading: true,
-            successUpdate: false
+            successUpdate: false,
+            successDelete: false
         })),
         on( createReviewSuccess, 
-            ({payload: review}) => ({review, isLoading: false, successUpdate: true})
+            ({payload: review}) => ({
+                review,
+                isLoading: false,
+                successUpdate: true,
+                successDelete: false
+            })
         ),
         on( createReviewFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( updateReview, () => ({
             isLoading: true,
             successUpdate: false,
+            successDelete: false
         })),
         on( updateReviewSuccess, 
-            ({payload: review}) => ({review, isLoading: false, successUpdate: true})
+            ({payload: review}) => ({
+                review,
+                isLoading: false,
+                successUpdate: true,
+                successDelete: false
+            })
         ),
         on( updateReviewFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( deleteReview, () => ({

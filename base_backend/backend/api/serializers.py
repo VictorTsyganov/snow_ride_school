@@ -36,6 +36,7 @@ class UserShowSerializer(serializers.ModelSerializer):
     messangers = UserMessangerSerializer(many=True, read_only=True)
     existing_image = ThumbnailSerializer(alias_name='medium', source='user_image', read_only=True)
     small_thumbnail = ThumbnailSerializer(alias_name='small', source='user_image', read_only=True)
+    vertical_thumbnail = ThumbnailSerializer(alias_name='vertical', source='user_image', read_only=True)
 
     class Meta:
         model = User
@@ -51,6 +52,7 @@ class UserShowSerializer(serializers.ModelSerializer):
             'role',
             'existing_image',
             'small_thumbnail',
+            'vertical_thumbnail',
             'messangers'
         )
 
@@ -66,6 +68,7 @@ class CurrentUserSerializer(BaseUserSerializer):
     messangers = UserMessangerSerializer(many=True, read_only=True)
     existing_image = ThumbnailSerializer(alias_name='medium', source='user_image', read_only=True)
     small_thumbnail = ThumbnailSerializer(alias_name='small', source='user_image', read_only=True)
+    vertical_thumbnail = ThumbnailSerializer(alias_name='vertical', source='user_image', read_only=True)
     del_image = serializers.JSONField(write_only=True, required=True)
 
     class Meta(BaseUserSerializer.Meta):
@@ -81,6 +84,7 @@ class CurrentUserSerializer(BaseUserSerializer):
             'phone',
             'existing_image',
             'small_thumbnail',
+            'vertical_thumbnail',
             'messangers',
             'update_messangers',
             'user_image',
@@ -127,7 +131,7 @@ class UserCreateSerializer(BaseUserCreateSerializer):
     user_image = serializers.ImageField(
             max_length=100000, allow_empty_file=True, use_url=False, write_only=True, required=False)
     existing_image = ThumbnailSerializer(alias_name='medium', source='user_image', read_only=True)
-
+    vertical_thumbnail = ThumbnailSerializer(alias_name='vertical', source='user_image', read_only=True)
     class Meta:
         model = User
         fields = (
@@ -143,6 +147,7 @@ class UserCreateSerializer(BaseUserCreateSerializer):
             'role',
             'user_image',
             'existing_image',
+            'vertical_thumbnail',
             'messangers',
         )
     
@@ -192,23 +197,30 @@ class MessangerSerializer(serializers.ModelSerializer):
 class ImageShowSerializer(serializers.ModelSerializer):
     image_url = serializers.SerializerMethodField()
     small_thumbnail = ThumbnailSerializer(alias_name='small', source='image', read_only=True)
+    vertical_thumbnail = ThumbnailSerializer(alias_name='vertical', source='image', read_only=True)
     medium_thumbnail = ThumbnailSerializer(alias_name='medium', source='image', read_only=True)
     large_thumbnail = ThumbnailSerializer(alias_name='large', source='image', read_only=True)
     fullscreen_thumbnail = ThumbnailSerializer(alias_name='fullscreen', source='image', read_only=True)
 
     class Meta:
         model = Image
-        fields = ('id', 'image_url', 'small_thumbnail', 'medium_thumbnail','large_thumbnail', 'fullscreen_thumbnail')
+        fields = ('id', 'image_url', 'small_thumbnail', 'vertical_thumbnail', 'medium_thumbnail','large_thumbnail', 'fullscreen_thumbnail')
 
     def get_image_url(self, obj):
         return obj.image.url
+    
+
+class OwnerSiteImageShowSerializer(ImageShowSerializer):
+    class Meta:
+        model = OwnerSiteImage
+        fields = ('id', 'image_url', 'small_thumbnail', 'vertical_thumbnail', 'medium_thumbnail','large_thumbnail', 'fullscreen_thumbnail', 'orientation')
 
 
 class OwnerSiteSerializer(serializers.ModelSerializer):
     user = UserShowSerializer()
     messangers = MessangerSerializer(many=True,)
     ru_messangers = MessangerSerializer(many=True,)
-    images = ImageShowSerializer(many=True, read_only=True)
+    images = OwnerSiteImageShowSerializer(many=True, read_only=True)
 
     class Meta:
         model = OwnerSite
@@ -239,7 +251,7 @@ class UpdateOwnerSiteSerializer(serializers.ModelSerializer):
     user = UpdateUserForUpdateOwnerSiteSerializer()
     messangers = MessangerSerializer(many=True,)
     ru_messangers = MessangerSerializer(many=True,)
-    images = ImageShowSerializer(many=True, read_only=True)
+    images = OwnerSiteImageShowSerializer(many=True, read_only=True)
 
     class Meta:
         model = OwnerSite
@@ -420,12 +432,13 @@ class OwnerSiteImageCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = OwnerSiteImage
-        fields = ('owner_id', 'images', 'images_for_delete')
+        fields = ('owner_id', 'images', 'images_for_delete', 'orientation')
 
     def create(self, validated_data):
 
         owner_id = validated_data.pop('owner_id')
         owner = get_object_or_404(OwnerSite, id=owner_id)
+        orientation = validated_data.get('orientation')
 
         if 'images' in validated_data:
             images_data = validated_data.pop('images')
@@ -438,7 +451,7 @@ class OwnerSiteImageCreateSerializer(serializers.ModelSerializer):
             images_for_delete = []
 
         for image_file in images_data:
-            OwnerSiteImage.objects.create(owner=owner, image=image_file)
+            OwnerSiteImage.objects.create(owner=owner, image=image_file, orientation=orientation)
         
         for image_id in images_for_delete:
             OwnerSiteImage.objects.filter(id=image_id).delete()

@@ -22,7 +22,11 @@ export const initialProjectState: ProjectStateInterface = {
             last_name: "",
             ru_first_name: null,
             ru_last_name: null,
-            role: ""
+            role: "",
+            existing_image: null,
+            small_thumbnail: null,
+            vertical_thumbnail: null,
+            messangers: []
         },
         bio: "",
         instructor_category: null,
@@ -51,46 +55,78 @@ export const ProjectState = signalStore(
     withReducer(
         on(loadProjectById, () => ({
             isLoading: true,
+            successUpdate: false,
+            successDelete: false
         })),
         on(loadProjectByIdSuccess, 
-            ({payload: project}) => ({project, isLoading: false})
+            ({payload: project}) => ({
+                project,
+                isLoading: false,
+                successUpdate: false,
+                successDelete: false
+            })
         ),
         on(loadProjectByIdFailure, (errors) => ({
             isLoading: false,
+            successUpdate: false,
+            successDelete: false,
             errors
         })),
         on(loadMyProject, () => ({
             isLoading: true,
+            successUpdate: false,
+            successDelete: false
         })),
         on(loadMyProjectSuccess, 
-            ({payload: project}) => ({project: project || initialProjectState.project, isLoading: false})
+            ({payload: project}) => ({
+                project: project || initialProjectState.project,
+                isLoading: false,
+                successUpdate: false,
+                successDelete: false
+            })
         ),
         on(loadMyProjectFailure, (errors) => ({
             isLoading: false,
+            successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( createProject, () => ({
             isLoading: true,
-            successUpdate: false
+            successUpdate: false,
+            successDelete: false
         })),
         on( createProjectSuccess, 
-            ({payload: project}) => ({project, isLoading: false, successUpdate: true})
+            ({payload: project}) => ({
+                project,
+                isLoading: false,
+                successUpdate: true,
+                successDelete: false
+            })
         ),
         on( createProjectFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( updateProject, () => ({
             isLoading: true,
             successUpdate: false,
+            successDelete: false
         })),
         on( updateProjectSuccess, 
-            ({payload: project}) => ({project, isLoading: false, successUpdate: true})
+            ({payload: project}) => ({
+                project,
+                isLoading: false,
+                successUpdate: true,
+                successDelete: false
+            })
         ),
         on( updateProjectFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( deleteProject, () => ({

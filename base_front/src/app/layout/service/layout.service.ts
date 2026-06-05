@@ -179,6 +179,10 @@ export class LayoutService {
         return getWindow().innerWidth <= 991
     }
 
+    isSmartphone() {
+        return getWindow().innerWidth <= 500
+    }
+
     onConfigUpdate() {
         this._config = { ...this.layoutConfig() };
         this.configUpdate.next(this.layoutConfig());

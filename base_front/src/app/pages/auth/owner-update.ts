@@ -17,9 +17,9 @@ import { LayoutService } from '../../layout/service/layout.service';
 import { Dispatcher } from '@ngrx/signals/events';
 import { loadOwnerSite, updateOwnerSite } from '../../layout/store/owner-site-api-events';
 import { LoadingService } from '../../layout/service/loading.service';
-import { switchMap } from 'rxjs';
 import { ErrorService } from '@services/error.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { RadioButtonModule } from 'primeng/radiobutton';
 
 const MAX_MESSANGERS = 5;
 
@@ -38,7 +38,8 @@ const MAX_MESSANGERS = 5;
         TooltipModule,
         CommonModule, 
         Toast,
-        TranslateModule
+        TranslateModule,
+        RadioButtonModule
     ],
     providers: [MessageService],
     styleUrl: './forms-style.scss',
@@ -280,11 +281,18 @@ const MAX_MESSANGERS = 5;
                                 </div>
                             </div>
                         </form>
+                        @if(uploadedFiles.length > 0){<div class="flex flex-col gap-1 mb-4">
+                            @for(imageType of imagesOrientations; track imageType.value){<div class="flex items-center">
+                                <p-radiobutton [inputId]="imageType.value" name="imageType" [value]="imageType.value" [(ngModel)]="selectedImagesOrientation" />
+                                <label [for]="imageType.value" class="ml-2">{{ layoutService.isEnLanguage()? imageType.name : imageType.ru_name }}</label>
+                            </div>}
+                        </div>
+                        <p class="text-sm custom-error">{{'OWNER_UPDATE.SELECTED_IMAGE_TYPE_LABEL' | translate}}</p>}
+                        <p>{{'OWNER_UPDATE.OWNER_UPDATE_FORM.IMAGES_FORM.LABEL' | translate}}</p>
                         @if(OwnerSiteImages.length > 0){
-                            <p>{{'OWNER_UPDATE.OWNER_UPDATE_FORM.IMAGES_FORM.LABEL' | translate}}</p>
                             <div class="flex justify-center flex-wrap" style="max-width: 840px;">
                                 @for(image of OwnerSiteImages; track image.id){
-                                    
+                                    <div class="flex flex-col items-left mb-2">
                                         <div class="flex gap-1 items-center mb-2">
                                             <img [src]="configService.setBackendEndpoint(image.small_thumbnail)" alt="">
                                             <button
@@ -296,6 +304,8 @@ const MAX_MESSANGERS = 5;
                                                 <i class="pi pi pi-times smallIconBTN"></i>
                                             </button>
                                         </div>
+                                        <p class="text-sm">{{imageOrientationGetName(image.orientation)}}</p>
+                                    </div>
                                 }
                             </div>
                         }
@@ -304,6 +314,7 @@ const MAX_MESSANGERS = 5;
                                 label="{{layoutService.isEnLanguage()? 'Update owner data' : 'Обновить данные владельца'}}"
                                 class="btn-mb"
                                 type="submit"
+                                [disabled]="loadingService.isLoading() || ownerSiteState.isLoading()"
                                 (click)="ownerSiteUpdate()"
                             ></p-button>
 
@@ -327,15 +338,19 @@ export class OwnerUpdate implements OnInit {
     countUploadedFileNames: number = 3
     OwnerSiteImages: ImageInterface[] = []
     imagesForDelete: number[] = []
+    selectedImagesOrientation: any = 'horizontal';
+    imagesOrientations: any[] = [
+        { name: 'Horizontal', ru_name: 'Горизонтальное', value: 'horizontal' },
+        { name: 'Vertical', ru_name: 'Вертикальное', value: 'vertical' }
+    ]
 
     private formBuilder = inject(FormBuilder)
-    private router = inject(Router)
     public configService = inject(ConfigService)
     public ownerSiteState = inject(OwnerSiteState)
     private messageService = inject(MessageService)
     public layoutService = inject(LayoutService)
     readonly dispatcher = inject(Dispatcher)
-    private loadingService = inject(LoadingService)
+    public loadingService = inject(LoadingService)
     private errorService = inject(ErrorService)
 
     createMessangerForm(): FormGroup {
@@ -355,7 +370,10 @@ export class OwnerUpdate implements OnInit {
                 if(this.imagesForDelete.length > 0 || this.uploadedFiles.length > 0) {
                     this.loadSiteImages()
                 } else {
-                    this.router.navigate(['/']).then(r => r)
+                    this.dispatcher.dispatch(loadOwnerSite())
+                    setTimeout(() => {
+                        this.setOwnerDataToForm()
+                    }, 1000)
                 }
             }
         })
@@ -375,6 +393,14 @@ export class OwnerUpdate implements OnInit {
 
     get ru_messangers() {
         return this.updateOwnerForm.get('ru_messangers') as FormArray
+    }
+
+    imageOrientationGetName(orientation?: string): string {
+        if(orientation) {
+            let orient = this.imagesOrientations.find((orient) => orient.value === orientation)
+            return this.layoutService.isEnLanguage() ? orient?.name : orient?.ru_name
+        }
+        return ''
     }
 
     private createOwnerForm() {
@@ -399,6 +425,7 @@ export class OwnerUpdate implements OnInit {
     }
 
     private setOwnerDataToForm() {
+        this.loadingService.setIsLoadingTrue()
         this.createOwnerForm()
         setTimeout(() => {
             let owner = this.ownerSiteState.owner()
@@ -435,6 +462,7 @@ export class OwnerUpdate implements OnInit {
                     }))
                 }
             }
+            this.loadingService.setIsloadingFalse()
         }, 1000)
     }
 
@@ -521,14 +549,17 @@ export class OwnerUpdate implements OnInit {
         for (let file in this.uploadedFiles) {
             if (typeof this.uploadedFiles[file] === 'object') {
                 formData.append('images', this.uploadedFiles[file])
+                formData.append('orientation', this.selectedImagesOrientation)
             }
         }
         this.layoutService.updateOwnersSiteImages(formData)
             .subscribe(() => {
                     this.clearFileSelected()
-                    this.dispatcher.dispatch(loadOwnerSite())
                     this.loadingService.setIsloadingFalse()
-                    this.router.navigate(['/']).then(r => r)
+                    this.dispatcher.dispatch(loadOwnerSite())
+                    setTimeout(() => {
+                        this.setOwnerDataToForm()
+                    }, 1000)
             })
         this.disabelLoaderIfError()
     }

@@ -20,6 +20,7 @@ export const initialAuthUserState: AuthUserStateInterface = {
         role: '',
         existing_image: '',
         small_thumbnail: '',
+        vertical_thumbnail: '',
         messangers: []
     },
     isLoading: false,
@@ -39,39 +40,56 @@ export const AuthUserState = signalStore(
     withReducer(
         on(loadAuthUserInfo, () => ({
             isLoading: true,
-            successUpdate: false
+            successUpdate: false,
+            successDelete: false
         })),
         on(loadAuthUserInfoSuccess, 
-            ({payload: authUser}) => ({authUser, isLoading: false, successUpdate: false})
+            ({payload: authUser}) => ({
+                authUser,
+                isLoading: false,
+                successUpdate: false,
+                successDelete: false
+            })
         ),
         on(loadAuthUserInfoFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( createAuthUserInfo, () => ({
             isLoading: true,
-            successUpdate: false
+            successUpdate: false,
+            successDelete: false
         })),
         on( createAuthUserInfoSuccess,() => ({
             isLoading: false,
-            successUpdate: false
+            successUpdate: true,
+            successDelete: false
         })),
         on( createAuthUserInfoFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( updateAuthUserInfo, () => ({
             isLoading: true,
             successUpdate: false,
+            successDelete: false
         })),
         on( updateAuthUserInfoSuccess, 
-            ({payload: authUser}) => ({authUser, isLoading: false, successUpdate: true})
+            ({payload: authUser}) => ({
+                authUser,
+                isLoading: false,
+                successUpdate: true,
+                successDelete: false
+            })
         ),
         on( updateAuthUserInfoFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( deleteAuthUserInfo, () => ({

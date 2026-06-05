@@ -50,6 +50,7 @@ export class Project implements OnInit {
       role: '',
       existing_image: null,
       small_thumbnail: null,
+      vertical_thumbnail: null,
       messangers: []
     }
 

@@ -177,7 +177,7 @@ class Messanger(models.Model):
         null=True
     )
     class Meta:
-        ordering = ('-id',)
+        ordering = ('id',)
         verbose_name = 'messanger'
         verbose_name_plural = 'messanger'
 
@@ -274,6 +274,16 @@ class OwnerSiteRuMessangers(models.Model):
 
 
 class OwnerSiteImage(models.Model):
+    """Model ownwer site image."""
+
+    HORIZONTAL = 'horizontal'
+    VERTICAL = 'vertical'
+
+    ORIENTATIONS = {
+        (HORIZONTAL, 'Горизонтальная'),
+        (VERTICAL, 'Вертикальная'),
+    }
+    
     image = ThumbnailerImageField(
         verbose_name='owner_image',
         upload_to='owner_images/',
@@ -283,6 +293,12 @@ class OwnerSiteImage(models.Model):
     pub_date = models.DateTimeField(
         verbose_name='date',
         auto_now_add=True
+    )
+    orientation = models.CharField(
+        verbose_name='image_orientation',
+        max_length=50,
+        choices=ORIENTATIONS,
+        default=HORIZONTAL,
     )
     owner = models.ForeignKey(
         OwnerSite,

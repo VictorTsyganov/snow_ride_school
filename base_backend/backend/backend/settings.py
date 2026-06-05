@@ -220,9 +220,10 @@ SIMPLE_JWT = {
 
 THUMBNAIL_ALIASES = {
         '': {
-            'small': {'size': (90, 60), 'crop': True},
-            'medium': {'size': (600, 800), 'crop': True, 'upscale': True},
-            'large': {'size': (1200, 800), 'crop': True, 'upscale': True},
-            'fullscreen': {'size': (0, 900), 'crop': False, 'upscale': True},
+            'small': {'size': (90, 60), 'crop': True, 'upscale': True},
+            'vertical': {'size': (450, 700), 'crop': True, 'upscale': True},
+            'medium': {'size': (1200, 1200), 'crop': True, 'upscale': True},
+            'large': {'size': (2400, 900), 'crop': True, 'upscale': True},
+            'fullscreen': {'size': (0, 800), 'crop': False, 'upscale': True},
         },
     }

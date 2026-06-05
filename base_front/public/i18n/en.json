@@ -47,7 +47,7 @@
       "CONFIRM_PASSWORD_LABEL": "Confirm password",
       "CONFIRM_PASSWORD_PLACEHOLDER": "Confirm your password",
       "PHONE_LABEL": "Phone number",
-      "PHONE_PLACEHOLDER": "Input your phone number",
+      "PHONE_PLACEHOLDER": "Формат номера: +79999999999",
       "FIRST_NAME_LABEL": "First name",
       "FIRST_NAME_PLACEHOLDER": "Input first name",
       "LAST_NAME_LABEL": "Last name",
@@ -57,6 +57,8 @@
       "MATCH_PASSWORD_ERROR": "Passwords do not match"
     },
     "USER_IMAGE_LABEL": "User photo",
+    "USER_IMAGE_LABEL_FOR_LOADING": "User photo for loading",
+    "USER_IMAGE_LABEL_FOR_CROPPING": "Selected user photo for cropping",
     "USER_ADD_IMAGE_BTN_LABEL": "Add photo",
     "USER_REMOVE_IMAGE_BTN_LABEL": "Remove photo",
     "USER_CLEAR_IMAGE_BTN_LABEL": "Clear photo",
@@ -87,6 +89,7 @@
   "OWNER_UPDATE": {
     "LABEL": "Welcome to site data update form",
     "OWNER_UPDATE_FORM_INFO": "Please, fill the form below to update site data.",
+    "SELECTED_IMAGE_TYPE_LABEL": "*For one page data update, you can only upload 1 type of image format (horizontal/vertical)!",
     "OWNER_UPDATE_FORM": {
       "FORM_LABEL": "Site update form",
       "LABEL": "Site label",

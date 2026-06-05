@@ -47,6 +47,7 @@ export interface ISignUpResponse {
     role: string,
     existing_image: string,
     small_thumbnail: string,
+    vertical_thumbnail: string,
     messangers: IUserMessanger[]
 }
 

@@ -81,6 +81,7 @@ import { ProjectState } from '@pages/projects/store/project-state';
                             routerLink="/owner-update"
                             pTooltip="{{layoutService.isEnLanguage() ? 'Update owner site data' : 'Обновить данные владельца сайта'}}" 
                             tooltipPosition="bottom"
+                            (click)="showTopbarMenu = false"
                         >
                             <i class="pi pi-pencil"></i>
                             <span>{{'TOPBAR.EDIT_SITE_BTN_LABEL' | translate}}</span>

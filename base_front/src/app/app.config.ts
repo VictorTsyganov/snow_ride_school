@@ -1,4 +1,4 @@
-import { APP_INITIALIZER, ApplicationConfig, importProvidersFrom, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
+import { APP_INITIALIZER, ApplicationConfig, importProvidersFrom, inject, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
@@ -12,6 +12,8 @@ import { authInterceptorProviders } from '@services/interceptors/auth-intercepto
 import { AuthGuard } from '@services/guards/auth.guard';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { IMAGE_LOADER, ImageLoaderConfig } from '@angular/common';
+import { LayoutService } from './layout/service/layout.service';
 
 export function initializeAppFactory(configService: ConfigService): () => Observable<any> {
   return () => configService.initializeApp()
@@ -59,6 +61,27 @@ export const appConfig: ApplicationConfig = {
         useFactory: initializeAppFactory,
         multi: true,
         deps: [ConfigService]
+    },
+    {
+      provide: IMAGE_LOADER,
+      useFactory: () => {
+        const configService = inject(ConfigService);
+        const layoutService = inject(LayoutService);
+        return (config: ImageLoaderConfig) => {
+          const image = config.loaderParams?.['imageData']
+          if (!image) {
+            return configService.setBackendEndpoint(config.src);
+          }
+          const requestedWidth = config.width ?? 0;
+          if (layoutService.isSmartphone()) {
+            return configService.setBackendEndpoint(image.vertical_thumbnail);
+          } else if (layoutService.isMobile()) {
+            return configService.setBackendEndpoint(image.medium_thumbnail);
+          } else {
+            return configService.setBackendEndpoint(image.large_thumbnail);
+          } 
+        };
+      }
     },
     providePrimeNG({ theme: { preset: MyPreset, options: { darkModeSelector: '.app-dark' } } })
   ]

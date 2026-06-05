@@ -20,31 +20,63 @@ import { AuthUserState } from './store/user-state';
 import { ConfigService } from '@services/config.service';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
+import { ImageCroppedEvent, ImageCropperComponent, LoadedImage } from 'ngx-image-cropper';
 
 
 @Component({
     selector: 'app-sign-up',
     standalone: true,
     imports: [
-        CommonModule,
-        ButtonModule,
-        CheckboxModule,
-        InputTextModule,
-        PasswordModule,
-        RouterModule,
-        FormsModule,
-        RippleModule,
-        ReactiveFormsModule,
-        DialogModule,
-        Toast,
-        SelectModule,
-        AddUserMessangerForm,
-        TooltipModule,
-        TranslateModule
-    ],
+    CommonModule,
+    ButtonModule,
+    CheckboxModule,
+    InputTextModule,
+    PasswordModule,
+    RouterModule,
+    FormsModule,
+    RippleModule,
+    ReactiveFormsModule,
+    DialogModule,
+    Toast,
+    SelectModule,
+    AddUserMessangerForm,
+    TooltipModule,
+    TranslateModule,
+    ImageCropperComponent
+],
     providers: [MessageService],
     styleUrl: './forms-style.scss',
     template: `<p-toast style="width: 300px;" />
+    <p-dialog 
+        header="{{layoutService.isEnLanguage()? 'Crop image' : 'Обрезать изображение'}}" 
+        [(visible)]="showCropperDialog" 
+        [modal]="true" 
+        [style]="{maxWidth: '500px', maxHeight: '800px'}" 
+        [closable]="false">
+        
+        <div class="cropper-wrapper" style="max-height: 600px;">
+            <image-cropper
+            [imageChangedEvent]="imageChangedEvent"
+            [maintainAspectRatio]="true"
+            [aspectRatio]="450 / 700"
+            format="png"
+            (imageCropped)="imageCropped($event)">
+            </image-cropper>
+        </div>
+        <ng-template pTemplate="footer" class="pt-3">
+            <p-button 
+            label="{{layoutService.isEnLanguage()? 'Cancel' : 'Отмена'}}" 
+            icon="pi pi-times" 
+            severity="secondary" 
+            (onClick)="cancelCrop()">
+            </p-button>
+            <p-button 
+            label="{{layoutService.isEnLanguage()? 'Apply' : 'Применить'}}" 
+            icon="pi pi-check" 
+            (onClick)="saveCroppedImage()">
+            </p-button>
+        </ng-template>
+        </p-dialog>
         <p-dialog header="{{'SIGN_UP.CONFIRM_DELETE_PROFILE_DIALOG_HEADER' | translate}}" [modal]="true" [(visible)]="visible_del_profile_dialog" [style]="{ width: '35rem' }">
             <span class="p-text-secondary block mb-8">{{'SIGN_UP.CONFIRM_DELETE_PROFILE_DIALOG_INFO' | translate}}</span>
             <form 
@@ -134,7 +166,9 @@ import { TranslateModule } from '@ngx-translate/core';
                             </div>
                         </form>
                         <app-add-user-messanger-form></app-add-user-messanger-form>
-                        <h4>{{'SIGN_UP.USER_IMAGE_LABEL' | translate}}</h4>
+                        @if(imageHasBeenSelected){<h4>{{'SIGN_UP.USER_IMAGE_LABEL_FOR_CROPPING' | translate}}</h4>} @else {
+                            <h4>{{'SIGN_UP.USER_IMAGE_LABEL' | translate}}</h4>
+                        }
                         @if(authUserState.authUser().existing_image && !delPhoto){
                             <div class="flex justify-left flex-wrap" style="max-width: 840px;">
                                 <div class="flex gap-1 items-center mb-2">
@@ -185,6 +219,10 @@ import { TranslateModule } from '@ngx-translate/core';
                                     </div>
                                 </div>
                             </form>
+                            @if(croppedImage){<div class="mb-3">
+                            <h4>{{'SIGN_UP.USER_IMAGE_LABEL_FOR_LOADING' | translate}}:</h4>
+                                <img [src]="croppedImage" style="max-width: 200px; border-radius: 4px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" />
+                            </div>}
                         }
                          <div class="flex btn-direction justify-between items-center">
                             <p-button
@@ -218,6 +256,12 @@ import { TranslateModule } from '@ngx-translate/core';
 export class SignUp implements OnInit {
     @ViewChild(AddUserMessangerForm) addUserMessangerForm!: AddUserMessangerForm
 
+    showCropperDialog: boolean = false
+    imageChangedEvent: any = '';
+    croppedImage: any = '';
+    imageHasBeenSelected: boolean = false
+    public finalImageFile: File | null = null;
+
     visible_del_profile_dialog: boolean = false
     uploadedFiles: File[] = [];
     uploadedFileNames: string[] = [];
@@ -244,7 +288,7 @@ export class SignUp implements OnInit {
         email: ['', [Validators.required, Validators.email]],
         first_name: ['', [Validators.required]],
         last_name: ['', [Validators.required]],
-        phone: [''],
+        phone: ['', [Validators.pattern('^\\+7\\d{10}$')]],
         role: ['', [Validators.required]],
         password: ['', [Validators.required]],
         re_password: ['', [Validators.required]]
@@ -298,6 +342,25 @@ export class SignUp implements OnInit {
         }
     }
 
+    imageCropped(event: ImageCroppedEvent) {
+        this.croppedImage = event.objectUrl || event.base64;
+        if (event.blob) {
+            const fileType = event.blob.type || 'image/png';
+            this.finalImageFile = new File([event.blob], 'cropped_image.png', { type: fileType });
+        }
+    }
+
+    saveCroppedImage() {
+        this.showCropperDialog = false;
+    }
+
+    cancelCrop() {
+        this.showCropperDialog = false;
+        this.imageChangedEvent = '';
+        this.croppedImage = ''
+        this.finalImageFile = null;
+    }
+
     signUp() {
         this.signUpForm.markAllAsTouched()
         this.addUserMessangerForm.getFormData()
@@ -325,10 +388,8 @@ export class SignUp implements OnInit {
         formData.append('phone', this.signUpForm.get('phone')?.value)
         formData.append('role', this.signUpForm.get('role')?.value)
         formData.append('password', this.signUpForm.get('password')?.value)
-        for (let file in this.uploadedFiles) {
-            if (typeof this.uploadedFiles[file] === 'object') {
-                formData.append('user_image', this.uploadedFiles[file])
-            }
+        if (this.finalImageFile) {
+            formData.append('user_image', this.finalImageFile);
         }
         if (this.addUserMessangerForm.messangers.value.length > 0) {
             for (let messanger in this.addUserMessangerForm.messangers.value) {
@@ -347,9 +408,15 @@ export class SignUp implements OnInit {
         formData.append('phone', this.signUpForm.get('phone')?.value)
         formData.append('role', this.signUpForm.get('role')?.value)
         formData.append('del_image', this.delPhoto.toString())
-        for (let file in this.uploadedFiles) {
-            if (typeof this.uploadedFiles[file] === 'object') {
-                formData.append('user_image', this.uploadedFiles[file])
+        if (this.finalImageFile) {
+            formData.append('user_image', this.finalImageFile);
+        } else if(this.imageHasBeenSelected) {
+            formData.append('user_image', '');
+        } else {
+            for (let file in this.uploadedFiles) {
+                if (typeof this.uploadedFiles[file] === 'object') {
+                    formData.append('user_image', this.uploadedFiles[file])
+                }
             }
         }
         if (this.addUserMessangerForm.messangers.value.length > 0) {
@@ -384,6 +451,9 @@ export class SignUp implements OnInit {
         let count = 0
         for (let file in event.target.files) {
             if (typeof event.target.files[file] === 'object') {
+                this.imageChangedEvent = event;
+                this.showCropperDialog = true;
+                this.imageHasBeenSelected = true
                 this.uploadedFiles.push(event.target.files[file])
                 count++
                 if (count < this.countUploadedFileNames) {
@@ -400,6 +470,8 @@ export class SignUp implements OnInit {
     clearFileSelected() {
         this.uploadedFileNames = []
         this.uploadedFiles = []
+        this.croppedImage = ''
+        this.imageHasBeenSelected = false
     }
 
     deletePhoto() {

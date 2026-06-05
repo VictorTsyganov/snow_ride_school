@@ -1,11 +1,23 @@
 <div class="flex justify-center mt-4 mb-4">
-    <p-carousel [value]="ownerSiteState.owner().images" [numVisible]="1" [numScroll]="1" [circular]="true" autoplayInterval="3000" style="max-width: 1200px;">
+    <p-carousel
+        [value]="layoutService.isMobile() ? ownerSiteState.verticalImages() : ownerSiteState.horisontalImages()"
+        [numVisible]="1"
+        [numScroll]="1"
+        [circular]="true"
+        autoplayInterval="6000"
+        >
         <ng-template let-image #item>
             <div class="border border-surface rounded-border m-2 p-4">
                 <div class="mb-4">
                     <div class="relative mx-auto">
-                        <img [src]="configService.setBackendEndpoint(image.fullscreen_thumbnail)" class="w-full rounded-border" />
-
+                         <!-- <img [src]="configService.setBackendEndpoint(image.fullscreen_thumbnail)" class="w-full rounded-border" />-->
+                         <img [ngSrc]="configService.setBackendEndpoint(image.image_url)"
+                            [loaderParams]="{ imageData: image }"
+                            width="2400"
+                            height="900"
+                            priority
+                            sizes="100vw"
+                            alt="Изображение проекта"> 
                     </div>
                 </div>
             </div>

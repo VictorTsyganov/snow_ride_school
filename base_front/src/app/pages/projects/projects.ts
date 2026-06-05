@@ -21,6 +21,7 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
 import { loadMyProject } from './store/project-api-events';
 import { ProjectState } from './store/project-state';
 import { InfiniteScrollDirective } from '../../directives/infinite-scroll';
+import { ImageModule } from 'primeng/image';
 
 
 @Component({
@@ -40,7 +41,8 @@ import { InfiniteScrollDirective } from '../../directives/infinite-scroll';
     TranslateModule,
     SelectModule,
     InputTextModule,
-    InfiniteScrollDirective
+    InfiniteScrollDirective,
+    ImageModule
 ],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
@@ -104,7 +106,11 @@ export class Projects {
   }
 
   shouldSwap(index: number): boolean {
-    return !!(index % 2 === 0)
+    if(this.layoutService.isMobile()) {
+      return true
+    } else {
+      return !!(index % 2 === 0)
+    }
   }
 
   showMyposts(): void {
@@ -151,6 +157,16 @@ export class Projects {
       this.dispatcher.dispatch(loadProjectsNextPage(nextPageUrl))
     } else {
       this.showTheEnd = true
+    }
+  }
+
+  getProjectAuthorImage(project: ProjectInterface): string {
+    if (project.author.vertical_thumbnail) {
+      return this.configService.setBackendEndpoint(project.author.vertical_thumbnail)
+    } else if (project.riding_type === 'skier') {
+      return 'ski.ico'
+    } else {
+      return 'snowboard.ico'
     }
   }
 

@@ -108,6 +108,7 @@ class OwnerImagesViesSet(viewsets.ModelViewSet):
     queryset = OwnerSiteImage.objects.all()
     http_method_names = ['post']
     serializer_class = OwnerSiteImageCreateSerializer
+    permission_classes = (permissions.AllowAny, )
 
 
 class UserMessangerViewSet(viewsets.ModelViewSet):

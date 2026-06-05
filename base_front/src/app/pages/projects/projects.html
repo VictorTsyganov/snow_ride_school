@@ -115,11 +115,12 @@
         </div>
         <div class="w-full flex justify-between align-top dc">
             <div class="wid-900" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 1 : 2">
-                <p-galleria [value]="project.images" [circular]="true" [showItemNavigators]="true" [showThumbnails]="false" [containerStyle]="{ 'max-width': '900px' }" [numVisible]="5">
+                <!-- <p-galleria [value]="project.images" [circular]="true" [showItemNavigators]="true" [showThumbnails]="false" [containerStyle]="{ 'max-width': '900px' }" [numVisible]="5">
                     <ng-template #item let-item>
                         <img style="width: 100%; height: auto;" [src]="configService.setBackendEndpoint(item.medium_thumbnail)" />
                     </ng-template>
-                </p-galleria>
+                </p-galleria> -->
+                <p-image [src]="getProjectAuthorImage(project)" alt="Image" width="450" />
             </div>
             <div class="w-full flex" style="flex-direction: column; justify-content: space-between; padding: 1rem;" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 2 : 1">
                 <p class="mt-1">{{project.description}}</p>

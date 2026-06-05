@@ -34,36 +34,59 @@ export const CommentState = signalStore(
     withReducer(
         on(loadCommentById, () => ({
             isLoading: true,
+            successUpdate: false,
+            successDelete: false
         })),
         on(loadCommentByIdSuccess, 
-            ({payload: comment}) => ({comment, isLoading: false})
+            ({payload: comment}) => ({
+                comment,
+                isLoading: false, 
+                successUpdate: false,
+                successDelete: false
+            })
         ),
         on(loadCommentByIdFailure, (errors) => ({
             isLoading: false,
+            successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( createComment, () => ({
             isLoading: true,
-            successUpdate: false
+            successUpdate: false,
+            successDelete: false
         })),
         on( createCommentSuccess, 
-            ({payload: comment}) => ({comment, isLoading: false, successUpdate: true})
+            ({payload: comment}) => ({
+                comment,
+                isLoading: false,
+                successUpdate: true,
+                successDelete: false
+            })
         ),
         on( createCommentFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( updateComment, () => ({
             isLoading: true,
             successUpdate: false,
+            successDelete: false
         })),
         on( updateCommentSuccess, 
-            ({payload: comment}) => ({comment, isLoading: false, successUpdate: true})
+            ({payload: comment}) => ({
+                comment,
+                isLoading: false,
+                successUpdate: true,
+                successDelete: false
+            })
         ),
         on( updateCommentFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
+            successDelete: false,
             errors
         })),
         on( deleteComment, () => ({

@@ -1,8 +1,8 @@
 import { OwnerSiteStateInterface } from "@models/layout/owner-site";
-import {signalStore, withState} from '@ngrx/signals'
+import {signalStore, withComputed, withState} from '@ngrx/signals'
 import {withReducer, on, withEffects, Events} from '@ngrx/signals/events'
 import { loadOwnerSite, loadOwnerSiteFailure, loadOwnerSiteSuccess, updateOwnerSite, updateOwnerSiteFailure, updateOwnerSiteSuccess } from "./owner-site-api-events";
-import { inject } from "@angular/core";
+import { computed, inject } from "@angular/core";
 import { LayoutService } from "../service/layout.service";
 import { catchError, map, mergeMap, of } from "rxjs";
 
@@ -18,7 +18,11 @@ export const initialOwnerSiteState: OwnerSiteStateInterface = {
             last_name: 'Tsyganov',
             ru_first_name: 'Виктор',
             ru_last_name: 'Цыганов',
-            role: 'admin'
+            role: 'admin',
+            existing_image: null,
+            small_thumbnail: null,
+            vertical_thumbnail: null,
+            messangers: []
         },
         messangers: [
             {
@@ -78,12 +82,25 @@ export const initialOwnerSiteState: OwnerSiteStateInterface = {
 export const OwnerSiteState = signalStore(
     { providedIn: 'root' },
     withState(initialOwnerSiteState),
+    withComputed(({ owner }) => ({
+        horisontalImages: computed(() => {
+            return owner().images.filter(image => image.orientation === 'horizontal');
+        }),
+        verticalImages: computed(() => {
+            return owner().images.filter(image => image.orientation === 'vertical');
+        })
+    })),
     withReducer(
         on(loadOwnerSite, () => ({
             isLoading: true,
+            successUpdate: false
         })),
         on(loadOwnerSiteSuccess, 
-            ({payload: owner}) => ({owner, isLoading: false})
+            ({payload: owner}) => ({
+                owner, 
+                isLoading: false,
+                successUpdate: false
+            })
         ),
         on(loadOwnerSiteFailure, (errors) => ({
             isLoading: false,
@@ -94,7 +111,11 @@ export const OwnerSiteState = signalStore(
             successUpdate: false,
         })),
         on(updateOwnerSiteSuccess, 
-            ({payload: owner}) => ({owner, isLoading: false, successUpdate: true})
+            ({payload: owner}) => ({
+                owner,
+                isLoading: false,
+                successUpdate: true
+            })
         ),
         on(updateOwnerSiteFailure, (errors) => ({
             isLoading: false,

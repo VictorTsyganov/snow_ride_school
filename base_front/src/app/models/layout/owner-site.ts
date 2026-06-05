@@ -9,7 +9,11 @@ export interface UserInterface {
     last_name: string,
     ru_first_name: string | null,
     ru_last_name: string | null,
-    role: string
+    role: string,
+    existing_image: string | null,
+    small_thumbnail: string | null,
+    vertical_thumbnail: string | null,
+    messangers: MessangerInterface[]
 }
 
 export interface MessangerInterface {

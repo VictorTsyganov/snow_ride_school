@@ -47,7 +47,7 @@
       "CONFIRM_PASSWORD_LABEL": "Подтвердите пароль",
       "CONFIRM_PASSWORD_PLACEHOLDER": "Подтвердите ваш пароль",
       "PHONE_LABEL": "Телефон",
-      "PHONE_PLACEHOLDER": "Введите номер вашего телефона",
+      "PHONE_PLACEHOLDER": "Формат номера: +79999999999",
       "FIRST_NAME_LABEL": "Имя",
       "FIRST_NAME_PLACEHOLDER": "Введите имя",
       "LAST_NAME_LABEL": "Фамилия",
@@ -56,7 +56,14 @@
       "ROLE_PLACEHOLDER": "Выберите роль",
       "MATCH_PASSWORD_ERROR": "Пароли не совпадают"
     },
-    "USER_IMAGE_LABEL": "Фото пользователя"
+    "USER_IMAGE_LABEL": "Фото пользователя",
+    "USER_IMAGE_LABEL_FOR_LOADING": "Фото пользователя для загрузки",
+    "USER_IMAGE_LABEL_FOR_CROPPING": "Выбранное фото пользователя для обрезки",
+    "USER_ADD_IMAGE_BTN_LABEL": "Добавить фото",
+    "USER_REMOVE_IMAGE_BTN_LABEL": "Удалить фото",
+    "USER_CLEAR_IMAGE_BTN_LABEL": "Очистить фото",
+    "USER_ADD_IMAGE_BTN_ICON": "Фото"
+
   },
   "MESSENGERS": {
     "LABEL": "Мессенджеры",
@@ -83,6 +90,7 @@
   "OWNER_UPDATE": {
     "LABEL": "Добро пожаловать в форму обновления данных сайта",
     "OWNER_UPDATE_FORM_INFO": "Пожалуйста, заполните форму ниже, чтобы обновить данные сайта.",
+    "SELECTED_IMAGE_TYPE_LABEL": "*За одно обновление данных страницы можно загрузить только 1 тип формата изображений (горизонтальное/вертикальное)!",
     "OWNER_UPDATE_FORM": {
       "FORM_LABEL": "Форма обновления данных сайта",
       "LABEL": "Заголовок сайта",
