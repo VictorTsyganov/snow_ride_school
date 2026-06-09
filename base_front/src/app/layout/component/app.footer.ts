@@ -13,7 +13,7 @@ import { OwnerSiteState } from '../store/owner-site-state';
     imports: [CommonModule, RouterLink, TooltipModule],
     selector: 'app-footer',
     template: `<div class="layout-footer">
-        <div style="display: flex;">
+        <div class="flex mb-4">
             @for(messanger of (layoutService.isEnLanguage()? ownerSite.owner().messangers : ownerSite.owner().ru_messangers); track messanger.id){
                 @if(messanger.info){
                     <a 

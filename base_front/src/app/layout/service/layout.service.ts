@@ -198,9 +198,9 @@ export class LayoutService {
 
     getOwnersSite(): Observable<OwnerSiteInterface> {
         return this.http.get<OwnerSiteInterface>(this.configService.setBackendEndpoint(apiEndpoint.OwnerSiteEndpoints.owner))
-        // .pipe(
-        //     catchError(this.errorHandler.bind(this))
-        // )
+        .pipe(
+            catchError(this.errorHandler.bind(this))
+        )
     }
 
     updateOwnersSite(data: OwnerSiteUpdateRequestInterface): Observable<OwnerSiteInterface> {

@@ -9,3 +9,13 @@
     --breakpoint-xl: 1200px;
     --breakpoint-2xl: 1920px;
 }
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}

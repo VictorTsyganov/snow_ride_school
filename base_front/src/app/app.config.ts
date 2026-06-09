@@ -5,7 +5,7 @@ import { provideClientHydration } from '@angular/platform-browser';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { definePreset } from '@primeuix/themes';
-import { HttpClientModule, provideHttpClient } from '@angular/common/http';
+import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
 import { ConfigService } from '@services/config.service';
 import { Observable } from 'rxjs';
 import { authInterceptorProviders } from '@services/interceptors/auth-interceptor';
@@ -44,9 +44,9 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideRouter(routes),
     provideClientHydration(),
-    provideHttpClient(),
+    provideHttpClient(withFetch()),
     provideTranslateService({
-      defaultLanguage: 'ru',
+      fallbackLang: 'ru',
       loader: provideTranslateHttpLoader({
         prefix: './i18n/',
         suffix: '.json'

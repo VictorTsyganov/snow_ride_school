@@ -229,6 +229,7 @@ import { ImageCroppedEvent, ImageCropperComponent, LoadedImage } from 'ngx-image
                                 label="{{signUpBtnTitile}}"
                                 type="submit"
                                 class="btn-mb"
+                                [disabled]="authUserState.isLoading()"
                                 (click)="signUp()"
                             ></p-button>
                             @if(authService.isAuthenticated()){
