@@ -88,16 +88,18 @@ export class Reviews implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    setTimeout(() => {
-      let obj = document.getElementById('projectReviews')
-      if (obj) {
-        obj.scrollIntoView({
-          behavior: 'smooth',
-          block: 'end',
-          inline: 'nearest'
-        });
-      }
-    }, 1000) 
+    if(this.inputProjectId()){
+      setTimeout(() => {
+        let obj = document.getElementById('projectReviews')
+        if (obj) {
+          obj.scrollIntoView({
+            behavior: 'smooth',
+            block: 'end',
+            inline: 'nearest'
+          });
+        }
+      }, 1000) 
+    }
   }
 
   private loadReviews(): void {

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ProjectInterface } from '@models/project';
 import { ConfigService } from '@services/config.service';
@@ -23,7 +23,7 @@ import { Comments } from '@pages/components/comments/comments';
   templateUrl: './project.html',
   styleUrl: './project.scss',
 })
-export class Project implements OnInit {
+export class Project implements OnInit, AfterViewInit {
 
   projectId: number | null = null
   project: WritableSignal<ProjectInterface> = signal({
@@ -76,6 +76,21 @@ export class Project implements OnInit {
     this.projectId = this.route.snapshot.paramMap.get('id') ? Number(this.route.snapshot.paramMap.get('id')) : null
     if (this.projectId) {
       this.getProjectById()
+    }
+  }
+
+  ngAfterViewInit(): void {
+    if(this.projectId){
+      setTimeout(() => {
+        let obj = document.getElementById('projectTitile')
+        if (obj) {
+          obj.scrollIntoView({
+            behavior: 'smooth',
+            block: 'end',
+            inline: 'nearest'
+          });
+        }
+      }, 1000) 
     }
   }
 

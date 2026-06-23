@@ -2,72 +2,74 @@
     (deleteReview)="deleteReview($event)"
 ></app-confirm-dialog>
 <hr>
-<h2 class="text-center">{{'REVIEWS.TITLE' | translate}}</h2>
-@if(authService.isAuthenticated()){
-    <app-add-update-reviews-form
-        [isEditReview]="false"
-        (onAddReview)="addReview($event)"
-    ></app-add-update-reviews-form>
-}
-@for(review of reviewsState.reviews(); track review.id){
-    @if(showEditReviewForm() && review.id === currentReviewId()){
+<div class="reviews-container">
+    <h2 class="text-center">{{'REVIEWS.TITLE' | translate}}</h2>
+    @if(authService.isAuthenticated()){
         <app-add-update-reviews-form
-            [isEditReview]="true"
-            (onEditReview)="editReview($event)"
-            (onCancelEditReview)="cancelEditReview($event)"
+            [isEditReview]="false"
+            (onAddReview)="addReview($event)"
         ></app-add-update-reviews-form>
-    } @else {
-        <div class="flex justify-between flex-col lg:flex-row review-container" id = "projectReviews">
-            <div class="items-start author-container">
-                <p>{{review.author.first_name}} {{review.author.last_name}}</p>
-                <p>{{getUserRolesTranslated(review.author.role)}}</p>
-            </div>
-            <div class="items-start w-full">
-                <p>{{review.text}}</p>
-            </div>
-            <div class="flex flex-col justify-between items-end">
-                <p-rating [(ngModel)]="review.score" [stars]="10" [readonly]="true" />
-                <div class="layout-topbar-menu-content">
-                    <button
-                        type="button"
-                        class="layout-topbar-action"
-                        pTooltip="{{showCommentsBtnLabel(review.id)}}" 
-                        tooltipPosition="top"
-                        (click)="showComments(review.id)"
-                    >
-                        <i class="{{isShowCommentsAdditional(review.id)? 'pi pi-arrow-up':'pi pi-arrow-down'}}"></i>
-                    </button>
-                    @if(authService.isAuthenticated() && authService.isAdmin() || authService.isAuthenticated() && tokenService.getUserName() === review.author.username){
-                    <button
-                        type="button"
-                        class="layout-topbar-action"
-                        pTooltip="{{layoutService.isEnLanguage() ? 'Edit review' : 'Редактировать отзыв'}}" 
-                        tooltipPosition="top"
-                        (click)="showFormEditReview(review.id)"
-                    >
-                        <i class="pi pi-pencil"></i>
-                    </button>
-                    <button
-                        type="button"
-                        class="layout-topbar-action"
-                        pTooltip="{{layoutService.isEnLanguage() ? 'Delete review' : 'Удалить отзыв'}}" 
-                        tooltipPosition="top"
-                        (click)="showDelConfirmDialog(review)"
-                    >
-                        <i class="pi pi-times"></i>
-                    </button>}
+    }
+    @for(review of reviewsState.reviews(); track review.id){
+        @if(showEditReviewForm() && review.id === currentReviewId()){
+            <app-add-update-reviews-form
+                [isEditReview]="true"
+                (onEditReview)="editReview($event)"
+                (onCancelEditReview)="cancelEditReview($event)"
+            ></app-add-update-reviews-form>
+        } @else {
+            <div class="flex justify-between flex-col lg:flex-row review-container" id = "projectReviews">
+                <div class="items-start author-container">
+                    <p>{{review.author.first_name}} {{review.author.last_name}}</p>
+                    <p>{{getUserRolesTranslated(review.author.role)}}</p>
+                </div>
+                <div class="items-start w-full">
+                    <p>{{review.text}}</p>
+                </div>
+                <div class="flex flex-col justify-between items-end">
+                    <p-rating [(ngModel)]="review.score" [stars]="10" [readonly]="true" />
+                    <div class="layout-topbar-menu-content">
+                        <button
+                            type="button"
+                            class="layout-topbar-action"
+                            pTooltip="{{showCommentsBtnLabel(review.id)}}" 
+                            tooltipPosition="top"
+                            (click)="showComments(review.id)"
+                        >
+                            <i class="{{isShowCommentsAdditional(review.id)? 'pi pi-arrow-up':'pi pi-arrow-down'}}"></i>
+                        </button>
+                        @if(authService.isAuthenticated() && authService.isAdmin() || authService.isAuthenticated() && tokenService.getUserName() === review.author.username){
+                        <button
+                            type="button"
+                            class="layout-topbar-action"
+                            pTooltip="{{layoutService.isEnLanguage() ? 'Edit review' : 'Редактировать отзыв'}}" 
+                            tooltipPosition="top"
+                            (click)="showFormEditReview(review.id)"
+                        >
+                            <i class="pi pi-pencil"></i>
+                        </button>
+                        <button
+                            type="button"
+                            class="layout-topbar-action"
+                            pTooltip="{{layoutService.isEnLanguage() ? 'Delete review' : 'Удалить отзыв'}}" 
+                            tooltipPosition="top"
+                            (click)="showDelConfirmDialog(review)"
+                        >
+                            <i class="pi pi-times"></i>
+                        </button>}
+                    </div>
                 </div>
             </div>
+        }
+        <hr>
+    }
+    @if(showTheEnd){
+        <div class="flex justify-center mt-4 mb-4">
+            {{'REVIEWS.REVEIWS_END_LABEL' | translate }}
+        </div>
+    } @else {
+        <div class="w-full flex justify-center">
+            <p-button label="{{'REVIEWS.REVEIWS_NEXT_PAGE_BTN' | translate }}" icon="pi pi-download" (click)="nextPage()"/>
         </div>
     }
-    <hr>
-}
-@if(showTheEnd){
-    <div class="flex justify-center mt-4 mb-4">
-        {{'REVIEWS.REVEIWS_END_LABEL' | translate }}
-    </div>
-} @else {
-    <div class="w-full flex justify-center">
-        <p-button label="{{'REVIEWS.REVEIWS_NEXT_PAGE_BTN' | translate }}" icon="pi pi-download" (click)="nextPage()"/>
-    </div>
-}
+</div>
