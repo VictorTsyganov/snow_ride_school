@@ -71,7 +71,7 @@ const maxSelectedImages: number = 6
                             [formGroup]="createProjectForm"
                         >
                             <label for="title" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.TITLE_LABEL' | translate }}</label>
-                            <input pInputText id="title" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.TITLE_PLACEHOLDER' | translate }}" formControlName="title" class="w-full md:w-120 mb-8"
+                            <input pInputText id="title" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.TITLE_PLACEHOLDER' | translate }}" formControlName="title" class="w-full mb-8"
                                 [invalid]="createProjectForm.get('title')?.invalid && createProjectForm.get('title')?.touched"
                             />
 
@@ -81,12 +81,12 @@ const maxSelectedImages: number = 6
                             ></textarea>
 
                             @if(authService.isInstructor()){<label for="instructor_category" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.INSTRUCTOR_CATEGORY_LABEL' | translate }}</label>
-                            <input pInputText id="instructor_category" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.INSTRUCTOR_CATEGORY_PLACEHOLDER' | translate }}" formControlName="instructor_category" class="w-full md:w-120 mb-8"
+                            <input pInputText id="instructor_category" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.INSTRUCTOR_CATEGORY_PLACEHOLDER' | translate }}" formControlName="instructor_category" class="w-full mb-8"
                                 [invalid]="createProjectForm.get('instructor_category')?.invalid && createProjectForm.get('instructor_category')?.touched"
                             />}
 
                             <label for="riding_type" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{'PROJECTS.PROJECTS_CREATE.FORM.RIDING_TYPE_LABEL' | translate}}</label>
-                            <p-select [options]="riding_types" id="riding_type" type="text" placeholder="{{'PROJECTS.PROJECTS_CREATE.FORM.RIDING_TYPE_PLACEHOLDER' | translate}}" class="w-full md:w-120 mb-8"
+                            <p-select [options]="riding_types" id="riding_type" type="text" placeholder="{{'PROJECTS.PROJECTS_CREATE.FORM.RIDING_TYPE_PLACEHOLDER' | translate}}" class="w-full mb-8"
                                 formControlName="riding_type"
                                 [optionLabel]="layoutService.isEnLanguage() ? 'name' : 'ru_name'"
                                 optionValue="code"
@@ -95,13 +95,13 @@ const maxSelectedImages: number = 6
                             />
 
                             <label for="region" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_LABEL' | translate }}</label>
-                            <input pInputText id="region" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_PLACEHOLDER' | translate }}" formControlName="region" class="w-full md:w-120 mb-8"
+                            <input pInputText id="region" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_PLACEHOLDER' | translate }}" formControlName="region" class="w-full mb-8"
                                 [invalid]="createProjectForm.get('region')?.invalid && createProjectForm.get('region')?.touched"
                             />
 
                             <label for="experience" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.EXPERIENCE_LABEL' | translate }}</label>
                             <p-inputnumber inputId="integeronly" 
-                                id="experience" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.EXPERIENCE_PLACEHOLDER' | translate }}" formControlName="experience" class="w-full md:w-120 mb-8"
+                                id="experience" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.EXPERIENCE_PLACEHOLDER' | translate }}" formControlName="experience" class="w-full mb-8"
                             />
 
                             <label for="description" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.DESCRIPTION_LABEL' | translate }}</label>
@@ -150,8 +150,8 @@ const maxSelectedImages: number = 6
                             </div>
                         </form>
                         @if(projectIdImages.length > 0){
-                            <p>Project images</p>
-                            <div class="flex justify-center flex-wrap" style="max-width: 420px;">
+                            <h4>{{'PROJECTS.PROJECTS_CREATE.PROJECT_IMAGES_LABEL' | translate}}</h4>
+                            <div class="flex justify-center flex-wrap">
                                 @for(image of projectIdImages; track image.id){
                                     
                                         <div class="flex gap-1 items-center mb-2">

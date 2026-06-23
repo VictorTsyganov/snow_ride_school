@@ -3,7 +3,13 @@ export interface ReviewInterface{
     score: number
     id: number,
     project: string,
-    author: string,
+    author: {
+        id: number | null
+        username: string,
+        first_name: string,
+        last_name: string,
+        role: string
+    },
     pub_date: Date | null
 }
 

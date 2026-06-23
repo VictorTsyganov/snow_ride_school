@@ -151,11 +151,13 @@
     "MY_PROJECTS_LABEL": "My post",
     "ALL_PROJECTS_LABEL": "All posts",
     "PROJECTS_FILTER": "Posts filter",
+    "PROJECTS_DESCRIPTION_LABEL": "Post description",
     "PROJECTS_CREATE": {
       "LABEL": "Welcome to post create form",
       "UPDATE_LABEL": "Welcome to post update form",
       "INFO": "Please, fill the form below to create new post.",
       "UPDATE_INFO": "Please, fill the form below to update post",
+      "PROJECT_IMAGES_LABEL": "Post images",
       "FORM": {
         "TITLE_LABEL": "Post title",
         "TITLE_PLACEHOLDER": "Input post title",
@@ -174,6 +176,19 @@
         "REGION_LABEL": "Region",
         "REGION_PLACEHOLDER": "Input region"
       }
+    }
+  },
+  "REVIEWS": {
+    "TITLE": "Reviews",
+    "REVEIWS_END_LABEL": "All reviews are loaded",
+    "REVEIWS_NEXT_PAGE_BTN": "Load more",
+    "ADD_REVIEW": "Add review",
+    "EDIT_REVIEW": "Change review",
+    "SAVE_REVIEW": "Save review",
+    "SAVE_EDIT_REVIEW": "Save changes",
+    "CANCEL_EDIT_REVIEW_BTN": "Cancel",
+    "REVIEW_CREATE":{
+      "INFO": "Please fill in all fields of the form to leave a review."
     }
   }
 }

@@ -152,11 +152,13 @@
     "MY_PROJECTS_LABEL": "Мой пост",
     "ALL_PROJECTS_LABEL": "Все посты",
     "PROJECTS_FILTER": "Фильтр постов",
+    "PROJECTS_DESCRIPTION_LABEL": "Описание поста",
     "PROJECTS_CREATE": {
       "LABEL": "Добро пожаловать в форму создания нового поста",
       "UPDATE_LABEL": "Добро пожаловать в форму обновления поста",
       "INFO": "Пожалуйста, заполните форму ниже, чтобы создать новый пост",
       "UPDATE_INFO": "Пожалуйста, заполните форму ниже, чтобы обновить пост",
+      "PROJECT_IMAGES_LABEL": "Изображения поста",
       "FORM": {
         "TITLE_LABEL": "Заголовок поста",
         "TITLE_PLACEHOLDER": "Введите заголовок поста",
@@ -176,5 +178,19 @@
         "REGION_PLACEHOLDER": "Введите регион"
       }
     }
+  },
+  "REVIEWS": {
+    "TITLE": "Отзывы",
+    "REVEIWS_END_LABEL": "Все отзывы загружены",
+    "REVEIWS_NEXT_PAGE_BTN": "Загрузить еще",
+    "ADD_REVIEW": "Добавить отзыв",
+    "EDIT_REVIEW": "Изменить отзыв",
+    "SAVE_REVIEW": "Сохранить отзыв",
+    "SAVE_EDIT_REVIEW": "Обновить отзыв",
+    "CANCEL_EDIT_REVIEW_BTN": "Отменить",
+    "REVIEW_CREATE":{
+      "INFO": "Пожалуйста, заполните все поля, чтобы создать новый отзыв"
+    }
+    
   }
 }

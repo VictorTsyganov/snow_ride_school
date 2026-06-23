@@ -77,13 +77,14 @@ export class AuthService {
       )
   }
 
-  getAuthUserInfo(): Observable<any> {
+  getAuthUserInfo(): Observable<ISignUpResponse> {
     return this.http.get<any>(this.configService.setBackendEndpoint(apiEndpoint.AuthEndpoint.authUserInfo))
       .pipe(
         catchError(this.errorHandler.bind(this)),
-        map((response) => {
+        map((response: ISignUpResponse) => {
           if (response) {
             this.tokenService.saveUserRole(response.role)
+            this.tokenService.saveUserName(response.username)
           }
           return response
         }))

@@ -100,52 +100,96 @@
     </div>
 </div>
 @if(projectsState.projects().length === 0){
-    <div class="flex flex-column align-items-center">
+    <div class="flex flex-column align-items-center projectsContainer">
         <i class="pi pi-inbox text-6xl" style="font-size: x-large; display: flex; align-items: center;"></i>
         <h2 class="text-2xl ml-3">{{'PROJECTS.NO_PROJECTS_LABEL' | translate}}</h2>
     </div>
 } @else {
     @for(project of projectsState.projects(); track project.id){
-        <div style="justify-items: center;">
-            <a [routerLink]="[`/project-details/${project.id}/`]">
-                <h1 class="active-hover-link no-wrap">
-                    {{project.title}}
-                </h1>  
-            </a>
-        </div>
-        <div class="w-full flex justify-between align-top dc">
-            <div class="wid-900" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 1 : 2">
-                <!-- <p-galleria [value]="project.images" [circular]="true" [showItemNavigators]="true" [showThumbnails]="false" [containerStyle]="{ 'max-width': '900px' }" [numVisible]="5">
-                    <ng-template #item let-item>
-                        <img style="width: 100%; height: auto;" [src]="configService.setBackendEndpoint(item.medium_thumbnail)" />
-                    </ng-template>
-                </p-galleria> -->
-                <p-image [src]="getProjectAuthorImage(project)" alt="Image" width="450" />
-            </div>
-            <div class="w-full flex" style="flex-direction: column; justify-content: space-between; padding: 1rem;" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 2 : 1">
-                <p class="mt-1">{{project.description}}</p>
-                <div class="layout-topbar-menu-content" style="justify-content: end;">
-                    @if(authService.isAuthenticated() && authService.isAdmin() || authService.isAuthenticated() && projectState.project().author.id === project.author.id){
-                    <button
-                        type="button"
-                        class="layout-topbar-action"
-                        pTooltip="Edit project" 
-                        tooltipPosition="top"
-                        (click)="editProject(project.id)"
-                    >
-                        <i class="pi pi-pencil"></i>
-                    </button>
-                    <button
-                        type="button"
-                        class="layout-topbar-action"
-                        pTooltip="Dell project" 
-                        tooltipPosition="top"
-                        (click)="showDelConfirmDialog(project)"
-                    >
-                        <i class="pi pi-times"></i>
-                    </button>
-                    }
+        <div class="w-full flex justify-center">
+            <div class="projectsContainer lg:w-full">
+                <div style="justify-items: center;">
+                    <a [routerLink]="[`/project-details/${project.id}/`]">
+                        <h1 class="active-hover-link no-wrap">
+                            {{project.author.first_name}} {{project.author.last_name}}
+                        </h1>  
+                    </a>
                 </div>
+                <div class="w-full flex justify-between align-top dc">
+                    <div class="wid-900" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 1 : 2">
+                        <p-image [src]="getProjectAuthorImage(project)" alt="Image" width="450" />
+                    </div>
+                    <div class="w-full flex" style="flex-direction: column; justify-content: space-between; padding: 1rem;" [ngClass]="{'swap': shouldSwap($index)}" [style.order]="shouldSwap($index) ? 2 : 1">
+                        <div class="mb-4">
+                            <div class="flex justify-between">
+                                <p class="text-xl font-bold">{{project.title}}</p>
+                                <p-rating [(ngModel)]="project.rating" [stars]="10" [readonly]="true" />
+                            </div>
+                            <p>{{getUserRolesTranslated(project.author.role)}}</p>
+                            <p>{{'PROJECTS.PROJECTS_DESCRIPTION_LABEL' | translate }}: {{project.description}}</p>
+                            @if(project.show_contacts){
+                                <p>{{'SIGN_UP.SIGN_UP_FORM.EMAIL_LABEL' | translate }}: {{project.author.email}}</p>
+                                @if(project.author.phone){
+                                    <p>{{'SIGN_UP.SIGN_UP_FORM.PHONE_LABEL' | translate }}: {{project.author.phone}}</p>
+                                }
+                            }
+                        </div>
+                        <div class ="flex flex-col sm:flex-row">
+                            @if(project.author.messangers.length > 0 && project.show_contacts){
+                                <div class="flex items-center">
+                                    @for(messanger of project.author.messangers; track messanger.id){
+                                        <a 
+                                            role="link"
+                                            tabindex="0"
+                                            [pTooltip]="(layoutService.isEnLanguage() ? messanger.info || messanger.link : messanger.ru_info || messanger.link)" 
+                                            tooltipPosition="top"
+                                            target="_blank"
+                                            class="text-primary mr-1 hover"
+                                            href="{{messanger.link}}"
+                                        >
+                                            <i class="{{messanger.icon}}" style="font-size: 2.5rem"></i>
+                                        </a> 
+                                    }
+                                </div>
+                            }
+                            <div class="layout-topbar-menu-content justify-end w-full">
+                                <button
+                                    type="button"
+                                    class="layout-topbar-action"
+                                    pTooltip="{{showReviewsBtnLabel(project.id)}}" 
+                                    tooltipPosition="top"
+                                    (click)="showReviews(project.id)"
+                                >
+                                    <i class="{{isShowReviewsAdditional(project.id)? 'pi pi-arrow-up':'pi pi-arrow-down'}}"></i>
+                                </button>
+                                @if(authService.isAuthenticated() && authService.isAdmin() || authService.isAuthenticated() && projectState.project().author.id === project.author.id){
+                                <button
+                                    type="button"
+                                    class="layout-topbar-action"
+                                    pTooltip="{{layoutService.isEnLanguage() ? 'Edit post' : 'Редактировать пост'}}" 
+                                    tooltipPosition="top"
+                                    (click)="editProject(project.id)"
+                                >
+                                    <i class="pi pi-pencil"></i>
+                                </button>
+                                <button
+                                    type="button"
+                                    class="layout-topbar-action"
+                                    pTooltip="{{layoutService.isEnLanguage() ? 'Delete post' : 'Удалить пост'}}" 
+                                    tooltipPosition="top"
+                                    (click)="showDelConfirmDialog(project)"
+                                >
+                                    <i class="pi pi-times"></i>
+                                </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @if (isShowReviewsAdditional(project.id)) {
+                    <app-reviews [inputProjectId]="project.id" class="mt-4 mb-4"></app-reviews>
+                }
+                <hr>
             </div>
         </div>
     }

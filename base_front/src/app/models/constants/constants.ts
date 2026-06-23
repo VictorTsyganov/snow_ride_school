@@ -28,6 +28,7 @@ export const constants = {
   REFRESH_TOKEN_KEY: 'refreshToken',
   TOKEN_HEADER_KEY: 'Authorization',
   USER_ROLE_KEY: 'userRole',
+  USER_NAME_KEY: 'userName',
 
   VALIDATION_MESSAGE : {
     REQUIRED: 'Поле обязательно для ввода'

@@ -1,4 +1,4 @@
-import { Component, inject, ViewChild } from '@angular/core';
+import { Component, inject, NO_ERRORS_SCHEMA, signal, ViewChild, WritableSignal } from '@angular/core';
 import { AuthService } from '@services/auth.service';
 import { ButtonModule } from 'primeng/button';
 import { LayoutService } from '../../layout/service/layout.service';
@@ -22,7 +22,8 @@ import { loadMyProject } from './store/project-api-events';
 import { ProjectState } from './store/project-state';
 import { InfiniteScrollDirective } from '../../directives/infinite-scroll';
 import { ImageModule } from 'primeng/image';
-
+import { RatingModule } from 'primeng/rating';
+import { Reviews } from "@pages/components/reviews/reviews";
 
 @Component({
   selector: 'app-projects',
@@ -42,10 +43,13 @@ import { ImageModule } from 'primeng/image';
     SelectModule,
     InputTextModule,
     InfiniteScrollDirective,
-    ImageModule
+    ImageModule,
+    RatingModule,
+    Reviews
 ],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
+  schemas: [NO_ERRORS_SCHEMA]
 })
 export class Projects {
   @ViewChild(ConfirmDialog) confirmDialog!: ConfirmDialog
@@ -54,6 +58,8 @@ export class Projects {
   showTheEnd: boolean = false
   showMyPost: boolean = false
   filteredPosts: boolean = false
+  showReviewsAdditional: WritableSignal<boolean> = signal(false)
+  currentProjectId: WritableSignal<number | null> = signal(null)
   roles = [
       { name: 'All', ru_name: 'Все', code: '' },
       { name: 'Rider', ru_name: 'Райдер', code: 'rider' },
@@ -160,6 +166,15 @@ export class Projects {
     }
   }
 
+  getUserRolesTranslated(role: string): string {
+    const roleObj = this.roles.find(r => r.code === role)
+    if (roleObj) {
+      return this.layoutService.isEnLanguage() ? roleObj.name : roleObj.ru_name
+    } else {
+      return role
+    }
+  }
+
   getProjectAuthorImage(project: ProjectInterface): string {
     if (project.author.vertical_thumbnail) {
       return this.configService.setBackendEndpoint(project.author.vertical_thumbnail)
@@ -170,4 +185,20 @@ export class Projects {
     }
   }
 
+  showReviews(id: number): void {
+    this.showReviewsAdditional.set(id === this.currentProjectId() ? !this.showReviewsAdditional() : true)
+    this.currentProjectId.set(id)
+  }
+
+  isShowReviewsAdditional(id: number): boolean {
+    return id === this.currentProjectId() && this.showReviewsAdditional()
+  }
+
+  showReviewsBtnLabel(id: number): string {
+    if(this.isShowReviewsAdditional(id)) {
+      return this.layoutService.isEnLanguage() ? 'Close reviews' : 'Скрыть отзывы'
+    } else {
+      return this.layoutService.isEnLanguage() ? 'Show reviews' : 'Показать отзывы'
+    }
+  }
 }

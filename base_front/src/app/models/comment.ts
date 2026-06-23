@@ -1,7 +1,12 @@
 export interface CommentInterface{
     id: number,
     text: string,
-    author: string,
+    author: {
+        username: string,
+        first_name: string,
+        last_name: string,
+        role: string
+    },
     pub_date: Date | null,
     review: string
 }

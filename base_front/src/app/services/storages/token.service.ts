@@ -32,8 +32,16 @@ export class TokenService {
     isPlatformBrowser(this.platformId)? sessionStorage.setItem(constants.USER_ROLE_KEY, role) : null
   }
 
+  public saveUserName(username: string): void {
+    isPlatformBrowser(this.platformId)? sessionStorage.setItem(constants.USER_NAME_KEY, username) : null
+  }
+
   public getUserRole(): string | null {
     return isPlatformBrowser(this.platformId)? sessionStorage.getItem(constants.USER_ROLE_KEY) : null
+  }
+
+  public getUserName(): string | null {
+    return isPlatformBrowser(this.platformId)? sessionStorage.getItem(constants.USER_NAME_KEY) : null
   }
 
   signOut(): void {

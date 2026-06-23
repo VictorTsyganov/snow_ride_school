@@ -21,6 +21,7 @@ export interface MessangerInterface {
     icon: string,
     link: string,
     info: string | null,
+    ru_info?: string | null,
     messanger_name: string
 }
 

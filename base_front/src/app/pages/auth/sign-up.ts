@@ -335,7 +335,8 @@ export class SignUp implements OnInit {
                             messanger_name: [messanger.messanger_name, [Validators.required]],
                             icon: [messanger.icon, [Validators.required]],
                             link: [messanger.link, [Validators.required]],
-                            info: [messanger.info]
+                            info: [messanger.info],
+                            ru_info: [messanger.ru_info]
                         }))
                     }
                 }

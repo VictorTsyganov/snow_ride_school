@@ -1,0 +1,24 @@
+.author-container{
+    min-width: 200px;
+}
+
+.rating-invalid {
+    border: 1px solid var(--p-textarea-invalid-border-color);
+    border-radius: 30px;
+    padding: 3px;
+    background: var(--p-textarea-invalid-border-color);
+}
+
+.review-container {
+    --review-bg: #e0f2fe;
+    background-color: var(--review-bg);
+    transition: background-color 0.3s ease, color 0.3s ease; 
+    border: 1px solid;
+    border-radius: 30px;
+    padding: 20px;
+}
+
+:host-context(.app-dark) .review-container,
+.app-dark .review-container {
+    --review-bg: #0c4a6e;
+}

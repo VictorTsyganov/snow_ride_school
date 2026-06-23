@@ -57,6 +57,19 @@ class UserShowSerializer(serializers.ModelSerializer):
         )
 
 
+class UserShortListShowSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = User
+        fields = (
+            'id',
+            'username',
+            'first_name',
+            'last_name',
+            'role',
+        )
+
+
 class CurrentUserSerializer(BaseUserSerializer):
     update_messangers = serializers.ListField(
         child=serializers.JSONField(),
@@ -478,8 +491,7 @@ class ReviewSerializer(serializers.ModelSerializer):
         slug_field='title',
         read_only=True
     )
-    author = serializers.SlugRelatedField(
-        slug_field='username',
+    author = UserShortListShowSerializer(
         read_only=True
     )
 
@@ -512,8 +524,7 @@ class CommentSerializer(serializers.ModelSerializer):
         slug_field='text',
         read_only=True
     )
-    author = serializers.SlugRelatedField(
-        slug_field='username',
+    author = UserShortListShowSerializer(
         read_only=True
     )
 

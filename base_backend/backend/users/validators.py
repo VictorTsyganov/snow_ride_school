@@ -38,7 +38,7 @@ def validate_user_role(value):
 def validate_icon(value):
     """It validates the icon field of the model."""
     
-    valid_icons = {'pi pi-telegram', 'pi pi-whatsapp', 'pi pi-instagram', 'pi pi-send'}
+    valid_icons = {'pi pi-telegram', 'pi pi-whatsapp', 'pi pi-instagram', 'pi pi-envelope'}
     if value in valid_icons:
         return value
     raise ValidationError(

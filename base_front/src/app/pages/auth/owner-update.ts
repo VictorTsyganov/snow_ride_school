@@ -290,7 +290,7 @@ const MAX_MESSANGERS = 5;
                         <p class="text-sm custom-error">{{'OWNER_UPDATE.SELECTED_IMAGE_TYPE_LABEL' | translate}}</p>}
                         <p>{{'OWNER_UPDATE.OWNER_UPDATE_FORM.IMAGES_FORM.LABEL' | translate}}</p>
                         @if(OwnerSiteImages.length > 0){
-                            <div class="flex justify-center flex-wrap" style="max-width: 840px;">
+                            <div class="flex justify-center flex-wrap">
                                 @for(image of OwnerSiteImages; track image.id){
                                     <div class="flex flex-col items-left mb-2">
                                         <div class="flex gap-1 items-center mb-2">

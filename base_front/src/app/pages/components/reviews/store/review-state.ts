@@ -10,7 +10,13 @@ export const initialReviewState: ReviewStateInterface = {
     review: {
         id: 0,
         text: "",
-        author: "",
+        author: {
+            username: "",
+            first_name: "",
+            last_name: "",
+            role: "",
+            id: null
+        },
         pub_date: null,
         score: 0,
         project: ""

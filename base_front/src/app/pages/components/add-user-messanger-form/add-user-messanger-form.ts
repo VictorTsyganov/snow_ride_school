@@ -13,6 +13,8 @@ import { TranslateModule } from '@ngx-translate/core';
 const MAX_MESSANGERS = 5;
 const en_meta_forbidden: string = '*  Meta is recognized as an extremist organization in  Russia!';
 const ru_meta_forbidden: string = '*  Meta признана экстремистской организацией на территории РФ!';
+const en_tg_forbidden: string = '*  Telegram is forbidden on the territory of the Russia!';
+const ru_tg_forbidden: string = '*  Telegram запрещен на территории РФ!';
 
 @Component({
   selector: 'app-add-user-messanger-form',
@@ -33,10 +35,10 @@ const ru_meta_forbidden: string = '*  Meta признана экстремист
 export class AddUserMessangerForm {
   onUserMessangersDataForm = output<any>();
   select_messangers: IUserSelectMessanger[] = [
-    { messanger_name: 'Telegram', ru_name: 'Телеграм', icon: 'pi pi-telegram', info: '', ru_info: '' },
+    { messanger_name: 'Telegram', ru_name: 'Телеграм', icon: 'pi pi-telegram', info: en_tg_forbidden, ru_info: ru_tg_forbidden },
     { messanger_name: 'WhatsApp', ru_name: 'Вотсап', icon: 'pi pi-whatsapp', info: en_meta_forbidden, ru_info: ru_meta_forbidden },
     { messanger_name: 'Instagram', ru_name: 'Инстаграм', icon: 'pi pi-instagram', info: en_meta_forbidden, ru_info: ru_meta_forbidden },
-    { messanger_name: 'Custom', ru_name: 'Пользовательский', icon: 'pi pi-send', info: '', ru_info: '' },
+    { messanger_name: 'Custom', ru_name: 'Пользовательский', icon: 'pi pi-envelope', info: '', ru_info: '' },
 
   ]
 

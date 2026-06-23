@@ -54,7 +54,7 @@ export class ReviewService {
         )
     }
     return this.http.post<ReviewInterface>(this.configService.setBackendEndpoint(
-      `api/projects/${params.project_id}/reviews/${review_id}/`
+      `api/projects/${params.project_id}/reviews/`
     ), data)
     .pipe(
         catchError(this.errorHandler.bind(this))

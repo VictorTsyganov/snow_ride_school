@@ -10,7 +10,12 @@ export const initialCommentState: CommentStateInterface = {
     comment: {
         id: 0,
         text: "",
-        author: "",
+        author: {
+            username: "",
+            first_name: "",
+            last_name: "",
+            role: ""
+        },
         pub_date: null,
         review: ""
     },

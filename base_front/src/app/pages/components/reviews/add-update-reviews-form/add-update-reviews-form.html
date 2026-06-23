@@ -1,0 +1,39 @@
+<form [formGroup]="createUpdateReviewForm">
+    <div class="flex justify-between flex-col lg:flex-row review-container gap-2">
+        <div class="flex flex-col justify-between items-end lg:items-start author-container">
+            @if(isEditReview()){
+                <h3>{{'REVIEWS.EDIT_REVIEW' | translate}}</h3>
+                <p-button label="{{'REVIEWS.CANCEL_EDIT_REVIEW_BTN' | translate }}" icon="pi pi-times-circle" (click)="cancelEditReview()"/>
+            } @else {
+                <h3>{{'REVIEWS.ADD_REVIEW' | translate}}</h3>
+            }
+       </div>
+        <p-iftalabel class="items-start w-full">
+            <textarea
+                pTextarea
+                id="description"
+                formControlName='text'
+                rows="3"
+                style="resize: none"
+                class="w-full"
+                [invalid]="createUpdateReviewForm.get('text')?.invalid && createUpdateReviewForm.get('text')?.touched"
+            ></textarea>
+            <label for="description">{{'REVIEWS.ADD_REVIEW' | translate}}</label>
+            @if(createUpdateReviewForm.get('text')?.invalid && createUpdateReviewForm.get('text')?.touched || createUpdateReviewForm.get('score')?.invalid && createUpdateReviewForm.get('score')?.touched){
+                <small class="custom-error">
+                    {{'REVIEWS.REVIEW_CREATE.INFO' | translate}}
+                </small>
+            }
+        </p-iftalabel>
+        <div class="flex flex-col justify-between items-end gap-2">
+            <p-rating
+                formControlName="score"
+                [stars]="10"
+                [readonly]="false"
+                [ngClass]="{'rating-invalid': createUpdateReviewForm.get('score')?.invalid && createUpdateReviewForm.get('score')?.touched}"
+            />
+            <p-button label="{{(isEditReview()? 'REVIEWS.SAVE_EDIT_REVIEW' : 'REVIEWS.SAVE_REVIEW') | translate }}" icon="pi pi-save" (click)="saveReview()"/>
+        </div>
+    </div>
+</form>
+<hr>
