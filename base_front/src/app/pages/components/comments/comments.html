@@ -1,8 +1,73 @@
-<p>comments works!</p>
-<pre>{{commentState.comment()| json}}</pre>
-@for(comment of commentsState.comments(); track comment.id){
-    <pre>{{comment | json}}</pre>
-    <button (click)="onBTNclickGetComments(comment.id) ">get rev</button>
-}
-<br><hr>
-<button (click)="onBTNclick() ">next</button>
+<app-confirm-dialog
+    (deleteComment)="deleteComment($event)"
+></app-confirm-dialog>
+<hr>
+<div class="comments-container">
+    <h3 class="text-center">{{'COMMENTS.TITLE' | translate}}</h3>
+    @if(authService.isAuthenticated()){
+        <app-add-update-comments-form
+            [isEditComment]="false"
+            (onAddComment)="addComment($event)"
+        ></app-add-update-comments-form>
+    }
+    @for(comment of commentsState.comments(); track comment.id){
+        @if(showEditCommentForm() && comment.id === currentCommentId()){
+            <app-add-update-comments-form
+                [isEditComment]="true"
+                (onEditComment)="editComment($event)"
+                (onCancelEditComment)="cancelEditComment()"
+            ></app-add-update-comments-form>
+        } @else {
+            <div class="flex justify-between flex-col lg:flex-row" id = "projectComments">
+                <div class="items-start author-container">
+                    <p>{{comment.author.first_name}} {{comment.author.last_name}}</p>
+                    <p>{{getUserRolesTranslated(comment.author.role)}}</p>
+                </div>
+                <div class="items-start w-full">
+                    <p>{{comment.text}}</p>
+                </div>
+                <div class="flex flex-col justify-between items-end">
+                    <div class="layout-topbar-menu-content">
+                        @if(authService.isAuthenticated() && authService.isAdmin() || authService.isAuthenticated() && tokenService.getUserName() === comment.author.username){
+                        <button
+                            type="button"
+                            class="layout-topbar-action"
+                            pTooltip="{{layoutService.isEnLanguage() ? 'Edit comment' : 'Редактировать комментарий'}}" 
+                            tooltipPosition="top"
+                            (click)="showFormEditComment(comment.id)"
+                        >
+                            <i class="pi pi-pencil"></i>
+                        </button>
+                        <button
+                            type="button"
+                            class="layout-topbar-action"
+                            pTooltip="{{layoutService.isEnLanguage() ? 'Delete comment' : 'Удалить комментарий'}}" 
+                            tooltipPosition="top"
+                            (click)="showDelConfirmDialog(comment)"
+                        >
+                            <i class="pi pi-times"></i>
+                        </button>}
+                    </div>
+                </div>
+            </div>
+        }
+        <hr>
+    }
+    @if(showTheEnd){
+        <div class="flex justify-center mt-4 mb-4">
+            @if(commentsState.comments().length === 0) {
+                @if(authService.isAuthenticated()){
+                    {{'COMMENTS.COMMENTS_NO_LABEL' | translate }}
+                } @else {
+                    {{'COMMENTS.COMMENTS_NO_NOT_AUTH_LABEL' | translate }}
+                }
+            } @else {
+                    {{'COMMENTS.COMMENTS_END_LABEL' | translate }}
+            }
+        </div>
+    } @else {
+        <div class="w-full flex justify-center">
+            <p-button label="{{'COMMENTS.COMMENTS_NEXT_PAGE_BTN' | translate }}" icon="pi pi-download" (click)="nextPage()"/>
+        </div>
+    }
+</div>

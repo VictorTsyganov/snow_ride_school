@@ -2,7 +2,7 @@ export interface ReviewInterface{
     text: string,
     score: number
     id: number,
-    project: string,
+    project: number,
     author: {
         id: number | null
         username: string,
@@ -59,5 +59,6 @@ export interface ReviewStateInterface {
     isLoading: boolean,
     successUpdate: boolean,
     successDelete: boolean,
-    errors: any
+    errors: any,
+    isLoadedReview: boolean
 }

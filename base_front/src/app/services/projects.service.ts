@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { ConfigService } from './config.service';
 import {apiEndpoint} from "@models/constants/constants";
-import { GetProjectsRequestInterface, GetProjectsResponseInterface, ProjectInterface } from '@models/project';
+import { CityInterface, GetProjectsRequestInterface, GetProjectsResponseInterface, ProjectInterface } from '@models/project';
 import { ErrorService } from './error.service';
 
 @Injectable({
@@ -75,6 +75,13 @@ export class ProjectsService {
 
   delProject(id: number): Observable<any> {
     return this.http.delete<any>(this.configService.setBackendEndpoint(`${apiEndpoint.ProjectsEndpoints.projects}${id}/`))
+    .pipe(
+        catchError(this.errorHandler.bind(this))
+      )
+  }
+
+  getCityes(): Observable<CityInterface[]> {
+    return this.http.get<CityInterface[]>('/russian-cities.json')
     .pipe(
         catchError(this.errorHandler.bind(this))
       )

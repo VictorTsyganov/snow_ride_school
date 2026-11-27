@@ -36,14 +36,14 @@ const MAX_MESSANGERS = 5;
         RippleModule,
         ReactiveFormsModule,
         TooltipModule,
-        CommonModule, 
+        CommonModule,
         Toast,
         TranslateModule,
         RadioButtonModule
     ],
     providers: [MessageService],
     styleUrl: './forms-style.scss',
-    template: `
+    template: `<div id="pageTop" aria-hidden="true"></div>
         <p-toast style="width: 300px;" />
         <div class="flex items-center justify-center overflow-hidden">
             <div class="flex flex-col items-center justify-center">
@@ -366,8 +366,8 @@ export class OwnerUpdate implements OnInit {
 
     constructor() {
         effect(() => {
-            if(this.ownerSiteState.successUpdate()) {
-                if(this.imagesForDelete.length > 0 || this.uploadedFiles.length > 0) {
+            if (this.ownerSiteState.successUpdate()) {
+                if (this.imagesForDelete.length > 0 || this.uploadedFiles.length > 0) {
                     this.loadSiteImages()
                 } else {
                     this.dispatcher.dispatch(loadOwnerSite())
@@ -383,6 +383,15 @@ export class OwnerUpdate implements OnInit {
         this.setOwnerDataToForm()
     }
 
+    ngAfterViewInit(): void {
+        setTimeout(() => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }, 500);
+    }
+
     get user() {
         return this.updateOwnerForm.get('user') as FormGroup
     }
@@ -396,7 +405,7 @@ export class OwnerUpdate implements OnInit {
     }
 
     imageOrientationGetName(orientation?: string): string {
-        if(orientation) {
+        if (orientation) {
             let orient = this.imagesOrientations.find((orient) => orient.value === orientation)
             return this.layoutService.isEnLanguage() ? orient?.name : orient?.ru_name
         }
@@ -554,12 +563,12 @@ export class OwnerUpdate implements OnInit {
         }
         this.layoutService.updateOwnersSiteImages(formData)
             .subscribe(() => {
-                    this.clearFileSelected()
-                    this.loadingService.setIsloadingFalse()
-                    this.dispatcher.dispatch(loadOwnerSite())
-                    setTimeout(() => {
-                        this.setOwnerDataToForm()
-                    }, 1000)
+                this.clearFileSelected()
+                this.loadingService.setIsloadingFalse()
+                this.dispatcher.dispatch(loadOwnerSite())
+                setTimeout(() => {
+                    this.setOwnerDataToForm()
+                }, 1000)
             })
         this.disabelLoaderIfError()
     }
@@ -570,7 +579,7 @@ export class OwnerUpdate implements OnInit {
                 this.loadingService.setIsloadingFalse()
             }
         })
-        
+
     }
 
 }

@@ -19,12 +19,13 @@ export const initialReviewState: ReviewStateInterface = {
         },
         pub_date: null,
         score: 0,
-        project: ""
+        project: 0
     },
     isLoading: false,
     successUpdate: false,
     successDelete: false,
-    errors: null
+    errors: null,
+    isLoadedReview: false
 }
 
 export const ReviewState = signalStore(
@@ -36,25 +37,32 @@ export const ReviewState = signalStore(
         },
         isInitialReviewState(review: ReviewInterface): boolean {
             return review === initialReviewState.review || review === null;
+        },
+        reviewUpdated() {
+            patchState(store, { successUpdate: false });
         }
     })),
     withReducer(
         on(loadReviewById, () => ({
             isLoading: true,
             successUpdate: false,
-            successDelete: false
+            successDelete: false,
+            isLoadedReview: false
         })),
         on(loadReviewByIdSuccess, 
             ({payload: review}) => ({
                 review,
                 isLoading: false,
                 successUpdate: false,
-                successDelete: false})
+                successDelete: false,
+                isLoadedReview: true
+            })
         ),
         on(loadReviewByIdFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
             successDelete: false,
+            isLoadedReview: false,
             errors
         })),
         on( createReview, () => ({

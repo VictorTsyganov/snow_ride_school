@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, ViewChild, effect } from '@angular/core';
+import { Component, inject, OnInit, ViewChild, effect, AfterViewInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
@@ -27,26 +27,27 @@ import { ImageCroppedEvent, ImageCropperComponent, LoadedImage } from 'ngx-image
     selector: 'app-sign-up',
     standalone: true,
     imports: [
-    CommonModule,
-    ButtonModule,
-    CheckboxModule,
-    InputTextModule,
-    PasswordModule,
-    RouterModule,
-    FormsModule,
-    RippleModule,
-    ReactiveFormsModule,
-    DialogModule,
-    Toast,
-    SelectModule,
-    AddUserMessangerForm,
-    TooltipModule,
-    TranslateModule,
-    ImageCropperComponent
-],
+        CommonModule,
+        ButtonModule,
+        CheckboxModule,
+        InputTextModule,
+        PasswordModule,
+        RouterModule,
+        FormsModule,
+        RippleModule,
+        ReactiveFormsModule,
+        DialogModule,
+        Toast,
+        SelectModule,
+        AddUserMessangerForm,
+        TooltipModule,
+        TranslateModule,
+        ImageCropperComponent
+    ],
     providers: [MessageService],
     styleUrl: './forms-style.scss',
-    template: `<p-toast style="width: 300px;" />
+    template: `<div id="pageTop" aria-hidden="true"></div>
+    <p-toast style="width: 300px;" />
     <p-dialog 
         header="{{layoutService.isEnLanguage()? 'Crop image' : 'Обрезать изображение'}}" 
         [(visible)]="showCropperDialog" 
@@ -254,7 +255,7 @@ import { ImageCroppedEvent, ImageCropperComponent, LoadedImage } from 'ngx-image
         </div>
     `
 })
-export class SignUp implements OnInit {
+export class SignUp implements OnInit, AfterViewInit {
     @ViewChild(AddUserMessangerForm) addUserMessangerForm!: AddUserMessangerForm
 
     showCropperDialog: boolean = false
@@ -301,11 +302,12 @@ export class SignUp implements OnInit {
 
     constructor() {
         effect(() => {
-            if (this.authUserState.successUpdate()){
+            if (this.authUserState.successUpdate()) {
                 this.delPhoto = false
                 this.clearFileSelected()
+                this.router.navigate(['/posts']).then(r => r)
             }
-            if (this.authUserState.successDelete()){
+            if (this.authUserState.successDelete()) {
                 this.authUserState.reset()
                 this.authService.logOut()
                 this.router.navigate(['']).then(r => r)
@@ -344,6 +346,15 @@ export class SignUp implements OnInit {
         }
     }
 
+    ngAfterViewInit(): void {
+        setTimeout(() => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }, 500);
+    }
+
     imageCropped(event: ImageCroppedEvent) {
         this.croppedImage = event.objectUrl || event.base64;
         if (event.blob) {
@@ -373,9 +384,9 @@ export class SignUp implements OnInit {
                 this.messageService.add({ severity: 'error', summary: 'Ошибка', detail: `Пожалуйста, заполните все обязательные поля` })
             }
         } else {
-            if(this.authService.isAuthenticated()) {
+            if (this.authService.isAuthenticated()) {
                 this.dispatcher.dispatch(updateAuthUserInfo(this.createFormDataForUpdate()))
-            }else{
+            } else {
                 this.dispatcher.dispatch(createAuthUserInfo(this.createFormData()))
             }
         }
@@ -412,7 +423,7 @@ export class SignUp implements OnInit {
         formData.append('del_image', this.delPhoto.toString())
         if (this.finalImageFile) {
             formData.append('user_image', this.finalImageFile);
-        } else if(this.imageHasBeenSelected) {
+        } else if (this.imageHasBeenSelected) {
             formData.append('user_image', '');
         } else {
             for (let file in this.uploadedFiles) {

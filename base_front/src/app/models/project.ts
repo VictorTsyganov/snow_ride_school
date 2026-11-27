@@ -38,6 +38,7 @@ export interface ProjectsStateInterface {
 export interface ProjectStateInterface {
     project: ProjectInterface,
     isLoading: boolean,
+    projectLoaded: boolean;
     successUpdate: boolean,
     successDelete: boolean,
     errors: any
@@ -61,4 +62,15 @@ export interface GetProjectsResponseInterface {
     next: string |null,
     previous: string | null,
     results: ProjectInterface[]
+}
+
+export interface CityInterface {
+    coords: {
+      lat: string,
+      lon: string
+    },
+    district: string,
+    name: string,
+    population: number,
+    subject: string
 }

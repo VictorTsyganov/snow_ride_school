@@ -174,14 +174,16 @@
         "RIDING_TYPE_LABEL": "Riding type",
         "RIDING_TYPE_PLACEHOLDER": "Select riding type",
         "REGION_LABEL": "Region",
-        "REGION_PLACEHOLDER": "Input region"
+        "REGION_PLACEHOLDER": "Select region"
       }
     }
   },
   "REVIEWS": {
     "TITLE": "Reviews",
     "REVEIWS_END_LABEL": "All reviews are loaded",
-    "REVEIWS_NEXT_PAGE_BTN": "Load more",
+    "REVEIWS_NO_NOT_AUTH_LABEL": "There are no reviews yet, but you can be the first to leave one. You can add a review after logging in.",
+    "REVEIWS_NO_LABEL": "There are no reviews yet, but you can be the first to leave one.",
+    "REVEIWS_NEXT_PAGE_BTN": "Load more reviews",
     "ADD_REVIEW": "Add review",
     "EDIT_REVIEW": "Change review",
     "SAVE_REVIEW": "Save review",
@@ -189,6 +191,21 @@
     "CANCEL_EDIT_REVIEW_BTN": "Cancel",
     "REVIEW_CREATE":{
       "INFO": "Please fill in all fields of the form to leave a review."
+    }
+  },
+  "COMMENTS": {
+    "TITLE": "Comments",
+    "COMMENTS_END_LABEL": "All comments are loaded",
+    "COMMENTS_NO_NOT_AUTH_LABEL": "There are no comments yet, but you can be the first to leave one. You can add a comment after logging in.",
+    "COMMENTS_NO_LABEL": "There are no comments yet, but you can be the first to leave one.",
+    "COMMENTS_NEXT_PAGE_BTN": "Load more comments",
+    "ADD_COMMENT": "Add comment",
+    "EDIT_COMMENT": "Edit",
+    "SAVE_COMMENT": "Save",
+    "SAVE_EDIT_COMMENT": "Update",
+    "CANCEL_EDIT_COMMENT_BTN": "Cancel",
+    "COMMENT_CREATE":{
+      "INFO": "Please fill in all fields of the form to leave a comment."
     }
   }
 }

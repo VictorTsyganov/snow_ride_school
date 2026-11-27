@@ -5,19 +5,20 @@ import { ActivatedRoute } from '@angular/router';
 import { loadReviews, loadReviewsNextPage } from './store/reviews-api-events';
 import { CommonModule } from '@angular/common';
 import { createReview, deleteReview, loadReviewById, updateReview } from './store/review-api-events';
-import { GetReviewRequestInterface, ReviewCreateRequestInterface, ReviewInterface, ReviewUpdateRequestInterface } from '@models/review';
+import { GetReviewRequestInterface, ReviewCreateRequestInterface, ReviewCreateUpdateInterface, ReviewInterface, ReviewUpdateRequestInterface } from '@models/review';
 import { ReviewState } from './store/review-state';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { LayoutService } from '../../../layout/service/layout.service';
 import { RatingModule } from 'primeng/rating';
-import { Button } from "primeng/button";
 import { AddUpdateReviewsForm } from './add-update-reviews-form/add-update-reviews-form';
 import { TooltipModule } from 'primeng/tooltip';
 import { AuthService } from '@services/auth.service';
 import { AuthUserState } from '@pages/auth/store/user-state';
 import { TokenService } from '@services/storages/token.service';
 import { ConfirmDialog } from '../dialogs/confirm-dialog/confirm-dialog';
+import { Comments } from "../comments/comments";
+import { Button } from 'primeng/button';
 
 @Component({
   selector: 'app-reviews',
@@ -30,7 +31,8 @@ import { ConfirmDialog } from '../dialogs/confirm-dialog/confirm-dialog';
     Button,
     AddUpdateReviewsForm,
     TooltipModule,
-    ConfirmDialog
+    ConfirmDialog,
+    Comments
 ],
   templateUrl: './reviews.html',
   styleUrl: './reviews.scss',
@@ -68,6 +70,7 @@ export class Reviews implements OnInit, AfterViewInit {
       }
       if(this.reviewState.successUpdate()){
         this.loadReviews()
+        this.reviewState.reviewUpdated()
         this.showEditReviewForm.set(false)
         this.currentReviewId.set(null)
       }
@@ -81,8 +84,10 @@ export class Reviews implements OnInit, AfterViewInit {
     if (this.projectId) {
       this.loadReviews()
     } else {
-      this.projectId = this.inputProjectId()
-      this.loadReviews()
+      if(this.reviewsState.reviews()[0]?.project !== this.inputProjectId() || this.reviewsState.reviews().length === 0){
+        this.projectId = this.inputProjectId()
+        this.loadReviews()
+      }
       
     }
   }
@@ -114,15 +119,6 @@ export class Reviews implements OnInit, AfterViewInit {
       this.dispatcher.dispatch(loadReviewsNextPage(nextPageUrl))
     } else {
       this.showTheEnd = true
-    }
-  }
-  onBTNclickGetReview(id: number){
-    if (this.projectId) {
-      let params: GetReviewRequestInterface = {
-        review_id: id,
-        project_id: this.projectId
-      }
-      this.dispatcher.dispatch(loadReviewById(params))
     }
   }
 
@@ -177,7 +173,7 @@ export class Reviews implements OnInit, AfterViewInit {
     }
   }
 
-  addReview(data: ReviewInterface){
+  addReview(data: ReviewCreateUpdateInterface){
     if(this.projectId){
       let params: ReviewCreateRequestInterface = {
         params: {
@@ -189,7 +185,7 @@ export class Reviews implements OnInit, AfterViewInit {
     }
   }
 
-  editReview(data: ReviewInterface){
+  editReview(data: ReviewCreateUpdateInterface){
     let currentReviewID = this.currentReviewId()
     if(this.projectId && currentReviewID){
       let params: ReviewUpdateRequestInterface = {
@@ -204,10 +200,8 @@ export class Reviews implements OnInit, AfterViewInit {
 
   }
 
-  cancelEditReview($event: boolean) {
-    if($event){
-      this.showEditReviewForm.set(false)
-      this.currentReviewId.set(null)
-    }
+  cancelEditReview() {
+    this.showEditReviewForm.set(false)
+    this.currentReviewId.set(null)
   }
 }

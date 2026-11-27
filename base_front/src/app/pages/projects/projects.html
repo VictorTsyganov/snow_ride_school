@@ -60,7 +60,14 @@
         />
 
         <label for="region" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_LABEL' | translate }}</label>
-        <input pInputText id="region" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_PLACEHOLDER' | translate }}" formControlName="region" class="w-full mb-4"
+        <p-select [options]="regions" id="region" type="text" placeholder="{{'PROJECTS.PROJECTS_CREATE.FORM.REGION_PLACEHOLDER' | translate}}" class="w-full mb-8"
+            formControlName="region"
+            optionLabel="name"
+            optionValue="name"
+            [filter]="true"
+            filterBy="name"
+            [showClear]="true"
+            panelStyleClass="custom-select-panel"
         />
 
         <div class="layout-topbar-menu-content">

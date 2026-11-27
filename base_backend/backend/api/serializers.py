@@ -1,4 +1,8 @@
 import json
+from io import BytesIO
+
+from PIL import Image as PILImage, ImageOps
+from django.core.files.base import ContentFile
 from rest_framework.response import Response
 from rest_framework import serializers, status
 from users.models import OwnerSite, User, Messanger, OwnerSiteMessangers, OwnerSiteRuMessangers, OwnerSiteImage, UserMessanger
@@ -23,6 +27,36 @@ class ThumbnailSerializer(serializers.ImageField):
         if instance:
             return thumbnail_url(instance, self.alias_name)
         return None
+
+
+class CompressedImageField(serializers.ImageField):
+    max_dimensions = (1920, 1920)
+    supported_formats = {'JPEG', 'PNG', 'WEBP'}
+
+    def to_internal_value(self, data):
+        image_file = super().to_internal_value(data)
+
+        with PILImage.open(image_file) as source:
+            image_format = source.format
+            if image_format not in self.supported_formats:
+                image_file.seek(0)
+                return image_file
+
+            image = ImageOps.exif_transpose(source)
+            image.thumbnail(self.max_dimensions, PILImage.Resampling.LANCZOS)
+
+            if image_format == 'JPEG' and image.mode not in ('RGB', 'L'):
+                image = image.convert('RGB')
+
+            output = BytesIO()
+            save_options = {'optimize': True}
+            if image_format in ('JPEG', 'WEBP'):
+                save_options['quality'] = 85
+            if image_format == 'JPEG':
+                save_options['progressive'] = True
+
+            image.save(output, format=image_format, **save_options)
+            return ContentFile(output.getvalue(), name=image_file.name)
 
 
 class UserMessangerSerializer(serializers.ModelSerializer):
@@ -315,7 +349,7 @@ class ProjectCreateSerializer(serializers.ModelSerializer):
     )
 
     images = serializers.ListField(
-        child=serializers.ImageField(
+        child=CompressedImageField(
             max_length=100000, allow_empty_file=False, use_url=False),
         write_only=True,
         required=False
@@ -488,7 +522,7 @@ class CustomPasswordResetConfirmRetypeSerializer(PasswordResetConfirmRetypeSeria
 
 class ReviewSerializer(serializers.ModelSerializer):
     project = serializers.SlugRelatedField(
-        slug_field='title',
+        slug_field='id',
         read_only=True
     )
     author = UserShortListShowSerializer(

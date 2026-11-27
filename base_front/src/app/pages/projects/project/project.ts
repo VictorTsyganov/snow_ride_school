@@ -10,15 +10,13 @@ import { ProjectState } from '../store/project-state';
 import { Dispatcher } from '@ngrx/signals/events';
 import { loadProjectById } from '../store/project-api-events';
 import { Reviews } from "@pages/components/reviews/reviews";
-import { Comments } from '@pages/components/comments/comments';
 
 @Component({
   selector: 'app-project',
   imports: [
     CommonModule,
     GalleriaModule,
-    Reviews,
-    Comments
+    Reviews
   ],
   templateUrl: './project.html',
   styleUrl: './project.scss',
@@ -90,7 +88,7 @@ export class Project implements OnInit, AfterViewInit {
             inline: 'nearest'
           });
         }
-      }, 1000) 
+      }, 500) 
     }
   }
 

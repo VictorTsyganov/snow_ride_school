@@ -22,7 +22,8 @@ export const initialCommentState: CommentStateInterface = {
     isLoading: false,
     successUpdate: false,
     successDelete: false,
-    errors: null
+    errors: null,
+    isLoadedComment: false
 }
 
 export const CommentState = signalStore(
@@ -34,27 +35,33 @@ export const CommentState = signalStore(
         },
         isInitialCommentState(comment: CommentInterface): boolean {
             return comment === initialCommentState.comment || comment === null;
+        },
+        commentUpdated() {
+            patchState(store, { successUpdate: false });
         }
     })),
     withReducer(
         on(loadCommentById, () => ({
             isLoading: true,
             successUpdate: false,
-            successDelete: false
+            successDelete: false,
+            isLoadedComment: false
         })),
         on(loadCommentByIdSuccess, 
             ({payload: comment}) => ({
                 comment,
                 isLoading: false, 
                 successUpdate: false,
-                successDelete: false
+                successDelete: false,
+                isLoadedComment: true
             })
         ),
         on(loadCommentByIdFailure, (errors) => ({
             isLoading: false,
             successUpdate: false,
             successDelete: false,
-            errors
+            errors,
+            isLoadedComment: false
         })),
         on( createComment, () => ({
             isLoading: true,

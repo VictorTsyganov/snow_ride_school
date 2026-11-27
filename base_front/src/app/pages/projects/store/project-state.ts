@@ -36,6 +36,7 @@ export const initialProjectState: ProjectStateInterface = {
         region: null
     },
     isLoading: false,
+    projectLoaded: false,
     successUpdate: false,
     successDelete: false,
     errors: null
@@ -50,11 +51,15 @@ export const ProjectState = signalStore(
         },
         isInitialProjectState(project: ProjectInterface): boolean {
             return project === initialProjectState.project || project === null;
+        },
+        setFalseProjectLoaded() {
+            patchState(store, { projectLoaded: false });
         }
     })),
     withReducer(
         on(loadProjectById, () => ({
             isLoading: true,
+            projectLoaded: false,
             successUpdate: false,
             successDelete: false
         })),
@@ -62,18 +67,21 @@ export const ProjectState = signalStore(
             ({payload: project}) => ({
                 project,
                 isLoading: false,
+                projectLoaded: true,
                 successUpdate: false,
                 successDelete: false
             })
         ),
         on(loadProjectByIdFailure, (errors) => ({
             isLoading: false,
+            projectLoaded: false,
             successUpdate: false,
             successDelete: false,
             errors
         })),
         on(loadMyProject, () => ({
             isLoading: true,
+            projectLoaded: false,
             successUpdate: false,
             successDelete: false
         })),
@@ -81,12 +89,14 @@ export const ProjectState = signalStore(
             ({payload: project}) => ({
                 project: project || initialProjectState.project,
                 isLoading: false,
+                projectLoaded: true,
                 successUpdate: false,
                 successDelete: false
             })
         ),
         on(loadMyProjectFailure, (errors) => ({
             isLoading: false,
+            projectLoaded: false,
             successUpdate: false,
             successDelete: false,
             errors

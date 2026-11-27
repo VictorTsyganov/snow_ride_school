@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, input, InputSignal, OnDestroy, OnInit, output } from '@angular/core';
+import { Component, inject, input, InputSignal, OnDestroy, output, effect } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { IftaLabelModule } from 'primeng/iftalabel';
@@ -7,7 +7,7 @@ import { RatingModule } from 'primeng/rating';
 import { TextareaModule } from 'primeng/textarea';
 import { Button } from "primeng/button";
 import { ReviewState } from '../store/review-state';
-import { ReviewInterface } from '@models/review';
+import { ReviewCreateUpdateInterface, ReviewInterface } from '@models/review';
 import { LoadingService } from '../../../../layout/service/loading.service';
 
 @Component({
@@ -25,11 +25,11 @@ import { LoadingService } from '../../../../layout/service/loading.service';
   templateUrl: './add-update-reviews-form.html',
   styleUrl: './add-update-reviews-form.scss',
 })
-export class AddUpdateReviewsForm implements OnInit, OnDestroy {
+export class AddUpdateReviewsForm implements OnDestroy {
 
-  onAddReview = output<ReviewInterface>()  
-  onEditReview = output<ReviewInterface>()  
-  onCancelEditReview = output<boolean>()  
+  onAddReview = output<ReviewCreateUpdateInterface>()  
+  onEditReview = output<ReviewCreateUpdateInterface>()  
+  onCancelEditReview = output()  
   isEditReview: InputSignal<boolean> = input<boolean>(false)
 
   private formBuilder = inject(FormBuilder)
@@ -41,12 +41,12 @@ export class AddUpdateReviewsForm implements OnInit, OnDestroy {
       score: ['', [Validators.required]],
   })
 
-  ngOnInit(): void {
-    this.loadingService.setIsLoadingTrue()
-    setTimeout(() => {
+  constructor() {
+    effect(() => {
+      if(this.reviewState.isLoadedReview() && this.isEditReview()){
         this.setDataToForm(this.reviewState.review())
-        this.loadingService.setIsloadingFalse()
-    }, 1000)
+      }
+    })
   }
 
   saveReview() {
@@ -63,7 +63,7 @@ export class AddUpdateReviewsForm implements OnInit, OnDestroy {
   }
 
   cancelEditReview(){
-    this.onCancelEditReview.emit(true)
+    this.onCancelEditReview.emit()
     this.createUpdateReviewForm.reset()
   }
 

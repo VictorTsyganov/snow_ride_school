@@ -154,7 +154,7 @@ class Review(models.Model):
 
     class Meta:
         verbose_name = 'review'
-        ordering = ('pub_date', )
+        ordering = ('-pub_date', )
         constraints = [
             models.UniqueConstraint(
                 fields=('project', 'author', ),
@@ -186,4 +186,4 @@ class Comment(models.Model):
 
     class Meta:
         verbose_name = 'comment'
-        ordering = ('pub_date', )
+        ordering = ('-pub_date', )

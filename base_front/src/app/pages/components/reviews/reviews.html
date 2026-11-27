@@ -15,7 +15,7 @@
             <app-add-update-reviews-form
                 [isEditReview]="true"
                 (onEditReview)="editReview($event)"
-                (onCancelEditReview)="cancelEditReview($event)"
+                (onCancelEditReview)="cancelEditReview()"
             ></app-add-update-reviews-form>
         } @else {
             <div class="flex justify-between flex-col lg:flex-row review-container" id = "projectReviews">
@@ -60,12 +60,27 @@
                     </div>
                 </div>
             </div>
+            @if (isShowCommentsAdditional(review.id)) {
+                <app-comments
+                    [inputProjectId]="projectId"
+                    [inputReviewId]="review.id"
+                    class="mt-4 mb-4"
+                ></app-comments>
+            }
         }
         <hr>
     }
     @if(showTheEnd){
         <div class="flex justify-center mt-4 mb-4">
-            {{'REVIEWS.REVEIWS_END_LABEL' | translate }}
+            @if(reviewsState.reviews().length === 0) {
+                @if(authService.isAuthenticated()){
+                    {{'REVIEWS.REVEIWS_NO_LABEL' | translate }}
+                } @else {
+                    {{'REVIEWS.REVEIWS_NO_NOT_AUTH_LABEL' | translate }}
+                }
+            } @else {
+                    {{'REVIEWS.REVEIWS_END_LABEL' | translate }}
+            }
         </div>
     } @else {
         <div class="w-full flex justify-center">

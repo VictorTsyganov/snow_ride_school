@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, effect, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
@@ -8,7 +8,7 @@ import { RippleModule } from 'primeng/ripple';
 import { TooltipModule } from 'primeng/tooltip';
 import { TextareaModule } from 'primeng/textarea';
 import { CommonModule } from '@angular/common';
-import { ImageInterface, ProjectInterface } from '@models/project';
+import { CityInterface, ImageInterface, ProjectInterface } from '@models/project';
 import { ConfigService } from '@services/config.service';
 import { ErrorService } from '@services/error.service';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
@@ -23,6 +23,8 @@ import { MessageService } from 'primeng/api';
 import { Toast } from "primeng/toast";
 import { DialogModule } from "primeng/dialog";
 import { SelectModule } from 'primeng/select';
+import { loadProjects } from '@pages/projects/store/projects-api-events';
+import { ProjectsService } from '@services/projects.service';
 
 
 const maxSelectedImages: number = 6
@@ -31,26 +33,26 @@ const maxSelectedImages: number = 6
     selector: 'app-post-create',
     standalone: true,
     imports: [
-    ButtonModule,
-    CheckboxModule,
-    InputTextModule,
-    TextareaModule,
-    FormsModule,
-    ReactiveFormsModule,
-    RouterModule,
-    RippleModule,
-    TooltipModule,
-    CommonModule,
-    ToggleSwitchModule,
-    TranslateModule,
-    InputNumberModule,
-    Toast,
-    DialogModule,
-    SelectModule
-],
+        ButtonModule,
+        CheckboxModule,
+        InputTextModule,
+        TextareaModule,
+        FormsModule,
+        ReactiveFormsModule,
+        RouterModule,
+        RippleModule,
+        TooltipModule,
+        CommonModule,
+        ToggleSwitchModule,
+        TranslateModule,
+        InputNumberModule,
+        Toast,
+        DialogModule,
+        SelectModule
+    ],
     providers: [MessageService],
     styleUrl: './forms-style.scss',
-    template: `<p-toast style="width: 40vw;" />
+    template: `<div id="pageTop" aria-hidden="true"></div><p-toast style="width: 40vw;" />
         <p-dialog header="{{'PROJECTS.CONFIRM_DELETE_PROJECT_DIALOG_HEADER' | translate}}" [modal]="true" [(visible)]="visible_del_project_dialog" [style]="{ width: '35rem' }">
             <span class="p-text-secondary block mb-8">{{'PROJECTS.CONFIRM_DELETE_PROJECT_DIALOG_INFO' | translate}}</span>
             <div class="flex justify-end gap-2">
@@ -67,7 +69,7 @@ const maxSelectedImages: number = 6
                             <span class="text-surface-900 dark:text-surface-0 text-3xl">{{ (projectId ? 'PROJECTS.PROJECTS_CREATE.UPDATE_INFO' : 'PROJECTS.PROJECTS_CREATE.INFO') | translate }}</span>
                         </div>
 
-                        <form 
+                        <form
                             [formGroup]="createProjectForm"
                         >
                             <label for="title" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.TITLE_LABEL' | translate }}</label>
@@ -95,7 +97,14 @@ const maxSelectedImages: number = 6
                             />
 
                             <label for="region" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_LABEL' | translate }}</label>
-                            <input pInputText id="region" type="text" placeholder="{{ 'PROJECTS.PROJECTS_CREATE.FORM.REGION_PLACEHOLDER' | translate }}" formControlName="region" class="w-full mb-8"
+                            <p-select [options]="regions" id="region" type="text" placeholder="{{'PROJECTS.PROJECTS_CREATE.FORM.REGION_PLACEHOLDER' | translate}}" class="w-full mb-8"
+                                formControlName="region"
+                                optionLabel="name"
+                                optionValue="name"
+                                [filter]="true"
+                                filterBy="name"
+                                [showClear]="true"
+                                panelStyleClass="custom-select-panel"
                                 [invalid]="createProjectForm.get('region')?.invalid && createProjectForm.get('region')?.touched"
                             />
 
@@ -153,7 +162,6 @@ const maxSelectedImages: number = 6
                             <h4>{{'PROJECTS.PROJECTS_CREATE.PROJECT_IMAGES_LABEL' | translate}}</h4>
                             <div class="flex justify-center flex-wrap">
                                 @for(image of projectIdImages; track image.id){
-                                    
                                         <div class="flex gap-1 items-center mb-2">
                                             <img [src]="configService.setBackendEndpoint(image.small_thumbnail)" alt="">
                                             <button
@@ -190,7 +198,7 @@ const maxSelectedImages: number = 6
         </div>
     `
 })
-export class ProjectCreate implements OnInit, OnDestroy {
+export class ProjectCreate implements OnInit, AfterViewInit, OnDestroy {
     uploadedFiles: File[] = [];
     uploadedFileNames: string[] = [];
     countUploadedFileNames: number = 3
@@ -204,6 +212,7 @@ export class ProjectCreate implements OnInit, OnDestroy {
         { name: 'Skier', ru_name: 'Лыжник', code: 'skier' },
         { name: 'Both', ru_name: 'Оба варианта', code: 'both' }
     ]
+    regions: CityInterface[] = []
 
     private formBuilder = inject(FormBuilder)
     private router = inject(Router)
@@ -215,6 +224,7 @@ export class ProjectCreate implements OnInit, OnDestroy {
     public projectState = inject(ProjectState)
     readonly dispatcher = inject(Dispatcher)
     private messageService = inject(MessageService)
+    private projectsService = inject(ProjectsService)
 
     createProjectForm: FormGroup = this.formBuilder.group({
         title: ['', [Validators.required]],
@@ -229,11 +239,23 @@ export class ProjectCreate implements OnInit, OnDestroy {
 
     constructor() {
         effect(() => {
-            if (this.projectState.successDelete()){
+            if (this.projectState.projectLoaded()) {
+                const project = this.projectState.project();
+                if (project.id !== 0) {
+                    this.setDataToForm(project)
+                    this.projectId = project.id
+                    this.projectState.setFalseProjectLoaded()
+                } else {
+                    this.projectState.reset()
+                }
+            }
+            if (this.projectState.successDelete()) {
                 this.projectState.reset()
+                this.dispatcher.dispatch(loadProjects({}))
                 this.router.navigate(['/posts']).then(r => r)
             }
-            if (this.projectState.successUpdate()){
+            if (this.projectState.successUpdate()) {
+                this.dispatcher.dispatch(loadProjects({}))
                 this.router.navigate(['/posts']).then(r => r)
             }
         })
@@ -244,17 +266,22 @@ export class ProjectCreate implements OnInit, OnDestroy {
             this.dispatcher.dispatch(loadMyProject())
         }
     }
+
     ngOnInit(): void {
-        setTimeout(() => {
-            const project = this.projectState.project();
-            if (project) {
-                this.setDataToForm(project)
-                this.projectId = project.id
-            } else {
-                this.projectState.reset()
-            }
-        }, 1000)
+        this.projectsService.getCityes().subscribe((data) => {
+            this.regions = data
+        })
     }
+
+    ngAfterViewInit(): void {
+    setTimeout(() => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }, 500);
+}
+
     ngOnDestroy(): void {
         this.projectState.reset()
     }
@@ -281,7 +308,7 @@ export class ProjectCreate implements OnInit, OnDestroy {
             } else {
                 this.messageService.add({ severity: 'contrast', summary: 'Ошибка', detail: `Вы можете выбрать не более ${maxSelectedImages} фото.` })
             }
-            event.target.value = ''; 
+            event.target.value = '';
             return;
         } else {
             for (let file in event.target.files) {
@@ -343,7 +370,7 @@ export class ProjectCreate implements OnInit, OnDestroy {
                     formData.append('images', this.uploadedFiles[file])
                 }
             }
-            if(projectId) {
+            if (projectId) {
                 let params = {
                     id: projectId,
                     data: formData
@@ -353,7 +380,7 @@ export class ProjectCreate implements OnInit, OnDestroy {
                 this.dispatcher.dispatch(createProject(formData))
             }
             this.enableSubmitBtnIfError()
-            }
+        }
     }
 
     showConfirmDeleteDialog(): void {
@@ -361,7 +388,7 @@ export class ProjectCreate implements OnInit, OnDestroy {
     }
 
     deleteProject(): void {
-        if(this.projectId) {
+        if (this.projectId) {
             this.dispatcher.dispatch(deleteProject(this.projectId))
             this.visible_del_project_dialog = false
         }

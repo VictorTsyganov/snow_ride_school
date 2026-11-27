@@ -49,6 +49,7 @@ export interface CommentStateInterface {
     isLoading: boolean,
     successUpdate: boolean,
     successDelete: boolean,
+    isLoadedComment: boolean,
     errors: any
 }
 

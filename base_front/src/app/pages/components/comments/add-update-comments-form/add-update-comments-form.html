@@ -1,0 +1,33 @@
+<form [formGroup]="createUpdateCommentForm">
+    <div class="flex justify-between flex-col lg:flex-row gap-2">
+        <div class="flex flex-col justify-between items-end lg:items-start author-container">
+            @if(isEditComment()){
+                <h3>{{'COMMENTS.EDIT_COMMENT' | translate}}</h3>
+                <p-button label="{{'COMMENTS.CANCEL_EDIT_COMMENT_BTN' | translate }}" icon="pi pi-times-circle" (click)="cancelEditComment()"/>
+            } @else {
+                <h3>{{'COMMENTS.ADD_COMMENT' | translate}}</h3>
+            }
+       </div>
+        <p-iftalabel class="items-start w-full">
+            <textarea
+                pTextarea
+                id="description"
+                formControlName='text'
+                rows="3"
+                style="resize: none"
+                class="w-full"
+                [invalid]="createUpdateCommentForm.get('text')?.invalid && createUpdateCommentForm.get('text')?.touched"
+            ></textarea>
+            <label for="description">{{'COMMENTS.ADD_COMMENT' | translate}}</label>
+            @if(createUpdateCommentForm.get('text')?.invalid && createUpdateCommentForm.get('text')?.touched || createUpdateCommentForm.get('score')?.invalid && createUpdateCommentForm.get('score')?.touched){
+                <small class="custom-error">
+                    {{'COMMENTS.COMMENT_CREATE.INFO' | translate}}
+                </small>
+            }
+        </p-iftalabel>
+        <div class="flex flex-col justify-end items-end gap-2" >
+            <p-button label="{{(isEditComment()? 'COMMENTS.SAVE_EDIT_COMMENT' : 'COMMENTS.SAVE_COMMENT') | translate }}" icon="pi pi-save" (click)="saveComment()"/>
+        </div>
+    </div>
+</form>
+<hr>

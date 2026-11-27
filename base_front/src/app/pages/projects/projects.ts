@@ -1,4 +1,4 @@
-import { Component, inject, NO_ERRORS_SCHEMA, signal, ViewChild, WritableSignal } from '@angular/core';
+import { Component, inject, NO_ERRORS_SCHEMA, OnInit, signal, ViewChild, WritableSignal } from '@angular/core';
 import { AuthService } from '@services/auth.service';
 import { ButtonModule } from 'primeng/button';
 import { LayoutService } from '../../layout/service/layout.service';
@@ -12,7 +12,7 @@ import { GalleriaModule } from 'primeng/galleria';
 import { ConfigService } from '@services/config.service';
 import { ProjectsService } from '@services/projects.service';
 import { ConfirmDialog } from '@pages/components/dialogs/confirm-dialog/confirm-dialog';
-import { ProjectInterface, ProjectsStateInterface } from '@models/project';
+import { CityInterface, ProjectInterface, ProjectsStateInterface } from '@models/project';
 import { DrawerModule } from 'primeng/drawer';
 import { TranslateModule } from '@ngx-translate/core';
 import { SelectModule } from 'primeng/select';
@@ -51,7 +51,7 @@ import { Reviews } from "@pages/components/reviews/reviews";
   styleUrl: './projects.scss',
   schemas: [NO_ERRORS_SCHEMA]
 })
-export class Projects {
+export class Projects implements OnInit {
   @ViewChild(ConfirmDialog) confirmDialog!: ConfirmDialog
 
   visibleSidebar: boolean = false
@@ -71,6 +71,7 @@ export class Projects {
       { name: 'Skier', ru_name: 'Лыжник', code: 'skier' },
       { name: 'Both', ru_name: 'Оба варианта', code: 'both' }
   ]
+  regions: CityInterface[] = []
   
   public projectsState = inject(ProjectsState)
   public projectState = inject(ProjectState)
@@ -94,7 +95,14 @@ export class Projects {
     if(this.authService.isAuthenticated()) {
       this.dispatcher.dispatch(loadMyProject())
     }
-    this.dispatcher.dispatch(loadProjects({}))
+    if(this.projectsState.projects().length === 0){
+      this.dispatcher.dispatch(loadProjects({}))
+    }
+  }
+  ngOnInit(): void {
+    this.projectsService.getCityes().subscribe((data) => {
+        this.regions = data
+    })
   }
 
   showDelConfirmDialog(project: ProjectInterface) {
@@ -106,8 +114,9 @@ export class Projects {
   }
 
   deleteProject(project: ProjectInterface): void {
-    this.projectsService.delProject(project.id).subscribe((data) => {
+    this.projectsService.delProject(project.id).subscribe(() => {
       this.dispatcher.dispatch(loadProjects({}))
+      this.projectState.reset()
     })
   }
 

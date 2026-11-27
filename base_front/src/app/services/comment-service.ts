@@ -55,7 +55,7 @@ export class CommentService {
         )
     }
     return this.http.post<CommentInterface>(this.configService.setBackendEndpoint(
-      `api/projects/${params.project_id}/reviews/${params.review_id}/`
+      `api/projects/${params.project_id}/reviews/${params.review_id}/comments/`
     ), data)
     .pipe(
         catchError(this.errorHandler.bind(this))
