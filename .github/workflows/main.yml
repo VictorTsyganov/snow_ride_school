@@ -184,7 +184,7 @@ jobs:
 
           env_file = Path("base_backend/backend/.env")
           env_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
-          env_file.chmod(0o600)
+          env_file.chmod(0o644)
           PY
 
       - name: Copy deployment configuration
@@ -204,6 +204,7 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           script: |
             cd snow-ride-school-project/infra/
+            chmod 600 ../base_backend/backend/.env
             sudo docker compose -f "docker-compose production.yml" pull
             sudo docker compose -f "docker-compose production.yml" up -d --force-recreate
 
