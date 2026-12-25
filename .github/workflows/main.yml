@@ -3,7 +3,7 @@ name: Snow Ride School
 on:
   push:
     branches:
-      - master
+      - main
 
 jobs:
   tests:
