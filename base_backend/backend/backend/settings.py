@@ -48,8 +48,10 @@ CORS_ALLOWED_ORIGINS = [
     'http://127.0.0.1:4200',
     'http://127.0.0.1:80',
     'http://localhost:80',
-    'snowrideschool.hopto.org',
-    '158.160.132.18'
+    "http://158.160.132.18",
+    "https://158.160.132.18",
+    "http://snowrideschool.hopto.org",
+    "https://snowrideschool.hopto.org"
 ]
 # Application definition
 
