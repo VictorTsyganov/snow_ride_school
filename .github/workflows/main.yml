@@ -24,11 +24,11 @@ jobs:
           --health-retries 5
     env:
       SECRET_KEY: ${{ secrets.SECRET_KEY }}
-      EMAIL_HOST: ${{ secrets.EMAIL_HOST }}
-      EMAIL_PORT: ${{ secrets.EMAIL_PORT }}
-      EMAIL_USE_SSL: ${{ secrets.EMAIL_USE_SSL }}
-      EMAIL_USE_TLS: ${{ secrets.EMAIL_USE_TLS }}
-      EMAIL_HOST_USER: ${{ secrets.EMAIL_HOST_USER }}
+      EMAIL_HOST: 'smtp.mail.ru'
+      EMAIL_PORT: 465
+      EMAIL_USE_SSL: True
+      EMAIL_USE_TLS: False
+      EMAIL_HOST_USER: 'snowrideschool@mail.ru'
       EMAIL_HOST_PASSWORD: ${{ secrets.EMAIL_HOST_PASSWORD }}
       POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
       POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
