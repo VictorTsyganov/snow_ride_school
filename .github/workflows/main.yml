@@ -195,6 +195,7 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           source: "infra/,base_backend/backend/.env"
           target: "snow-ride-school-project"
+          overwrite: true
 
       - name: Deploy on the server
         uses: appleboy/ssh-action@v1.2.0
