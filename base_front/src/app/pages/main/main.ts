@@ -10,6 +10,7 @@ import { ConfigService } from '@services/config.service';
 import { LayoutService } from '../../layout/service/layout.service';
 import { GalleriaModule } from "primeng/galleria";
 import { ImageInterface } from '@models/project';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-main',
@@ -21,7 +22,8 @@ import { ImageInterface } from '@models/project';
     CommonModule,
     CarouselModule,
     NgOptimizedImage,
-    GalleriaModule
+    GalleriaModule,
+    TranslateModule
 ],
   templateUrl: './main.html',
   styleUrl: './main.scss',

@@ -1,0 +1,183 @@
+.notfound {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    place-items: center;
+    padding: 32px 20px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.95), transparent 55%),
+        linear-gradient(145deg, #eaf5fa 0%, #d7eaf3 55%, #c7dfec 100%);
+    color: #17364b;
+    font-family: inherit;
+}
+
+.notfound__card {
+    width: min(100%, 680px);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 24px 80px rgba(37, 78, 101, 0.14);
+    text-align: center;
+    backdrop-filter: blur(12px);
+}
+
+.notfound__art {
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #b9ddec 0%, #e9f5fa 100%);
+}
+
+.notfound__sun {
+    position: absolute;
+    top: 34px;
+    left: calc(50% - 39px);
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: #fff8df;
+    box-shadow: 0 0 46px rgba(255, 248, 223, 0.7);
+}
+
+.notfound__mountains {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 190px;
+}
+
+.notfound__snow {
+    position: absolute;
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.notfound__snow--one {
+    top: 70px;
+    left: 22%;
+}
+
+.notfound__snow--two {
+    top: 115px;
+    right: 19%;
+    width: 5px;
+    height: 5px;
+}
+
+.notfound__snow--three {
+    top: 45px;
+    right: 31%;
+    width: 4px;
+    height: 4px;
+}
+
+.notfound__content {
+    padding: 8px 36px 40px;
+}
+
+.notfound__eyebrow {
+    margin: 0 0 3px;
+    color: #5b8096;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.notfound h1 {
+    margin: 0;
+    color: #174967;
+    font-size: clamp(5.5rem, 19vw, 8rem);
+    font-weight: 800;
+    letter-spacing: -0.09em;
+    line-height: 1.05;
+}
+
+.notfound__message {
+    max-width: 430px;
+    margin: 12px auto 26px;
+    color: #587184;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.notfound__home {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: #174967;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.notfound__home:hover {
+    transform: translateY(-2px);
+    background: #206184;
+}
+
+.notfound__home:focus-visible,
+.notfound__links a:focus-visible {
+    outline: 3px solid #78b9d8;
+    outline-offset: 4px;
+}
+
+.notfound__links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
+    color: #9ab0bd;
+    font-size: 0.95rem;
+}
+
+.notfound__links a {
+    color: #42677d;
+    text-decoration: none;
+    text-underline-offset: 4px;
+}
+
+.notfound__links a:hover {
+    color: #174967;
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .notfound {
+        padding: 20px 14px;
+    }
+
+    .notfound__art {
+        height: 170px;
+    }
+
+    .notfound__mountains {
+        height: 155px;
+    }
+
+    .notfound__content {
+        padding: 8px 22px 32px;
+    }
+
+    .notfound__message {
+        font-size: 0.94rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .notfound__home {
+        transition: none;
+    }
+}

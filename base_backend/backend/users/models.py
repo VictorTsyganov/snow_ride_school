@@ -61,7 +61,7 @@ class User(AbstractUser):
     )
     password = models.CharField(
         verbose_name='password',
-        max_length=50,
+        max_length=128,
         validators=(validate_password,)
     )
     role = models.CharField(

@@ -12,6 +12,15 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
+app.use((req, res, next) => {
+  if (req.path === '/config.json') {
+    res.setHeader('Cache-Control', 'no-store');
+  } else if (/\.(js|css)$/.test(req.path)) {
+    res.setHeader('Cache-Control', 'no-cache');
+  }
+  next();
+});
+
 /**
  * Example Express Rest API endpoints can be defined here.
  * Uncomment and define endpoints as necessary.

@@ -1,63 +1,71 @@
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
-<p>contacts works!</p>
+<main class="contacts-page">
+    <section class="contacts-hero" aria-labelledby="contacts-title">
+        <p class="contacts-eyebrow">
+            <i class="pi pi-snowflake" aria-hidden="true"></i>
+            {{ 'CONTACTS.EYEBROW' | translate }}
+        </p>
+        <h1 id="contacts-title">{{ 'CONTACTS.TITLE' | translate }}</h1>
+        <p>{{ 'CONTACTS.INTRO' | translate }}</p>
+    </section>
+
+    <section class="contact-panel" [attr.aria-label]="'CONTACTS.DETAILS' | translate">
+        <div class="contact-owner">
+            <span class="owner-mark" aria-hidden="true"><i class="pi pi-user"></i></span>
+            <div>
+                <h2>{{ layoutService.isEnLanguage() ? ownerSiteState.owner().label : ownerSiteState.owner().ru_label || ownerSiteState.owner().label }}</h2>
+                @if (ownerName) {
+                    <p>{{ ownerName }}</p>
+                }
+            </div>
+        </div>
+
+        <div class="contact-methods">
+            @if (ownerSiteState.owner().user.email) {
+                <a class="contact-method" [href]="'mailto:' + ownerSiteState.owner().user.email">
+                    <span class="method-icon" aria-hidden="true"><i class="pi pi-envelope"></i></span>
+                    <span>
+                        <span class="method-label">{{ 'CONTACTS.EMAIL' | translate }}</span>
+                        <span class="method-value">{{ ownerSiteState.owner().user.email }}</span>
+                    </span>
+                    <i class="pi pi-arrow-up-right method-arrow" aria-hidden="true"></i>
+                </a>
+            }
+            @if (ownerSiteState.owner().user.phone) {
+                <a class="contact-method" [href]="'tel:' + ownerSiteState.owner().user.phone">
+                    <span class="method-icon" aria-hidden="true"><i class="pi pi-phone"></i></span>
+                    <span>
+                        <span class="method-label">{{ 'CONTACTS.PHONE' | translate }}</span>
+                        <span class="method-value">{{ ownerSiteState.owner().user.phone }}</span>
+                    </span>
+                    <i class="pi pi-arrow-up-right method-arrow" aria-hidden="true"></i>
+                </a>
+            }
+        </div>
+
+        @if (messengers.length) {
+            <div class="messengers-section">
+                <h2>{{ 'CONTACTS.MESSENGERS' | translate }}</h2>
+                <div class="messenger-list">
+                    @for (messenger of messengers; track messenger.id) {
+                        <a
+                            class="messenger-card"
+                            [href]="messenger.link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            [attr.aria-label]="messenger.messanger_name"
+                        >
+                            <span class="messenger-icon" aria-hidden="true"><i [class]="messenger.icon"></i></span>
+                            <span class="messenger-name">{{ messenger.messanger_name.replace('_ru', '') }}</span>
+                            <i class="pi pi-arrow-up-right messenger-arrow" aria-hidden="true"></i>
+                            @if (messenger.info) {
+                                <span class="messenger-info">{{ messenger.info }}</span>
+                            }
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </section>
+
+    <p class="contacts-note">{{ 'CONTACTS.NOTE' | translate }}</p>
+</main>

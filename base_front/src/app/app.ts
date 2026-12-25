@@ -6,6 +6,4 @@ import { RouterOutlet } from '@angular/router';
   imports: [RouterOutlet],
   template: `<router-outlet></router-outlet>`,
 })
-export class App {
-  protected readonly title = signal('base_front');
-}
+export class App {}

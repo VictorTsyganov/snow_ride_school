@@ -1,7 +1,38 @@
 {
   "HOME": {
     "TITLE": "Main page",
-    "HELLO": "Hellow, {{name}}!"
+    "HELLO": "Hellow, {{name}}!",
+    "BRAND_TITLE": "Snow ride school",
+    "EYEBROW": "A community for skiers and snowboarders",
+    "GALLERY_LABEL": "Skiing and snowboarding gallery",
+    "GALLERY_IMAGE_ALT": "Photo from a ski resort",
+    "INTRO": "Find instructors and like-minded riders, share experience, and discover your next mountain adventure.",
+    "FIND_PEOPLE": "Find your people",
+    "JOIN": "Join the community",
+    "NONCOMMERCIAL_TITLE": "A free community platform",
+    "NONCOMMERCIAL_TEXT": "This website is not a commercial organization and does not charge for services. It is a resource where instructors, skiers, snowboarders, and people who want to learn can connect and find someone to help them learn to ski or snowboard.",
+    "HOW_IT_WORKS": "Meet, connect, and ride",
+    "FEATURES_TITLE": "Everything you need to find the right person",
+    "POSTS_TITLE": "Community posts",
+    "POSTS_TEXT": "Create a post to introduce yourself, share your experience, and say how you can help or what you would like to learn.",
+    "RATING_TITLE": "Reviews and ratings",
+    "RATING_TEXT": "Leave a rated review on a post or comment on reviews. Ratings build each post's ranking: the higher the rating, the higher the post appears and the sooner people can see it.",
+    "SEARCH_TITLE": "Search by name or region",
+    "SEARCH_TEXT": "Search by region or full name to find the person you need — an instructor, skier, or snowboarder.",
+    "CONTACTS_EYEBROW": "Get in touch",
+    "CONTACTS_TITLE": "Contacts for partnership and advertising inquiries",
+    "CONTACTS_TEXT": "For partnership proposals, advertising, and other inquiries, contact us by email.",
+    "CONTACTS_LINK": "All contact details"
+  },
+  "CONTACTS": {
+    "EYEBROW": "Here to help",
+    "TITLE": "Contact us",
+    "INTRO": "Get in touch about partnerships, advertising, or the website. Choose whichever contact method works best for you.",
+    "EMAIL": "Email",
+    "PHONE": "Phone",
+    "MESSENGERS": "Find us on messengers",
+    "DETAILS": "Contact details",
+    "NOTE": "We usually reply within one business day."
   },
   "TOPBAR": {
     "LANG_BTN_LABEL": "Language",

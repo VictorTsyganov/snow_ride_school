@@ -1,24 +1,30 @@
-import { Component } from '@angular/core';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { CommonModule } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
+import { LayoutService } from '../../layout/service/layout.service';
+import { OwnerSiteState } from '../../layout/store/owner-site-state';
+import { MessangerInterface } from '../../models/layout/owner-site';
 
 @Component({
   selector: 'app-contacts',
   standalone: true,
-  imports: [TranslatePipe], // Импортируем пайп для использования в HTML
-  template: `
-    <div>
-      <h1>{{ 'HOME.TITLE' | translate }}</h1>
-      <p>{{ 'HOME.HELLO' | translate: { name: 'Разработчик' } }}</p>
-      
-      <button (click)="changeLang('ru')">RU</button>
-      <button (click)="changeLang('en')">EN</button>
-    </div>
-  `
+  imports: [CommonModule, TranslateModule],
+  templateUrl: './contacts.html',
+  styleUrl: './contacts.scss',
 })
 export class Contacts {
-  constructor(private translate: TranslateService) {}
+  public ownerSiteState = inject(OwnerSiteState);
+  public layoutService = inject(LayoutService);
 
-  changeLang(lang: string) {
-    this.translate.use(lang);
+  get messengers(): MessangerInterface[] {
+    const owner = this.ownerSiteState.owner();
+    return this.layoutService.isEnLanguage() ? owner.messangers : owner.ru_messangers;
+  }
+
+  get ownerName(): string {
+    const user = this.ownerSiteState.owner().user;
+    const firstName = this.layoutService.isEnLanguage() ? user.first_name : user.ru_first_name || user.first_name;
+    const lastName = this.layoutService.isEnLanguage() ? user.last_name : user.ru_last_name || user.last_name;
+    return [firstName, lastName].filter(Boolean).join(' ');
   }
 }

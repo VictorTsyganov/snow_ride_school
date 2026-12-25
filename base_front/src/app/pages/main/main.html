@@ -1,26 +1,96 @@
-<div class="flex justify-center mt-4 mb-4">
-    <p-carousel
-        [value]="layoutService.isMobile() ? ownerSiteState.verticalImages() : ownerSiteState.horisontalImages()"
-        [numVisible]="1"
-        [numScroll]="1"
-        [circular]="true"
-        autoplayInterval="6000"
-        >
-        <ng-template let-image #item>
-            <div class="border border-surface rounded-border m-2 p-4">
-                <div class="mb-4">
-                    <div class="relative mx-auto">
-                         <!-- <img [src]="configService.setBackendEndpoint(image.fullscreen_thumbnail)" class="w-full rounded-border" />-->
-                         <img [ngSrc]="configService.setBackendEndpoint(image.image_url)"
-                            [loaderParams]="{ imageData: image }"
-                            width="2400"
-                            height="900"
-                            priority
-                            sizes="100vw"
-                            alt="Изображение проекта"> 
-                    </div>
-                </div>
+<main class="home-page">
+    <section class="home-hero" aria-labelledby="home-title">
+        <div class="hero-copy">
+            <p class="hero-eyebrow">
+                <i class="pi pi-snowflake" aria-hidden="true"></i>
+                {{ 'HOME.EYEBROW' | translate }}
+            </p>
+            <h1 id="home-title">{{ 'HOME.BRAND_TITLE' | translate }}</h1>
+            <p class="hero-description">{{ 'HOME.INTRO' | translate }}</p>
+            <div class="hero-actions">
+                <a class="hero-button hero-button-primary" routerLink="/posts">
+                    {{ 'HOME.FIND_PEOPLE' | translate }}
+                    <i class="pi pi-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a class="hero-button hero-button-secondary" routerLink="/auth/sign-up">
+                    {{ 'HOME.JOIN' | translate }}
+                </a>
             </div>
-        </ng-template>
-    </p-carousel>
-</div>
+        </div>
+    </section>
+
+    <section class="carousel-section" [attr.aria-label]="'HOME.GALLERY_LABEL' | translate">
+        <p-carousel
+            [value]="layoutService.isMobile() ? ownerSiteState.verticalImages() : ownerSiteState.horisontalImages()"
+            [numVisible]="1"
+            [numScroll]="1"
+            [circular]="true"
+            autoplayInterval="6000"
+        >
+            <ng-template let-image #item>
+                <div class="carousel-slide">
+                    <img
+                        [ngSrc]="configService.setBackendEndpoint(image.image_url)"
+                        [loaderParams]="{ imageData: image }"
+                        width="2400"
+                        height="900"
+                        priority
+                        sizes="100vw"
+                        [alt]="'HOME.GALLERY_IMAGE_ALT' | translate"
+                    >
+                </div>
+            </ng-template>
+        </p-carousel>
+    </section>
+
+    <section class="community-note" aria-labelledby="community-title">
+        <div class="note-icon" aria-hidden="true"><i class="pi pi-info-circle"></i></div>
+        <div>
+            <h2 id="community-title">{{ 'HOME.NONCOMMERCIAL_TITLE' | translate }}</h2>
+            <p>{{ 'HOME.NONCOMMERCIAL_TEXT' | translate }}</p>
+        </div>
+    </section>
+
+    <section class="features-section" aria-labelledby="features-title">
+        <div class="section-heading">
+            <p class="section-eyebrow">{{ 'HOME.HOW_IT_WORKS' | translate }}</p>
+            <h2 id="features-title">{{ 'HOME.FEATURES_TITLE' | translate }}</h2>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon"><i class="pi pi-users" aria-hidden="true"></i></div>
+                <h3>{{ 'HOME.POSTS_TITLE' | translate }}</h3>
+                <p>{{ 'HOME.POSTS_TEXT' | translate }}</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon"><i class="pi pi-star" aria-hidden="true"></i></div>
+                <h3>{{ 'HOME.RATING_TITLE' | translate }}</h3>
+                <p>{{ 'HOME.RATING_TEXT' | translate }}</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon"><i class="pi pi-map-marker" aria-hidden="true"></i></div>
+                <h3>{{ 'HOME.SEARCH_TITLE' | translate }}</h3>
+                <p>{{ 'HOME.SEARCH_TEXT' | translate }}</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="community-note collaboration-section" aria-labelledby="collaboration-title">
+        <div class="note-icon" aria-hidden="true"><i class="pi pi-megaphone"></i></div>
+        <div class="collaboration-copy">
+            <p class="section-eyebrow">{{ 'HOME.CONTACTS_EYEBROW' | translate }}</p>
+            <h2 id="collaboration-title">{{ 'HOME.CONTACTS_TITLE' | translate }}</h2>
+            <p>{{ 'HOME.CONTACTS_TEXT' | translate }}</p>
+            @if (ownerSiteState.owner().user.email) {
+                <a class="inline-flex items-center gap-2 mt-3 text-primary font-bold" [href]="'mailto:' + ownerSiteState.owner().user.email">
+                    <i class="pi pi-envelope" aria-hidden="true"></i>
+                    {{ ownerSiteState.owner().user.email }}
+                </a>
+            }
+        </div>
+        <a class="hero-button hero-button-primary collaboration-link" routerLink="/contacts">
+            {{ 'HOME.CONTACTS_LINK' | translate }}
+            <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+    </section>
+</main>

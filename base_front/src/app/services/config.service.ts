@@ -52,7 +52,12 @@ export class ConfigService {
   }
 
   setBackendEndpoint(endpoint: string) {
-    const fullUrl = this.config.API_BASE_URL + endpoint
-    return fullUrl.replace(/([^:]\/)\/+/g, "$1")
+    if (/^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(endpoint)) {
+      return endpoint;
+    }
+
+    const baseUrl = this.config.API_BASE_URL.replace(/\/+$/, '');
+    const relativeEndpoint = endpoint.replace(/^\/+/, '');
+    return `${baseUrl}/${relativeEndpoint}`;
   }
 }
